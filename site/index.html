@@ -104,6 +104,9 @@
         padding-top: calc(var(--w) * 0.36);
         transform-origin: 50% 0;
       }
+      .swing {
+        transform-origin: 50% 0;
+      }
       .sign svg {
         position: absolute;
         inset: 0 0 auto;
@@ -192,9 +195,9 @@
         .sign {
           animation: swing 2.4s cubic-bezier(0.3, 0, 0.3, 1) 0.2s both;
         }
-        /* A second, identical keyframe restarts the swing on hover. */
-        .sign:hover {
-          animation-name: swing-again;
+        /* On its own element, so it never restarts the load swing and always starts from rest. */
+        .swing.nudge {
+          animation: nudge 1.6s cubic-bezier(0.3, 0, 0.3, 1);
         }
         @keyframes swing {
           0% {
@@ -216,18 +219,18 @@
             transform: rotate(0);
           }
         }
-        @keyframes swing-again {
-          0% {
-            transform: rotate(7deg);
+        @keyframes nudge {
+          15% {
+            transform: rotate(6deg);
           }
-          30% {
-            transform: rotate(-4deg);
+          40% {
+            transform: rotate(-3.5deg);
           }
-          60% {
+          62% {
             transform: rotate(1.5deg);
           }
-          100% {
-            transform: rotate(0);
+          82% {
+            transform: rotate(-0.5deg);
           }
         }
         .rise {
@@ -255,14 +258,16 @@
 
     <main class="frame">
       <div class="sign" role="img" aria-label="ป้ายหน้าร้าน: Risemart เปิดเร็วๆ นี้">
-        <svg viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M22 36 L50 4 L78 36" fill="none" stroke="var(--string)" stroke-width="1.2" vector-effect="non-scaling-stroke" />
-          <circle cx="50" cy="4" r="3.2" fill="var(--gold)" />
-        </svg>
-        <div class="board" aria-hidden="true">
-          <small>ร้านของเรากำลังจะเปิด</small>
-          <strong>เร็วๆ นี้</strong>
-          <div class="hours"><span>OPENING SOON</span><span class="dot"></span><span>RISEMART.SHOP</span></div>
+        <div class="swing">
+          <svg viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M22 36 L50 4 L78 36" fill="none" stroke="var(--string)" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+            <circle cx="50" cy="4" r="3.2" fill="var(--gold)" />
+          </svg>
+          <div class="board" aria-hidden="true">
+            <small>ร้านของเรากำลังจะเปิด</small>
+            <strong>เร็วๆ นี้</strong>
+            <div class="hours"><span>OPENING SOON</span><span class="dot"></span><span>RISEMART.SHOP</span></div>
+          </div>
         </div>
       </div>
 
@@ -277,5 +282,12 @@
       <span>© 2026 Risemart</span>
       <span>ตอนนี้กำลังพัฒนา จะเปิดให้ร้านกลุ่มแรกทดลองก่อน</span>
     </footer>
+
+    <script>
+      // Hover starts one swing; it plays to the end before another can start.
+      const swing = document.querySelector('.swing');
+      document.querySelector('.sign').addEventListener('pointerenter', () => swing.classList.add('nudge'));
+      swing.addEventListener('animationend', () => swing.classList.remove('nudge'));
+    </script>
   </body>
 </html>
