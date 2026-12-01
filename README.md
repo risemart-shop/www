@@ -1,14 +1,40 @@
 # risemart.shop
 
-The pre-launch page of Risemart. It is one static HTML file on GitHub Pages.
+[![Pages](https://github.com/risemart-shop/www/actions/workflows/pages.yml/badge.svg)](https://github.com/risemart-shop/www/actions/workflows/pages.yml)
+
+The pre-launch page of Risemart: a shopfront that opens its shutter while the beckoning cat waits for the first shops.
+
+[🌐 risemart.shop](https://risemart.shop) · [🎨 Brand kit](https://github.com/risemart-shop/brand)
+
+![Risemart shopfront at sunrise](./docs/preview.png#gh-light-mode-only)
+
+![Risemart shopfront at night](./docs/preview-dark.png#gh-dark-mode-only)
+
+## Features
+
+- 🏪 A shopfront drawn in CSS: name board, striped awning, roller shutter and the cat behind the counter
+- 🪧 The "เร็วๆ นี้" sign swings like a pendulum. The mouse pushes it, and a tap pushes it on a phone
+- 🌅 Light mode is sunrise, dark mode is night with stars, a moon and the shop lights on
+- 🇹🇭 Thai and English. The page starts in Thai
+- 💾 The page remembers the theme and the language, and sets them before the first paint, so nothing flashes
+- ♿ With reduced motion on, the shutter stays open and the sign stays still
+- 📄 One HTML file with no build step and no dependencies
 
 ## Files
 
-- `site/index.html`: the page, with its CSS inline.
-- `site/assets/`, `site/favicon.*`, `site/apple-touch-icon.png`: copies from the brand kit (`risemart-shop/brand`). If the brand kit changes, copy the files again.
-- `site/CNAME`: the custom domain.
+| Path                             | What it is                                                     |
+| -------------------------------- | -------------------------------------------------------------- |
+| `site/index.html`                | The page, with its CSS and JavaScript inline                   |
+| `site/assets/`, `site/favicon.*` | Logo, symbol and icons, copied from the brand kit              |
+| `site/CNAME`                     | The custom domain                                              |
+| `docs/`                          | The two screenshots in this README. They are not deployed      |
+| `.github/workflows/pages.yml`    | Publishes `site/` to GitHub Pages                              |
+
+If the brand kit changes, copy the files from it into `site/` again.
 
 ## Preview
+
+Run this from the repo root, then open http://localhost:3000:
 
 ```sh
 bun x serve site
@@ -16,16 +42,8 @@ bun x serve site
 
 ## Deploy
 
-A push to `main` that changes `site/` starts `.github/workflows/pages.yml`, which publishes `site/` to GitHub Pages.
+A push to `main` that changes `site/` starts the Pages workflow. It publishes `site/` to GitHub Pages in about 20 seconds. The CDN can keep the old page for up to 10 minutes.
 
-## Domain
+## License
 
-DNS for `risemart.shop` is at Spaceship.
-
-| Host  | Type  | Value                                                                     |
-| ----- | ----- | ------------------------------------------------------------------------- |
-| `@`   | A     | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
-| `@`   | AAAA  | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
-| `www` | CNAME | `risemart-shop.github.io`                                                 |
-
-GitHub Pages redirects `www.risemart.shop` to `risemart.shop`.
+The Risemart name and logo © 2026 Risemart. All rights reserved.
