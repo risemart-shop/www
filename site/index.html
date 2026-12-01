@@ -9,7 +9,7 @@
       content="หน้าร้านออนไลน์ที่แต่งเองได้โดยไม่ต้องเขียนโค้ด รับเงินผ่าน PromptPay ของร้านโดยตรง และตลาดกลางที่พาคนซื้อมาถึงร้าน เร็วๆ นี้"
     />
     <link rel="canonical" href="https://risemart.shop/" />
-    <meta name="theme-color" content="#F4F7FF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1F6BFF" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0B1E4A" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://risemart.shop/" />
@@ -34,25 +34,20 @@
         --navy: #0b1e4a;
         --mist: #f4f7ff;
 
-        --bg: var(--mist);
-        --fg: var(--navy);
-        --muted: #4a5878;
-        --line: rgb(11 30 74 / 0.08);
-        --stamp: var(--rise);
-        --btn-bg: var(--bag);
-        --btn-fg: var(--navy);
-        --pill-bg: rgb(255 255 255 / 0.7);
+        --bg: var(--rise);
+        --fg: #fff;
+        --line: rgb(255 255 255 / 0.22);
+        --string: var(--navy);
+        --sign: #fff;
+        --sign-fg: var(--navy);
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --bg: var(--navy);
           --fg: var(--mist);
-          --muted: #a8b6d6;
-          --line: rgb(169 196 255 / 0.09);
-          --stamp: var(--bag);
-          --btn-bg: rgb(169 196 255 / 0.16);
-          --btn-fg: var(--mist);
-          --pill-bg: rgb(169 196 255 / 0.18);
+          --line: rgb(169 196 255 / 0.16);
+          --string: var(--bag);
+          --sign: var(--mist);
         }
       }
 
@@ -78,126 +73,109 @@
       }
 
       .frame {
-        width: min(100% - 32px, 1200px);
+        width: min(100% - 32px, 1120px);
         margin-inline: auto;
       }
 
       header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding-block: 18px;
-        border-bottom: 1px solid var(--line);
+        padding-block: 20px;
       }
       header img {
         display: block;
-        height: 48px;
+        height: 56px;
         width: auto;
       }
 
-      button {
-        font: inherit;
-        color: inherit;
-        border: 0;
-        cursor: not-allowed;
-      }
-      .soon {
-        display: inline-block;
-        margin-left: 8px;
-        padding: 1px 8px;
-        border-radius: 999px;
-        background: var(--pill-bg);
-        font-size: 12px;
-        font-weight: 500;
-        line-height: 1.6;
-      }
-      .ghost {
-        padding: 6px 8px 6px 14px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: none;
-        font-size: 14px;
-        color: var(--muted);
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-block: 24px 72px;
+        text-align: center;
       }
 
-      main {
+      /* The sign hangs from a nail and swings from that point. */
+      .sign {
+        --w: clamp(240px, 64vw, 340px);
         position: relative;
-        flex: 1;
-        display: grid;
-        place-items: center;
-        padding-block: 96px;
-        text-align: center;
-        isolation: isolate;
+        width: var(--w);
+        padding-top: calc(var(--w) * 0.36);
+        transform-origin: 50% 0;
       }
-      /* Grid fades toward the edges, like graph paper under the stamp. */
-      main::before {
-        content: '';
+      .sign svg {
         position: absolute;
-        inset: 0;
-        z-index: -1;
-        background:
-          linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 64px 64px,
-          linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 64px 64px;
-        mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+        inset: 0 0 auto;
+        width: 100%;
+        height: calc(var(--w) * 0.36 + 2px);
+        overflow: visible;
+      }
+      .board {
+        padding: 22px 20px 20px;
+        border-radius: 18px;
+        background: var(--sign);
+        color: var(--sign-fg);
+      }
+      .board small {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        opacity: 0.7;
+      }
+      .board strong {
+        display: block;
+        font-size: clamp(48px, 15vw, 76px);
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+      .board .hours {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+        padding-top: 12px;
+        border-top: 2px dashed rgb(11 30 74 / 0.16);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        margin-top: 7px;
+        border-radius: 50%;
+        background: var(--gold);
       }
 
       h1 {
-        position: relative;
-        display: inline-block;
-        margin: 0;
-        font-size: clamp(56px, 13vw, 128px);
+        margin: 56px 0 0;
+        font-size: clamp(32px, 6vw, 56px);
         font-weight: 700;
-        line-height: 1.15;
-        letter-spacing: -0.02em;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
         text-wrap: balance;
       }
-      .stamp {
-        position: absolute;
-        right: -0.55em;
-        top: -0.35em;
-        padding: 0 0.35em;
-        border: 3px solid var(--stamp);
-        background: var(--bg);
-        border-radius: 10px;
-        color: var(--stamp);
-        font-size: clamp(18px, 2.6vw, 26px);
-        font-weight: 700;
-        letter-spacing: 0;
-        line-height: 1.6;
-        white-space: nowrap;
-        /* -8deg matches the lean of the cat's raised paw. */
-        transform: rotate(-8deg);
-      }
-
       .lede {
-        max-width: 34em;
-        margin: 28px auto 0;
+        max-width: 32em;
+        margin: 16px auto 0;
         font-size: clamp(16px, 2.2vw, 19px);
-        color: var(--muted);
         text-wrap: balance;
       }
       .nw {
         white-space: nowrap;
       }
-      .lede strong {
-        font-weight: 500;
-        color: var(--fg);
-      }
 
-      .cta {
-        margin-top: 36px;
-        padding: 12px 14px 12px 22px;
-        border-radius: 12px;
-        background: var(--btn-bg);
-        color: var(--btn-fg);
-        font-size: 16px;
-        font-weight: 500;
-      }
-      .note {
-        margin: 16px 0 0;
-        font-size: 13px;
-        color: var(--muted);
+      @media (max-width: 480px) {
+        header img {
+          height: 44px;
+        }
+        .board .hours {
+          font-size: 11px;
+          letter-spacing: 0.04em;
+        }
       }
 
       footer {
@@ -205,74 +183,99 @@
         flex-wrap: wrap;
         justify-content: space-between;
         gap: 8px 24px;
-        padding-block: 24px;
+        padding-block: 20px;
         border-top: 1px solid var(--line);
         font-size: 13px;
-        color: var(--muted);
       }
 
       @media (prefers-reduced-motion: no-preference) {
-        .rise {
-          animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-          animation-delay: calc(var(--i, 0) * 90ms);
+        .sign {
+          animation: swing 2.4s cubic-bezier(0.3, 0, 0.3, 1) 0.2s both;
         }
-        .stamp {
-          animation: stamp 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) 0.55s both;
+        /* A second, identical keyframe restarts the swing on hover. */
+        .sign:hover {
+          animation-name: swing-again;
+        }
+        @keyframes swing {
+          0% {
+            transform: rotate(14deg);
+          }
+          22% {
+            transform: rotate(-9deg);
+          }
+          44% {
+            transform: rotate(5deg);
+          }
+          64% {
+            transform: rotate(-2.5deg);
+          }
+          82% {
+            transform: rotate(1deg);
+          }
+          100% {
+            transform: rotate(0);
+          }
+        }
+        @keyframes swing-again {
+          0% {
+            transform: rotate(7deg);
+          }
+          30% {
+            transform: rotate(-4deg);
+          }
+          60% {
+            transform: rotate(1.5deg);
+          }
+          100% {
+            transform: rotate(0);
+          }
+        }
+        .rise {
+          animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+          animation-delay: calc(0.5s + var(--i, 0) * 100ms);
         }
         @keyframes rise {
           from {
             opacity: 0;
-            transform: translateY(16px);
+            transform: translateY(14px);
           }
-        }
-        @keyframes stamp {
-          from {
-            opacity: 0;
-            transform: rotate(-14deg) scale(1.6);
-          }
-        }
-      }
-
-      @media (max-width: 480px) {
-        header img {
-          height: 40px;
-        }
-        .ghost {
-          display: none;
         }
       }
     </style>
   </head>
   <body>
     <header class="frame">
-      <a href="/" aria-label="Risemart">
+      <a href="/" aria-label="Risemart หน้าแรก">
         <picture>
           <source srcset="/assets/risemart-horizontal-dark.svg" media="(prefers-color-scheme: dark)" />
-          <img src="/assets/risemart-horizontal-color.svg" alt="Risemart" width="153" height="48" />
+          <img src="/assets/risemart-horizontal-white.svg" alt="Risemart" width="178" height="56" />
         </picture>
       </a>
-      <button class="ghost" type="button" disabled>
-        <span class="label">เข้าสู่ระบบร้านค้า</span><span class="soon">Soon</span>
-      </button>
     </header>
 
     <main class="frame">
-      <div>
-        <h1 class="rise">ทุกร้าน<br />เติบโตได้<span class="stamp" aria-label="(เร็วๆ นี้)">เร็วๆ นี้</span></h1>
-        <p class="lede rise" style="--i: 1">
-          <strong>หน้าร้านออนไลน์</strong>ที่แต่งเองได้โดยไม่ต้อง<span class="nw">เขียนโค้ด</span> รับเงินผ่าน
-          <strong>PromptPay ของร้าน</strong>โดยตรง และ<strong>ตลาดกลาง</strong>ที่พาคนซื้อมาถึงร้านคุณ
-        </p>
-        <button class="cta rise" style="--i: 2" type="button" disabled>
-          เปิดร้านกับ Risemart<span class="soon">Soon</span>
-        </button>
-        <p class="note rise" style="--i: 3">ตอนนี้กำลังพัฒนา จะเปิดให้ร้านกลุ่มแรกทดลองก่อน</p>
+      <div class="sign" role="img" aria-label="ป้ายหน้าร้าน: Risemart เปิดเร็วๆ นี้">
+        <svg viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M22 36 L50 4 L78 36" fill="none" stroke="var(--string)" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+          <circle cx="50" cy="4" r="3.2" fill="var(--gold)" />
+        </svg>
+        <div class="board" aria-hidden="true">
+          <small>ร้านของเรากำลังจะเปิด</small>
+          <strong>เร็วๆ นี้</strong>
+          <div class="hours"><span>OPENING SOON</span><span class="dot"></span><span>RISEMART.SHOP</span></div>
+        </div>
       </div>
+
+      <h1 class="rise"><span class="nw">ทุกร้านเติบโตได้</span>ที่ Risemart</h1>
+      <p class="lede rise" style="--i: 1">
+        หน้าร้านออนไลน์ที่แต่งเองได้โดยไม่ต้อง<span class="nw">เขียนโค้ด</span> รับเงินผ่าน PromptPay
+        ของร้านโดยตรง และตลาดกลางที่พาคนซื้อมาถึงร้านคุณ
+      </p>
     </main>
 
     <footer class="frame">
       <span>© 2026 Risemart</span>
-      <span>risemart.shop</span>
+      <span>ตอนนี้กำลังพัฒนา จะเปิดให้ร้านกลุ่มแรกทดลองก่อน</span>
     </footer>
   </body>
 </html>
