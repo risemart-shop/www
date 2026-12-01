@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Risemart — ทุกร้านเติบโตได้</title>
+    <meta
+      name="description"
+      content="หน้าร้านออนไลน์ที่แต่งเองได้โดยไม่ต้องเขียนโค้ด รับเงินผ่าน PromptPay ของร้านโดยตรง และตลาดกลางที่พาคนซื้อมาถึงร้าน เร็วๆ นี้"
+    />
+    <link rel="canonical" href="https://risemart.shop/" />
+    <meta name="theme-color" content="#F4F7FF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1E4A" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://risemart.shop/" />
+    <meta property="og:title" content="Risemart — ทุกร้านเติบโตได้" />
+    <meta property="og:description" content="หน้าร้านออนไลน์ที่แต่งเองได้ รับเงินผ่าน PromptPay ของร้าน เร็วๆ นี้" />
+    <meta property="og:image" content="https://risemart.shop/assets/og.png" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        --rise: #1f6bff;
+        --bag: #a9c4ff;
+        --gold: #f6b73c;
+        --navy: #0b1e4a;
+        --mist: #f4f7ff;
+
+        --bg: var(--mist);
+        --fg: var(--navy);
+        --muted: #4a5878;
+        --line: rgb(11 30 74 / 0.08);
+        --stamp: var(--rise);
+        --btn-bg: var(--bag);
+        --btn-fg: var(--navy);
+        --pill-bg: rgb(255 255 255 / 0.7);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: var(--navy);
+          --fg: var(--mist);
+          --muted: #a8b6d6;
+          --line: rgb(169 196 255 / 0.09);
+          --stamp: var(--bag);
+          --btn-bg: rgb(169 196 255 / 0.16);
+          --btn-fg: var(--mist);
+          --pill-bg: rgb(169 196 255 / 0.18);
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        color-scheme: light dark;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: Anuphan, system-ui, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .frame {
+        width: min(100% - 32px, 1200px);
+        margin-inline: auto;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-block: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      header img {
+        display: block;
+        height: 48px;
+        width: auto;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        border: 0;
+        cursor: not-allowed;
+      }
+      .soon {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 1px 8px;
+        border-radius: 999px;
+        background: var(--pill-bg);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.6;
+      }
+      .ghost {
+        padding: 6px 8px 6px 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: none;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      main {
+        position: relative;
+        flex: 1;
+        display: grid;
+        place-items: center;
+        padding-block: 96px;
+        text-align: center;
+        isolation: isolate;
+      }
+      /* Grid fades toward the edges, like graph paper under the stamp. */
+      main::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 64px 64px,
+          linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 64px 64px;
+        mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      }
+
+      h1 {
+        position: relative;
+        display: inline-block;
+        margin: 0;
+        font-size: clamp(56px, 13vw, 128px);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      .stamp {
+        position: absolute;
+        right: -0.55em;
+        top: -0.35em;
+        padding: 0 0.35em;
+        border: 3px solid var(--stamp);
+        background: var(--bg);
+        border-radius: 10px;
+        color: var(--stamp);
+        font-size: clamp(18px, 2.6vw, 26px);
+        font-weight: 700;
+        letter-spacing: 0;
+        line-height: 1.6;
+        white-space: nowrap;
+        /* -8deg matches the lean of the cat's raised paw. */
+        transform: rotate(-8deg);
+      }
+
+      .lede {
+        max-width: 34em;
+        margin: 28px auto 0;
+        font-size: clamp(16px, 2.2vw, 19px);
+        color: var(--muted);
+        text-wrap: balance;
+      }
+      .nw {
+        white-space: nowrap;
+      }
+      .lede strong {
+        font-weight: 500;
+        color: var(--fg);
+      }
+
+      .cta {
+        margin-top: 36px;
+        padding: 12px 14px 12px 22px;
+        border-radius: 12px;
+        background: var(--btn-bg);
+        color: var(--btn-fg);
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .note {
+        margin: 16px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 24px;
+        padding-block: 24px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .rise {
+          animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+          animation-delay: calc(var(--i, 0) * 90ms);
+        }
+        .stamp {
+          animation: stamp 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) 0.55s both;
+        }
+        @keyframes rise {
+          from {
+            opacity: 0;
+            transform: translateY(16px);
+          }
+        }
+        @keyframes stamp {
+          from {
+            opacity: 0;
+            transform: rotate(-14deg) scale(1.6);
+          }
+        }
+      }
+
+      @media (max-width: 480px) {
+        header img {
+          height: 40px;
+        }
+        .ghost {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="frame">
+      <a href="/" aria-label="Risemart">
+        <picture>
+          <source srcset="/assets/risemart-horizontal-dark.svg" media="(prefers-color-scheme: dark)" />
+          <img src="/assets/risemart-horizontal-color.svg" alt="Risemart" width="153" height="48" />
+        </picture>
+      </a>
+      <button class="ghost" type="button" disabled>
+        <span class="label">เข้าสู่ระบบร้านค้า</span><span class="soon">Soon</span>
+      </button>
+    </header>
+
+    <main class="frame">
+      <div>
+        <h1 class="rise">ทุกร้าน<br />เติบโตได้<span class="stamp" aria-label="(เร็วๆ นี้)">เร็วๆ นี้</span></h1>
+        <p class="lede rise" style="--i: 1">
+          <strong>หน้าร้านออนไลน์</strong>ที่แต่งเองได้โดยไม่ต้อง<span class="nw">เขียนโค้ด</span> รับเงินผ่าน
+          <strong>PromptPay ของร้าน</strong>โดยตรง และ<strong>ตลาดกลาง</strong>ที่พาคนซื้อมาถึงร้านคุณ
+        </p>
+        <button class="cta rise" style="--i: 2" type="button" disabled>
+          เปิดร้านกับ Risemart<span class="soon">Soon</span>
+        </button>
+        <p class="note rise" style="--i: 3">ตอนนี้กำลังพัฒนา จะเปิดให้ร้านกลุ่มแรกทดลองก่อน</p>
+      </div>
+    </main>
+
+    <footer class="frame">
+      <span>© 2026 Risemart</span>
+      <span>risemart.shop</span>
+    </footer>
+  </body>
+</html>
