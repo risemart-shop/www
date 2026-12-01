@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th">
+<html lang="th" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,8 +9,7 @@
       content="หน้าร้านออนไลน์ที่แต่งเองได้โดยไม่ต้องเขียนโค้ด รับเงินผ่าน PromptPay ของร้านโดยตรง และตลาดกลางที่พาคนซื้อมาถึงร้าน เร็วๆ นี้"
     />
     <link rel="canonical" href="https://risemart.shop/" />
-    <meta name="theme-color" content="#1F6BFF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B1E4A" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#BFD6FF" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://risemart.shop/" />
     <meta property="og:title" content="Risemart — ทุกร้านเติบโตได้" />
@@ -24,7 +23,23 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Runs before paint, so the saved theme and language never flash.
+      (() => {
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem('risemart') || '{}');
+        } catch {}
+        const root = document.documentElement;
+        root.dataset.theme = saved.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.lang = saved.lang || 'th';
+      })();
+    </script>
 
     <style>
       :root {
@@ -33,22 +48,42 @@
         --gold: #f6b73c;
         --navy: #0b1e4a;
         --mist: #f4f7ff;
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-        --bg: var(--rise);
-        --fg: #fff;
-        --line: rgb(255 255 255 / 0.22);
-        --string: var(--navy);
-        --sign: #fff;
-        --sign-fg: var(--navy);
+        --fg: var(--navy);
+        --muted: #3c4c70;
+        --wall: #fff6e8;
+        --wall-edge: #f1e3cb;
+        --stripe: #fff;
+        --shutter-a: #e3e9f4;
+        --shutter-b: #c3cee2;
+        --interior: #ffd88a;
+        --ground: #e6ebf6;
+        --ground-far: #f6f8fd;
+        --curb: #c4cee3;
+        --chip: #fff;
+        --chip-line: rgb(11 30 74 / 0.12);
+        --sign-glow: 0 18px 40px -18px rgb(11 30 74 / 0.45);
+        --night: 0;
+        --bulb: #f1e2c4;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: var(--navy);
-          --fg: var(--mist);
-          --line: rgb(169 196 255 / 0.16);
-          --string: var(--bag);
-          --sign: var(--mist);
-        }
+      [data-theme='dark'] {
+        --fg: var(--mist);
+        --muted: #b4c3e6;
+        --wall: #1c2f63;
+        --wall-edge: #15254f;
+        --stripe: #dfe8ff;
+        --shutter-a: #33477c;
+        --shutter-b: #24386a;
+        --interior: #ffc65c;
+        --ground: #0d1a42;
+        --ground-far: #070f2b;
+        --curb: #1d3068;
+        --chip: #13265a;
+        --chip-line: rgb(169 196 255 / 0.2);
+        --sign-glow: 0 18px 40px -18px rgb(0 0 0 / 0.7);
+        --night: 1;
+        --bulb: #ffd77a;
       }
 
       *,
@@ -57,7 +92,7 @@
         box-sizing: border-box;
       }
       html {
-        color-scheme: light dark;
+        overflow-x: clip;
         -webkit-text-size-adjust: 100%;
       }
       body {
@@ -65,11 +100,105 @@
         min-height: 100svh;
         display: flex;
         flex-direction: column;
-        background: var(--bg);
+        overflow: clip;
+        background: var(--navy);
         color: var(--fg);
         font-family: Anuphan, system-ui, sans-serif;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
+        transition: color 0.6s;
+      }
+      :lang(en) .display {
+        font-family: 'Plus Jakarta Sans', Anuphan, sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      /* Sky: two layers cross-fade, because gradients do not transition. */
+      .sky,
+      .sky::before,
+      .sky::after {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+      }
+      .sky {
+        background: linear-gradient(#a9c8ff 0%, #cfe0ff 45%, #ffe3bd 78%, #ffd29a 100%);
+      }
+      .sky::before {
+        content: '';
+        background: linear-gradient(#050f2e 0%, #0b1e4a 55%, #1d3576 100%);
+        opacity: var(--night);
+        transition: opacity 0.8s;
+      }
+      .sky::after {
+        content: '';
+        opacity: var(--night);
+        transition: opacity 1.2s;
+        background-image:
+          radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent),
+          radial-gradient(1px 1px at 22% 42%, #fff 50%, transparent),
+          radial-gradient(2px 2px at 34% 12%, #fff 50%, transparent),
+          radial-gradient(1px 1px at 46% 28%, #fff 50%, transparent),
+          radial-gradient(1.5px 1.5px at 58% 8%, #fff 50%, transparent),
+          radial-gradient(1px 1px at 66% 36%, #fff 50%, transparent),
+          radial-gradient(2px 2px at 78% 20%, #fff 50%, transparent),
+          radial-gradient(1px 1px at 88% 44%, #fff 50%, transparent),
+          radial-gradient(1.5px 1.5px at 94% 10%, #fff 50%, transparent),
+          radial-gradient(1px 1px at 6% 52%, #fff 50%, transparent),
+          radial-gradient(1px 1px at 40% 58%, #fff 50%, transparent),
+          radial-gradient(1.5px 1.5px at 72% 56%, #fff 50%, transparent);
+      }
+      .clouds {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: calc(1 - var(--night));
+        transition: opacity 0.8s;
+      }
+      .cloud {
+        position: absolute;
+        width: 220px;
+        height: 64px;
+        border-radius: 64px;
+        background: rgb(255 255 255 / 0.85);
+      }
+      .cloud::before,
+      .cloud::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        background: inherit;
+      }
+      .cloud::before {
+        width: 96px;
+        height: 96px;
+        left: 34px;
+        top: -48px;
+      }
+      .cloud::after {
+        width: 70px;
+        height: 70px;
+        left: 112px;
+        top: -30px;
+      }
+      .cloud:nth-child(1) {
+        top: 16%;
+        left: -6%;
+        scale: 0.9;
+      }
+      .cloud:nth-child(2) {
+        top: 30%;
+        right: -4%;
+        scale: 0.7;
+        opacity: 0.8;
+      }
+      .cloud:nth-child(3) {
+        top: 9%;
+        left: 58%;
+        scale: 0.5;
+        opacity: 0.7;
       }
 
       .frame {
@@ -78,12 +207,53 @@
       }
 
       header {
-        padding-block: 20px;
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-block: 16px;
       }
-      header img {
+
+      .controls {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        border: 1px solid var(--chip-line);
+        border-radius: 999px;
+        background: var(--chip);
+      }
+      .controls button {
+        display: grid;
+        place-items: center;
+        min-width: 40px;
+        height: 36px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 999px;
+        background: none;
+        color: inherit;
+        font: 500 14px/1 'Plus Jakarta Sans', Anuphan, sans-serif;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .controls button:hover {
+        background: var(--chip-line);
+      }
+      .controls button:focus-visible {
+        outline: 2px solid var(--rise);
+        outline-offset: 2px;
+      }
+      .controls svg {
+        width: 18px;
+        height: 18px;
+      }
+      .controls .moon,
+      [data-theme='dark'] .controls .sun {
+        display: none;
+      }
+      [data-theme='dark'] .controls .moon {
         display: block;
-        height: 56px;
-        width: auto;
       }
 
       main {
@@ -92,202 +262,487 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding-block: 24px 72px;
+        padding-block: 8px 48px;
         text-align: center;
       }
 
-      /* The sign hangs from a nail and swings from that point. */
-      .sign {
-        --w: clamp(240px, 64vw, 340px);
+      /* Scene. Everything inside is sized in cqw, so the shop scales as one drawing. */
+      .scene {
         position: relative;
-        width: var(--w);
-        padding-top: calc(var(--w) * 0.36);
-        transform-origin: 50% 0;
+        width: min(88vw, 520px);
+        container-type: inline-size;
+        margin-top: 40px;
       }
-      .swing {
+      .orb {
+        position: absolute;
+        left: 96%;
+        bottom: 4cqw;
+        width: 60cqw;
+        aspect-ratio: 1;
+        translate: -50% 30%;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffc95e 0 30%, rgb(255 200 100 / 0.5) 31%, rgb(255 180 80 / 0) 70%);
+        transition:
+          opacity 0.8s,
+          translate 1.4s var(--ease);
+        opacity: calc(1 - var(--night));
+        pointer-events: none;
+      }
+      [data-theme='dark'] .orb {
+        translate: -50% 110%;
+      }
+      .moon-orb {
+        position: absolute;
+        top: -4cqw;
+        right: -14cqw;
+        width: 16cqw;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        box-shadow:
+          inset -3.4cqw 1.6cqw 0 0 #fff4d6,
+          0 0 40px 6px rgb(255 244 214 / 0.25);
+        opacity: var(--night);
+        translate: 0 calc((1 - var(--night)) * 30cqw);
+        transition:
+          opacity 0.8s,
+          translate 1.4s var(--ease);
+        pointer-events: none;
+      }
+
+      .shop {
+        position: relative;
+        z-index: 1;
+      }
+      .nameboard {
+        display: grid;
+        place-items: center;
+        height: 15cqw;
+        margin-inline: 4cqw;
+        border-radius: 2cqw 2cqw 0 0;
+        background: var(--navy);
+        box-shadow: inset 0 -0.8cqw 0 rgb(0 0 0 / 0.25);
+      }
+      .nameboard img {
+        height: 13cqw;
+        width: auto;
+      }
+
+      .awning {
+        position: relative;
+        height: 9cqw;
+        border-radius: 1cqw 1cqw 0 0;
+        background: repeating-linear-gradient(90deg, var(--rise) 0 8.3334cqw, var(--stripe) 8.3334cqw 16.6667cqw);
+        box-shadow: inset 0 1.6cqw 0 rgb(0 0 0 / 0.1);
+      }
+      .awning::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        height: 4.17cqw;
+        background:
+          radial-gradient(circle 4.17cqw at 50% 0, var(--rise) 97%, transparent) 0 0 / 16.6667cqw 100% repeat-x,
+          radial-gradient(circle 4.17cqw at 50% 0, var(--stripe) 97%, transparent) 8.3334cqw 0 / 16.6667cqw 100% repeat-x;
+        z-index: 3;
+      }
+
+      .facade {
+        position: relative;
+        margin-inline: 4cqw;
+        padding: 3cqw 6cqw 0;
+        background: linear-gradient(90deg, var(--wall-edge), var(--wall) 12%, var(--wall) 88%, var(--wall-edge));
+        transition: background 0.6s;
+      }
+      .doorway {
+        position: relative;
+        height: 58cqw;
+        overflow: hidden;
+        border-radius: 1cqw 1cqw 0 0;
+        background:
+          radial-gradient(60cqw 40cqw at 50% 100%, var(--interior), transparent 70%),
+          repeating-linear-gradient(transparent 0 11cqw, rgb(120 70 10 / 0.25) 11cqw 12cqw),
+          #f5b860;
+        box-shadow: inset 0 0 0 0.8cqw rgb(11 30 74 / 0.15);
+      }
+      [data-theme='dark'] .doorway {
+        box-shadow:
+          inset 0 0 0 0.8cqw rgb(0 0 0 / 0.3),
+          0 0 60px 10px rgb(255 190 80 / 0.35);
+      }
+      .counter {
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        bottom: 0;
+        height: 7cqw;
+        border-radius: 1cqw 1cqw 0 0;
+        background: var(--navy);
+      }
+      .cat {
+        position: absolute;
+        left: 50%;
+        bottom: 6cqw;
+        height: 22cqw;
+        translate: -50% 0;
+      }
+
+      .shutter {
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(var(--shutter-a) 0 2.6cqw, var(--shutter-b) 2.6cqw 3.2cqw);
+        border-bottom: 2.4cqw solid var(--shutter-b);
+        translate: 0 -60%;
+        transition: background 0.6s;
+      }
+      .shutter::after {
+        /* Handle on the bottom bar. */
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: -1.8cqw;
+        width: 9cqw;
+        height: 1.2cqw;
+        translate: -50% 0;
+        border-radius: 1cqw;
+        background: var(--navy);
+        opacity: 0.6;
+      }
+      .shutter-box {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 4cqw;
+        background: var(--shutter-b);
+        box-shadow: 0 0.6cqw 0 rgb(0 0 0 / 0.12);
+        z-index: 2;
+      }
+
+      .ground {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        width: 104vw;
+        height: 100vh;
+        translate: -50% 0;
+        background: linear-gradient(var(--curb) 0 1.4cqw, var(--ground) 1.4cqw, var(--ground-far) 60vh);
+        transition: background 0.6s;
+      }
+
+      .ground::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 1.4cqw;
+        width: 110cqw;
+        height: 36cqw;
+        translate: -50% 0;
+        background: radial-gradient(ellipse 50% 100% at 50% 0, rgb(255 190 90 / 0.4), transparent 75%);
+        opacity: var(--night);
+        transition: opacity 0.8s;
+      }
+      .bulbs {
+        position: absolute;
+        z-index: 4;
+        top: 11.2cqw;
+        left: 6cqw;
+        right: 6cqw;
+        height: 3cqw;
+        background: radial-gradient(circle 0.9cqw at 50% 50%, var(--bulb) 90%, transparent) 0 0 / 7cqw 100% repeat-x;
+        filter: drop-shadow(0 0 calc(var(--night) * 1.4cqw) #ffb347);
+        transition: filter 0.8s;
+      }
+
+      /* The hanging sign. JS rotates it with a pendulum; CSS keeps it still if JS is off. */
+      .sign {
+        position: absolute;
+        z-index: 4;
+        top: 24cqw;
+        left: 50%;
+        width: 46cqw;
+        margin-left: -23cqw;
+        padding-top: 7cqw;
         transform-origin: 50% 0;
+        cursor: grab;
+        touch-action: manipulation;
+        will-change: transform;
       }
       .sign svg {
         position: absolute;
         inset: 0 0 auto;
         width: 100%;
-        height: calc(var(--w) * 0.36 + 2px);
+        height: 7.4cqw;
         overflow: visible;
       }
       .board {
-        padding: 22px 20px 20px;
-        border-radius: 18px;
-        background: var(--sign);
-        color: var(--sign-fg);
+        padding: 2cqw 4cqw 2.4cqw;
+        border-radius: 2.4cqw;
+        background: #fff;
+        color: var(--navy);
+        box-shadow: var(--sign-glow);
+        transition: box-shadow 0.6s;
       }
       .board small {
         display: block;
-        font-size: 14px;
+        font-size: 3.2cqw;
         font-weight: 500;
         opacity: 0.7;
       }
       .board strong {
         display: block;
-        font-size: clamp(48px, 15vw, 76px);
+        font-size: 8.6cqw;
+        white-space: nowrap;
         font-weight: 700;
-        line-height: 1.25;
+        line-height: 1.2;
         letter-spacing: -0.02em;
       }
-      .board .hours {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 10px;
-        padding-top: 12px;
-        border-top: 2px dashed rgb(11 30 74 / 0.16);
-        font-size: 13px;
-        font-weight: 500;
-        letter-spacing: 0.08em;
-        white-space: nowrap;
-      }
-      .dot {
-        width: 8px;
-        height: 8px;
-        margin-top: 7px;
-        border-radius: 50%;
-        background: var(--gold);
+      :lang(en) .board strong {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        font-size: 7.4cqw;
+        letter-spacing: -0.04em;
       }
 
+      .copy {
+        position: relative;
+        z-index: 1;
+        margin-top: calc(min(88vw, 520px) * 0.07 + 40px);
+      }
       h1 {
-        margin: 56px 0 0;
-        font-size: clamp(32px, 6vw, 56px);
+        margin: 0;
+        font-size: clamp(34px, 6.4vw, 64px);
         font-weight: 700;
-        line-height: 1.3;
+        line-height: 1.2;
         letter-spacing: -0.01em;
         text-wrap: balance;
       }
       .lede {
-        max-width: 32em;
-        margin: 16px auto 0;
-        font-size: clamp(16px, 2.2vw, 19px);
+        max-width: 34em;
+        margin: 14px auto 0;
+        color: var(--muted);
+        font-size: clamp(16px, 2.1vw, 19px);
         text-wrap: balance;
+        transition: color 0.6s;
       }
       .nw {
         white-space: nowrap;
       }
 
-      @media (max-width: 480px) {
-        header img {
-          height: 44px;
-        }
-        .board .hours {
-          font-size: 11px;
-          letter-spacing: 0.04em;
-        }
-      }
-
       footer {
+        position: relative;
+        z-index: 1;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
-        gap: 8px 24px;
+        gap: 6px 24px;
         padding-block: 20px;
-        border-top: 1px solid var(--line);
         font-size: 13px;
+        color: var(--muted);
       }
 
       @media (prefers-reduced-motion: no-preference) {
-        .sign {
-          animation: swing 2.4s cubic-bezier(0.3, 0, 0.3, 1) 0.2s both;
+        .shutter {
+          animation: open 1.6s var(--ease) 0.3s both;
         }
-        /* On its own element, so it never restarts the load swing and always starts from rest. */
-        .swing.nudge {
-          animation: nudge 1.6s cubic-bezier(0.3, 0, 0.3, 1);
-        }
-        @keyframes swing {
-          0% {
-            transform: rotate(14deg);
-          }
-          22% {
-            transform: rotate(-9deg);
-          }
-          44% {
-            transform: rotate(5deg);
-          }
-          64% {
-            transform: rotate(-2.5deg);
-          }
-          82% {
-            transform: rotate(1deg);
-          }
-          100% {
-            transform: rotate(0);
-          }
-        }
-        @keyframes nudge {
-          15% {
-            transform: rotate(6deg);
-          }
-          40% {
-            transform: rotate(-3.5deg);
-          }
-          62% {
-            transform: rotate(1.5deg);
-          }
-          82% {
-            transform: rotate(-0.5deg);
-          }
-        }
-        .rise {
-          animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-          animation-delay: calc(0.5s + var(--i, 0) * 100ms);
-        }
-        @keyframes rise {
+        @keyframes open {
           from {
+            translate: 0 0;
+          }
+        }
+        .cat {
+          animation: peek 0.9s var(--ease) 1.2s both;
+        }
+        @keyframes peek {
+          from {
+            translate: -50% 40%;
             opacity: 0;
-            transform: translateY(14px);
+          }
+        }
+        [data-theme='dark'] .bulbs {
+          animation: twinkle 2.6s ease-in-out infinite alternate;
+        }
+        @keyframes twinkle {
+          to {
+            opacity: 0.75;
+          }
+        }
+        .cloud {
+          animation: drift 60s linear infinite alternate;
+        }
+        @keyframes drift {
+          to {
+            translate: 6vw 0;
           }
         }
       }
+
     </style>
   </head>
   <body>
+    <div class="sky" aria-hidden="true"></div>
+    <div class="clouds" aria-hidden="true">
+      <div class="cloud"></div>
+      <div class="cloud"></div>
+      <div class="cloud"></div>
+    </div>
+
     <header class="frame">
-      <a href="/" aria-label="Risemart หน้าแรก">
-        <picture>
-          <source srcset="/assets/risemart-horizontal-dark.svg" media="(prefers-color-scheme: dark)" />
-          <img src="/assets/risemart-horizontal-white.svg" alt="Risemart" width="178" height="56" />
-        </picture>
-      </a>
+      <div class="controls">
+        <button type="button" id="theme" data-i18n-label="theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
+        <button type="button" id="lang" data-i18n-label="lang" data-i18n="langBtn">EN</button>
+      </div>
     </header>
 
     <main class="frame">
-      <div class="sign" role="img" aria-label="ป้ายหน้าร้าน: Risemart เปิดเร็วๆ นี้">
-        <div class="swing">
-          <svg viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M22 36 L50 4 L78 36" fill="none" stroke="var(--string)" stroke-width="1.2" vector-effect="non-scaling-stroke" />
-            <circle cx="50" cy="4" r="3.2" fill="var(--gold)" />
+      <section class="scene" aria-hidden="true">
+        <div class="orb"></div>
+        <div class="moon-orb"></div>
+        <div class="shop">
+          <div class="nameboard"><img src="/assets/risemart-horizontal-white.svg" alt="" /></div>
+          <div class="awning"></div>
+          <div class="bulbs"></div>
+          <div class="facade">
+            <div class="doorway">
+              <img class="cat" src="/assets/risemart-symbol-color.svg" alt="" />
+              <div class="counter"></div>
+              <div class="shutter"></div>
+              <div class="shutter-box"></div>
+            </div>
+          </div>
+          <div class="ground"></div>
+        </div>
+        <div class="sign">
+          <svg viewBox="0 0 100 16" preserveAspectRatio="none">
+            <path d="M24 16 L50 2 L76 16" fill="none" stroke="#0b1e4a" stroke-width="1.4" vector-effect="non-scaling-stroke" />
+            <circle cx="50" cy="2" r="1.6" fill="#f6b73c" />
           </svg>
-          <div class="board" aria-hidden="true">
-            <small>ร้านของเรากำลังจะเปิด</small>
-            <strong>เร็วๆ นี้</strong>
-            <div class="hours"><span>OPENING SOON</span><span class="dot"></span><span>RISEMART.SHOP</span></div>
+          <div class="board">
+            <small data-i18n="signSmall">ร้านกำลังจะเปิด</small>
+            <strong data-i18n="signBig">เร็วๆ นี้</strong>
           </div>
         </div>
-      </div>
+      </section>
 
-      <h1 class="rise"><span class="nw">ทุกร้านเติบโตได้</span>ที่ Risemart</h1>
-      <p class="lede rise" style="--i: 1">
-        หน้าร้านออนไลน์ที่แต่งเองได้โดยไม่ต้อง<span class="nw">เขียนโค้ด</span> รับเงินผ่าน PromptPay
-        ของร้านโดยตรง และตลาดกลางที่พาคนซื้อมาถึงร้านคุณ
-      </p>
+      <div class="copy">
+        <h1 class="display" data-i18n="h1"><span class="nw">ทุกร้านเติบโตได้</span>ที่ Risemart</h1>
+        <p class="lede" data-i18n="lede">แต่งเว็บร้านเองได้โดยไม่ต้อง<span class="nw">เขียนโค้ด</span> ลูกค้าโอนเข้า PromptPay ของร้านตรงๆ</p>
+      </div>
     </main>
 
     <footer class="frame">
       <span>© 2026 Risemart</span>
-      <span>ตอนนี้กำลังพัฒนา จะเปิดให้ร้านกลุ่มแรกทดลองก่อน</span>
+      <span data-i18n="footer">ร้านกลุ่มแรกได้ลองใช้ก่อนเปิดจริง</span>
     </footer>
 
     <script>
-      // Hover starts one swing; it plays to the end before another can start.
-      const swing = document.querySelector('.swing');
-      document.querySelector('.sign').addEventListener('pointerenter', () => swing.classList.add('nudge'));
-      swing.addEventListener('animationend', () => swing.classList.remove('nudge'));
+      const text = {
+        th: {
+          title: 'Risemart — ทุกร้านเติบโตได้',
+          h1: '<span class="nw">ทุกร้านเติบโตได้</span>ที่ Risemart',
+          lede: 'แต่งเว็บร้านเองได้โดยไม่ต้อง<span class="nw">เขียนโค้ด</span> ลูกค้าโอนเข้า PromptPay ของร้านตรงๆ',
+          signSmall: 'ร้านกำลังจะเปิด',
+          signBig: 'เร็วๆ นี้',
+          footer: 'ร้านกลุ่มแรกได้ลองใช้ก่อนเปิดจริง',
+          langBtn: 'EN',
+          lang: 'Switch to English',
+          theme: 'สลับโหมดมืดและสว่าง',
+        },
+        en: {
+          title: 'Risemart — Where shops rise',
+          h1: 'Where shops rise',
+          lede: 'Design your shop’s website without code. Customers pay straight into your PromptPay.',
+          signSmall: 'Opening',
+          signBig: 'Soon',
+          footer: 'The first shops try it before launch.',
+          langBtn: 'ไทย',
+          lang: 'เปลี่ยนเป็นภาษาไทย',
+          theme: 'Toggle dark mode',
+        },
+      };
+      const root = document.documentElement;
+
+      const save = () => {
+        try {
+          localStorage.setItem('risemart', JSON.stringify({ theme: root.dataset.theme, lang: root.lang }));
+        } catch {}
+      };
+
+      const applyLang = () => {
+        const t = text[root.lang];
+        document.title = t.title;
+        document.querySelectorAll('[data-i18n]').forEach((el) => (el.innerHTML = t[el.dataset.i18n]));
+        document.querySelectorAll('[data-i18n-label]').forEach((el) => el.setAttribute('aria-label', t[el.dataset.i18nLabel]));
+      };
+      const applyTheme = () => {
+        document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === 'dark' ? '#050F2E' : '#BFD6FF';
+      };
+      applyLang();
+      applyTheme();
+
+      document.getElementById('lang').addEventListener('click', () => {
+        root.lang = root.lang === 'th' ? 'en' : 'th';
+        applyLang();
+        save();
+      });
+      document.getElementById('theme').addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        save();
+        kick(0.06);
+      });
+
+      // Pendulum for the sign: angle a (rad), velocity v. A push to the right is a negative angle (CSS rotates clockwise).
+      const sign = document.querySelector('.sign');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let a = 0;
+      let v = 0;
+      let last = 0;
+      let running = false;
+
+      const step = (now) => {
+        const dt = Math.min((now - last) / 1000, 1 / 30);
+        last = now;
+        v += (-38 * Math.sin(a) - 1.6 * v) * dt;
+        a += v * dt;
+        a = Math.max(-0.6, Math.min(0.6, a));
+        sign.style.transform = `rotate(${a}rad)`;
+        if (Math.abs(a) < 0.0005 && Math.abs(v) < 0.002) {
+          sign.style.transform = '';
+          running = false;
+          return;
+        }
+        requestAnimationFrame(step);
+      };
+      function kick(dv) {
+        if (still) {
+          return;
+        }
+        v += dv;
+        if (!running) {
+          running = true;
+          last = performance.now();
+          requestAnimationFrame(step);
+        }
+      }
+
+      sign.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'mouse') {
+          kick(Math.max(-0.5, Math.min(0.5, -e.movementX * 0.012)));
+        }
+      });
+      sign.addEventListener('pointerdown', (e) => {
+        const r = sign.getBoundingClientRect();
+        kick(e.clientX < r.left + r.width / 2 ? -1.4 : 1.4);
+      });
+
+      setTimeout(() => kick(-1.6), 1100);
     </script>
   </body>
 </html>
