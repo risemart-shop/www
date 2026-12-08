@@ -50,12 +50,12 @@
   to { transform: translateY(0); }
 }
 
-.has-motion [data-reveal] {
+.has-motion.reveal-ready [data-reveal] {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 580ms var(--ease-expo), transform 580ms var(--ease-expo);
 }
-.has-motion [data-reveal].is-visible {
+.has-motion.reveal-ready [data-reveal].is-visible {
   opacity: 1;
   transform: translateY(0);
 }

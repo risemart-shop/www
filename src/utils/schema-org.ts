@@ -119,7 +119,7 @@ export function buildSchemaGraph(locale: Locale): Record<string, unknown> {
         featureList: isEn
           ? [
               'Custom .risemart.shop brand storefront URL',
-              '8 customizable storefront themes with 14 Thai fonts',
+              'Planned Pilot scope: 2–3 basic templates with shop logo and brand color',
               'Guest checkout with no account registration',
               '15-minute atomic stock hold',
               'Direct PromptPay QR with satang matching and 2-layer slip check',
@@ -128,7 +128,7 @@ export function buildSchemaGraph(locale: Locale): Record<string, unknown> {
             ]
           : [
               'ลิงก์เว็บร้านของแบรนด์เอง .risemart.shop',
-              '8 ธีมเว็บร้าน ปรับสีแบรนด์และเลือกฟอนต์ไทยได้ 14 แบบ',
+              'แผนรอบ Pilot มีเทมเพลตพื้นฐาน 2–3 แบบ พร้อมใส่โลโก้และปรับสีแบรนด์',
               'ลูกค้าสั่งซื้อได้ทันทีโดยไม่ต้องสมัครสมาชิก',
               'จองสต็อกอัตโนมัติ 15 นาทีป้องกันการขายเกิน',
               'QR พร้อมเพย์ตรงเข้าบัญชีร้านพร้อมยอดเศษสตางค์และตรวจสลิป 2 ชั้น',

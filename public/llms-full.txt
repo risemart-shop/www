@@ -13,8 +13,8 @@ Risemart is a Thai social-commerce storefront platform built for independent Tha
 ## Core Capabilities (Pilot Scope)
 
 1. Brand-Owned Storefront (`yourshop.risemart.shop`)
-   - 8 distinct storefront themes: Luxe, Boutique, Minimal, Soft, Nature, Craft, Pop, and Street.
-   - Customizable brand primary color, Thai heading typography (14 Thai fonts supported in Back Office), banners, and re-orderable storefront sections (hero, product collections, brand story, customer reviews).
+   - The Pilot plan includes 2–3 basic templates with a shop logo and brand color.
+   - The landing page showcases eight example themes with interactive color and font previews.
    - Responsive across desktop (16:10) and mobile (in-app browsers for IG, Facebook, and LINE).
 
 2. Frictionless Guest Checkout & 15-Minute Atomic Stock Lock

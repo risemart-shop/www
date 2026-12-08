@@ -2,47 +2,34 @@
 
 [![Pages](https://github.com/risemart-shop/www/actions/workflows/pages.yml/badge.svg)](https://github.com/risemart-shop/www/actions/workflows/pages.yml)
 
-The pre-launch page of Risemart: a shopfront that opens its shutter while the beckoning cat waits for the first shops.
+Risemart's Thai and English pre-launch site. It explains the planned Pilot and lets visitors try examples of storefronts, orders, and PromptPay slip checks.
 
-[🌐 risemart.shop](https://risemart.shop) · [🎨 Brand kit](https://github.com/risemart-shop/brand)
+[Live site](https://risemart.shop) · [Brand kit](https://github.com/risemart-shop/brand)
 
-![Risemart shopfront at sunrise](./docs/preview.png#gh-light-mode-only)
+## Run locally
 
-![Risemart shopfront at night](./docs/preview-dark.png#gh-dark-mode-only)
-
-## Features
-
-- 🏪 A shopfront drawn in CSS: name board, striped awning, roller shutter and the cat behind the counter
-- 🪧 The "เร็วๆ นี้" sign swings like a pendulum. The mouse pushes it, and a tap pushes it on a phone
-- 🌅 Light mode is sunrise, dark mode is night with stars, a moon and the shop lights on
-- 🇹🇭 Thai and English. The page starts in Thai
-- 💾 The page remembers the theme and the language, and sets them before the first paint, so nothing flashes
-- ♿ With reduced motion on, the shutter stays open and the sign stays still
-- 📄 One HTML file with no build step and no dependencies
-
-## Files
-
-| Path                             | What it is                                                     |
-| -------------------------------- | -------------------------------------------------------------- |
-| `site/index.html`                | The page, with its CSS and JavaScript inline                   |
-| `site/assets/`, `site/favicon.*` | Logo, symbol and icons, copied from the brand kit              |
-| `site/CNAME`                     | The custom domain                                              |
-| `docs/`                          | The two screenshots in this README. They are not deployed      |
-| `.github/workflows/pages.yml`    | Publishes `site/` to GitHub Pages                              |
-
-If the brand kit changes, copy the files from it into `site/` again.
-
-## Preview
-
-Run this from the repo root, then open http://localhost:3000:
+Use Bun 1.4.5 and Node.js 22.23.4 or later.
 
 ```sh
-bun x serve site
+bun install --frozen-lockfile
+bun run dev
 ```
+
+Open <http://localhost:3000/th/> or <http://localhost:3000/en/>. The root route uses the saved language or the browser language.
+
+## Check and build
+
+```sh
+bun run check
+bun run build
+bun run preview
+```
+
+`src/pages/` contains the routes, `src/components/sections/` contains the landing page sections, and `src/styles/` contains the Tailwind entry point and section styles. Files in `public/` are copied to the build.
 
 ## Deploy
 
-A push to `main` that changes `site/` starts the Pages workflow. It publishes `site/` to GitHub Pages in about 20 seconds. The CDN can keep the old page for up to 10 minutes.
+The [Pages workflow](.github/workflows/pages.yml) checks and builds the site after changes to the site or build configuration land on `main`. It publishes `dist/` to GitHub Pages. The custom domain comes from `public/CNAME`.
 
 ## License
 

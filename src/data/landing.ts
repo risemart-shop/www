@@ -4,14 +4,14 @@ export const SEO_META: Record<Locale, { title: string; description: string; ogLo
   th: {
     title: 'Risemart | มีเว็บร้านของตัวเอง ขายง่ายขึ้นตั้งแต่ลิงก์แรก',
     description:
-      'เปิดเว็บร้านออนไลน์ของแบรนด์คุณเองที่ Risemart เลือกจาก 8 ธีมพร้อมใช้ ส่งลิงก์เดียวจากแชต จองสต็อก 15 นาที รับพร้อมเพย์ตรงเข้าบัญชีร้าน พร้อมตรวจสลิปในที่เดียว',
+      'เปิดเว็บร้านออนไลน์ของแบรนด์คุณเองที่ Risemart ดูตัวอย่างหน้าร้าน ส่งลิงก์เดียวจากแชต จองสต็อก 15 นาที รับพร้อมเพย์ตรงเข้าบัญชีร้าน พร้อมตรวจสลิปในที่เดียว',
     ogLocale: 'th_TH',
     ogAltLocale: 'en_US',
   },
   en: {
     title: 'Risemart | Your own shop website, ready from the first link',
     description:
-      'Launch your own brand storefront in Thailand on Risemart. Choose from 8 customizable themes, share one link from IG, Facebook, or LINE, hold stock for 15 minutes, and receive PromptPay directly with 2-layer slip verification.',
+      'Launch your own brand storefront in Thailand on Risemart. Explore the storefront demos, share one link from IG, Facebook, or LINE, hold stock for 15 minutes, and receive PromptPay directly with 2-layer slip verification.',
     ogLocale: 'en_US',
     ogAltLocale: 'th_TH',
   },
@@ -38,9 +38,9 @@ export const FAQ_ITEMS = [
   },
   {
     qTh: 'ร้านปรับแต่งหน้าตาเว็บร้านของตัวเองได้มากแค่ไหน?',
-    aTh: 'เลือกได้จาก 8 ธีมที่มีโครงสร้างหน้าแรกและการ์ดสินค้าต่างกัน พร้อมปรับสีหลักของแบรนด์ เลือกฟอนต์ภาษาไทย 14 แบบ ตั้งแบนเนอร์ และจัดเรียงบล็อกหน้าแรกอย่างเรื่องราวแบรนด์และรีวิวลูกค้าได้เองจากหลังร้าน',
+    aTh: 'รอบ Pilot วางแผนให้เลือกจาก 2–3 เทมเพลตพื้นฐาน พร้อมใส่โลโก้และปรับสีแบรนด์ ส่วน 8 ธีมบนหน้านี้เป็นเดโมให้ลองดูรูปแบบหน้าร้าน',
     qEn: 'How much can a merchant customize their storefront?',
-    aEn: 'Merchants choose from 8 structurally distinct themes, customize their brand primary color and 14 Thai fonts, upload banners, and arrange storefront blocks such as brand stories and customer reviews from Back Office.',
+    aEn: 'The Pilot plan includes 2–3 basic templates, a shop logo, and a brand color. You can explore eight example themes in the demo on this page.',
   },
   {
     qTh: 'ตอนนี้ Risemart เปิดให้ใช้งานทั่วไปแล้วหรือยัง?',

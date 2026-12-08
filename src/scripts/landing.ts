@@ -1252,8 +1252,6 @@ function initPlatform() {
 }
 
 function initReveals() {
-  requestAnimationFrame(() => root.classList.add('is-ready'));
-
   const nodes = document.querySelectorAll('[data-reveal]');
   if (!reducedMotion && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(
@@ -1269,6 +1267,7 @@ function initReveals() {
     );
 
     for (const el of nodes) io.observe(el);
+    root.classList.add('reveal-ready');
   } else {
     for (const el of nodes) el.classList.add('is-visible');
   }

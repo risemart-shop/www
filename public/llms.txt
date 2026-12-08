@@ -1,6 +1,6 @@
 # Risemart
 
-> Brand-owned online storefront and Thai social-commerce platform for independent sellers in Thailand. Each merchant gets a customizable `.risemart.shop` website with 8 themes, guest checkout, 15-minute stock holds, direct PromptPay transfers with 2-layer slip verification, LINE OA order alerts, and a shared marketplace directory.
+> Brand-owned online storefront and Thai social-commerce platform for independent sellers in Thailand. Each merchant gets a customizable `.risemart.shop` website with 2–3 basic templates planned for the Pilot, guest checkout, 15-minute stock holds, direct PromptPay transfers with 2-layer slip verification, LINE OA order alerts, and a shared marketplace directory.
 
 Risemart is currently preparing its first Pilot cohort in Thailand. Pricing plans and public signup dates are not yet announced.
 
