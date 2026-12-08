@@ -414,6 +414,10 @@
 
   const themeToggle = document.getElementById('theme-toggle');
   const langToggle = document.getElementById('lang-toggle');
+  const langDd = document.getElementById('lang-dd');
+  const langDdBtn = document.getElementById('lang-dd-btn');
+  const langDdMenu = document.getElementById('lang-dd-menu');
+  const langDdItems = [...document.querySelectorAll('[data-set-lang]')];
   const menuToggle = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -449,8 +453,11 @@
       : 'Risemart | มีเว็บร้านของตัวเอง ขายง่ายขึ้นตั้งแต่ลิงก์แรก';
     if (metaTheme) metaTheme.content = dark ? '#09090b' : '#ffffff';
 
-    langToggle.textContent = en ? 'ไทย' : 'EN';
+    langToggle.setAttribute('aria-checked', String(en));
     langToggle.setAttribute('aria-label', en ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English');
+    for (const item of langDdItems) {
+      item.setAttribute('aria-checked', String(item.dataset.setLang === root.lang));
+    }
     themeToggle.setAttribute('aria-label', en ? (dark ? 'Light mode' : 'Dark mode') : (dark ? 'สลับโหมดสว่าง' : 'สลับโหมดมืด'));
     themeToggle.setAttribute('aria-pressed', String(dark));
 
@@ -475,23 +482,75 @@
     saveSettings();
   });
 
+  function setLangDdOpen(open) {
+    if (!langDdBtn || !langDdMenu) return;
+    langDdBtn.setAttribute('aria-expanded', String(open));
+    langDdMenu.classList.toggle('is-open', open);
+    langDdMenu.setAttribute('aria-hidden', String(!open));
+    langDdMenu.inert = !open;
+  }
+
+  function setDrawerOpen(open) {
+    if (!menuToggle || !mobileDrawer) return;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    mobileDrawer.classList.toggle('is-open', open);
+    mobileDrawer.setAttribute('aria-hidden', String(!open));
+    mobileDrawer.inert = !open;
+  }
+
   langToggle.addEventListener('click', () => {
     root.lang = root.lang === 'th' ? 'en' : 'th';
     saveSettings();
   });
 
-  menuToggle.addEventListener('click', () => {
-    const open = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!open));
-    mobileDrawer.hidden = open;
+  if (langDdBtn && langDdMenu) {
+    langDdBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = !langDdMenu.classList.contains('is-open');
+      if (next) setDrawerOpen(false);
+      setLangDdOpen(next);
+    });
+    for (const item of langDdItems) {
+      item.addEventListener('click', () => {
+        if (root.lang !== item.dataset.setLang) {
+          root.lang = item.dataset.setLang;
+          saveSettings();
+        }
+        setLangDdOpen(false);
+      });
+    }
+  }
+
+  menuToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const next = !mobileDrawer.classList.contains('is-open');
+    if (next) setLangDdOpen(false);
+    setDrawerOpen(next);
   });
 
   for (const link of mobileDrawer.querySelectorAll('a')) {
-    link.addEventListener('click', () => {
-      menuToggle.setAttribute('aria-expanded', 'false');
-      mobileDrawer.hidden = true;
-    });
+    link.addEventListener('click', () => setDrawerOpen(false));
   }
+
+  document.addEventListener('click', (e) => {
+    if (langDdMenu && langDdMenu.classList.contains('is-open') && langDd && !langDd.contains(e.target)) {
+      setLangDdOpen(false);
+    }
+    if (mobileDrawer && mobileDrawer.classList.contains('is-open') && !mobileDrawer.contains(e.target) && !menuToggle.contains(e.target)) {
+      setDrawerOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (langDdMenu && langDdMenu.classList.contains('is-open')) {
+      setLangDdOpen(false);
+      langDdBtn.focus();
+    } else if (mobileDrawer && mobileDrawer.classList.contains('is-open')) {
+      setDrawerOpen(false);
+      menuToggle.focus();
+    }
+  });
 
   /* ==================== LIVE SHOP-ADDRESS COMPOSER ==================== */
 

@@ -67,7 +67,73 @@
             <path d="M12 2.5V4.5M12 19.5V21.5M4.5 12H2.5M21.5 12H19.5M5.6 5.6L7 7M17 17L18.4 18.4M18.4 5.6L17 7M7 17L5.6 18.4" />
           </svg>
         </button>
-        <button id="lang-toggle" class="nav-lang-btn num" type="button" aria-label="Switch to English">EN</button>
+        <button id="lang-toggle" class="lang-switch num" type="button" role="switch" aria-checked="false" aria-label="Switch to English">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <span class="lang-opt" data-lang-opt="th">
+            <svg class="lang-flag" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+              <rect width="20" height="20" fill="#A51931" />
+              <rect y="3.33" width="20" height="13.34" fill="#F4F5F8" />
+              <rect y="6.67" width="20" height="6.66" fill="#2D2A4A" />
+            </svg>
+            <span class="lang-code">TH</span>
+          </span>
+          <span class="lang-opt" data-lang-opt="en">
+            <svg class="lang-flag" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+              <rect width="20" height="20" fill="#012169" />
+              <path d="M0 0L20 20M20 0L0 20" stroke="#FFF" stroke-width="3.4" />
+              <path d="M0 0L20 20M20 0L0 20" stroke="#C8102E" stroke-width="1.6" />
+              <path d="M10 0V20M0 10H20" stroke="#FFF" stroke-width="5.2" />
+              <path d="M10 0V20M0 10H20" stroke="#C8102E" stroke-width="3" />
+            </svg>
+            <span class="lang-code">EN</span>
+          </span>
+        </button>
+
+        <div class="lang-dd" id="lang-dd">
+          <button id="lang-dd-btn" class="lang-dd-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-dd-menu" aria-label="เลือกภาษา" data-en-label="Choose language">
+            <svg class="lang-flag lang-flag--th" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <rect width="20" height="20" fill="#A51931" />
+              <rect y="3.33" width="20" height="13.34" fill="#F4F5F8" />
+              <rect y="6.67" width="20" height="6.66" fill="#2D2A4A" />
+            </svg>
+            <svg class="lang-flag lang-flag--en" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <rect width="20" height="20" fill="#012169" />
+              <path d="M0 0L20 20M20 0L0 20" stroke="#FFF" stroke-width="3.4" />
+              <path d="M0 0L20 20M20 0L0 20" stroke="#C8102E" stroke-width="1.6" />
+              <path d="M10 0V20M0 10H20" stroke="#FFF" stroke-width="5.2" />
+              <path d="M10 0V20M0 10H20" stroke="#C8102E" stroke-width="3" />
+            </svg>
+            <svg class="lang-dd-chev" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9L12 15L18 9" />
+            </svg>
+          </button>
+          <div class="lang-dd-menu" id="lang-dd-menu" role="menu" aria-hidden="true" inert>
+            <button type="button" class="lang-dd-item" style="--i:0" role="menuitemradio" data-set-lang="th" aria-checked="true">
+              <svg class="lang-flag" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <rect width="20" height="20" fill="#A51931" />
+                <rect y="3.33" width="20" height="13.34" fill="#F4F5F8" />
+                <rect y="6.67" width="20" height="6.66" fill="#2D2A4A" />
+              </svg>
+              <span>ภาษาไทย</span>
+              <svg class="lang-dd-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 13L9 17L19 7" />
+              </svg>
+            </button>
+            <button type="button" class="lang-dd-item" style="--i:1" role="menuitemradio" data-set-lang="en" aria-checked="false">
+              <svg class="lang-flag" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <rect width="20" height="20" fill="#012169" />
+                <path d="M0 0L20 20M20 0L0 20" stroke="#FFF" stroke-width="3.4" />
+                <path d="M0 0L20 20M20 0L0 20" stroke="#C8102E" stroke-width="1.6" />
+                <path d="M10 0V20M0 10H20" stroke="#FFF" stroke-width="5.2" />
+                <path d="M10 0V20M0 10H20" stroke="#C8102E" stroke-width="3" />
+              </svg>
+              <span>English</span>
+              <svg class="lang-dd-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 13L9 17L19 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
         <button id="menu-toggle" class="nav-icon-btn nav-menu-btn" type="button" aria-label="เปิดเมนูนำทาง"
           data-en-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg class="ic-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
@@ -80,11 +146,11 @@
       </div>
     </div>
 
-    <div class="mobile-drawer" id="mobile-drawer" hidden>
-      <a href="#journey" data-en="How it works">ขั้นตอนขาย</a>
-      <a href="#themes" data-en="8 Themes">8 ธีมร้าน</a>
-      <a href="#platform" data-en="Marketplace & Back Office">ตลาดและหลังร้าน</a>
-      <a href="#pilot" data-en="First Pilot">รอบ Pilot</a>
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
+      <a href="#journey" style="--i:0" data-en="How it works">ขั้นตอนขาย</a>
+      <a href="#themes" style="--i:1" data-en="8 Themes">8 ธีมร้าน</a>
+      <a href="#platform" style="--i:2" data-en="Marketplace & Back Office">ตลาดและหลังร้าน</a>
+      <a href="#pilot" style="--i:3" data-en="First Pilot">รอบ Pilot</a>
     </div>
   </header>
 
