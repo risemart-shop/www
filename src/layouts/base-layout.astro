@@ -98,7 +98,7 @@ const schema = buildSchemaGraph(locale);
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
 
-  <body id="top">
+  <body id="top" class="m-0 overflow-x-clip bg-page text-ink">
     <slot />
     <script id="rm-assets" type="application/json" set:html={JSON.stringify(brandImages)} />
     <script src="@/scripts/landing.ts"></script>

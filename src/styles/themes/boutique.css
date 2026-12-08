@@ -1,0 +1,244 @@
+/* ==================== THEME 2: BOUTIQUE (PIPATCHARA — Asymmetric Magazine Cover + Editorial Grid) ==================== */
+
+.th-boutique { background: var(--t-bg); color: var(--t-text); }
+.bt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px clamp(16px, 3vw, 34px);
+  border-bottom: 1px solid var(--t-line);
+}
+.bt-brand {
+  font-family: var(--t-heading);
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  color: var(--t-text);
+}
+.bt-sub { font-size: 12.5px; color: var(--t-muted); }
+.bt-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t-text);
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+.bt-cart:hover { color: var(--t-primary); border-bottom-color: var(--t-primary); }
+
+.bt-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(18px, 3vw, 36px);
+  padding: 18px clamp(16px, 3vw, 34px);
+  align-items: stretch;
+  border-bottom: 1px solid var(--t-line);
+}
+.bt-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.bt-index {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--t-primary);
+  font-weight: 600;
+}
+.bt-index-line { flex: 1; height: 1px; background: var(--t-line); }
+.bt-h3 {
+  max-width: 19ch;
+  font-family: var(--t-heading);
+  font-weight: var(--t-weight);
+  font-size: clamp(1.38rem, 2.3vw, 2rem);
+  line-height: 1.28;
+  color: var(--t-text);
+}
+.bt-bio { font-size: 13.5px; line-height: 1.65; color: var(--t-muted); }
+.bt-hero-meta {
+  padding-top: 12px;
+  border-top: 1px solid var(--t-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--t-muted);
+}
+.bt-more {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--t-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.bt-more:hover span { transform: translateX(4px); }
+.bt-more span { transition: transform 220ms var(--ease-out); }
+
+.bt-hero-media {
+  position: relative;
+  background: var(--t-surface);
+  overflow: hidden;
+}
+.bt-hero-media img { width: 100%; height: 100%; min-height: 175px; max-height: 205px; object-fit: cover; }
+.bt-caption {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  background: rgba(244, 239, 231, 0.92);
+  color: #1d1a16;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+}
+
+.bt-editorial { padding: 16px clamp(16px, 3vw, 34px) 22px; }
+.bt-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.bt-sec-title {
+  font-family: var(--t-heading);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+.bt-sec-num { font-size: 12px; color: var(--t-muted); letter-spacing: 0.12em; }
+
+/* Asymmetric Editorial Grid: Tall 2-row left sculptural card + 2 stacked horizontal cards right */
+.bt-asym {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.bt-tall {
+  position: relative;
+  min-height: 290px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: #231d17;
+}
+.bt-tall img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  transition: transform 900ms var(--ease-expo);
+}
+.bt-tall:hover img { transform: scale(1.04); }
+.bt-tall-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 13, 10, 0.04) 22%, rgba(16, 13, 10, 0.72) 58%, rgba(14, 11, 9, 0.94) 100%);
+}
+.bt-tall-over {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 20px;
+  color: #fbf8f3;
+}
+.bt-tall-over .bt-no { color: rgba(251, 248, 243, 0.8); }
+.bt-tall-title {
+  margin-top: 2px;
+  font-family: var(--t-heading);
+  font-weight: var(--t-weight);
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: #ffffff;
+}
+.bt-tall-note { margin-top: 3px; font-size: 12.5px; color: rgba(251, 248, 243, 0.82); }
+.bt-tall-foot {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.bt-tall-price { font-size: 1rem; font-weight: 700; color: #ffffff; }
+.bt-tall-add {
+  min-height: 36px;
+  padding: 0 14px;
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.bt-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; }
+.bt-row-card {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 14px;
+  padding: 10px;
+  background: var(--t-surface);
+  border: 1px solid var(--t-line);
+  align-items: center;
+  transition: border-color 240ms var(--ease-out);
+}
+.bt-row-card:hover { border-color: var(--t-primary); }
+.bt-row-photo {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--t-accent);
+}
+.bt-row-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-expo);
+}
+.bt-row-card:hover .bt-row-photo img { transform: scale(1.05); }
+.bt-no {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.15rem;
+  color: var(--t-muted);
+  display: block;
+  transition: color 240ms var(--ease-out);
+}
+.bt-row-card:hover .bt-no { color: var(--t-primary); }
+.bt-row-title {
+  margin-top: 2px;
+  font-family: var(--t-heading);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.32;
+  color: var(--t-text);
+}
+.bt-row-note { margin-top: 3px; font-size: 12.5px; color: var(--t-muted); }
+.bt-row-foot {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bt-row-price { font-size: 14.5px; font-weight: 700; color: var(--t-text); }
+.bt-add {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--t-primary);
+  color: var(--t-primary);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+.bt-add:hover { background: var(--t-primary); color: var(--t-on-primary); }

@@ -25,8 +25,8 @@ const swatches = [
     <div class="section-head section-head--row" data-reveal>
       <div>
         <h2 id="themes-title" class="section-h2">
-          <span class="h2-line" set:html={txt('8 ธีมเว็บร้าน โครงสร้างเฉพาะตัว', '8 distinct storefront architectures')} />
-          <span class="h2-line" set:html={txt('ปรับสี ฟอนต์ และหน้าแรกได้จากหลังร้าน', 'shaped around your brand')} />
+          <span class="block" set:html={txt('8 ธีมเว็บร้าน โครงสร้างเฉพาะตัว', '8 distinct storefront architectures')} />
+          <span class="block" set:html={txt('ปรับสี ฟอนต์ และหน้าแรกได้จากหลังร้าน', 'shaped around your brand')} />
         </h2>
         <p
           class="section-lead"
@@ -36,7 +36,7 @@ const swatches = [
           )}
         />
       </div>
-      <div class="vp-switch" role="group" aria-label={pick(locale, 'ขนาดหน้าจอตัวอย่าง', 'Preview viewport')}>
+      <div class="inline-flex rounded-full border border-divider bg-page-subtle p-1" role="group" aria-label={pick(locale, 'ขนาดหน้าจอตัวอย่าง', 'Preview viewport')}>
         <button type="button" class="vp-btn" data-vp="desktop" aria-pressed="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2.5" y="4" width="19" height="12.5" rx="2" />
@@ -54,8 +54,8 @@ const swatches = [
       </div>
     </div>
 
-    <div class="swatch-strip-wrap" data-reveal>
-      <div class="swatch-strip" id="swatch-strip" role="tablist" aria-label={pick(locale, 'เลือกธีมเว็บร้าน 8 แบบ', 'Select one of 8 shop themes')}>
+    <div class="relative mt-7 swatch-strip-wrap" data-reveal>
+      <div class="flex flex-wrap gap-2 py-1.5 swatch-strip" id="swatch-strip" role="tablist" aria-label={pick(locale, 'เลือกธีมเว็บร้าน 8 แบบ', 'Select one of 8 shop themes')}>
         {
           swatches.map((sw, idx) => (
             <button
@@ -73,13 +73,13 @@ const swatches = [
       </div>
     </div>
 
-    <div class="atelier-customizer" id="atelier-customizer" data-reveal>
-      <div class="ac-group">
+    <div class="mt-3.5 flex flex-wrap items-center gap-x-4.5 gap-y-2.5 rounded-2xl border border-divider bg-page-subtle px-4 py-2.5 atelier-customizer" id="atelier-customizer" data-reveal>
+      <div class="flex flex-wrap items-center gap-2.5">
         <span class="ac-label">{pick(locale, 'สีหลักแบรนด์', 'Brand color')}</span>
-        <div class="ac-colors" id="ac-colors" role="radiogroup" aria-label={pick(locale, 'เลือกสีหลักของร้าน', 'Select brand primary color')}></div>
+        <div class="inline-flex items-center gap-1.75 ac-colors" id="ac-colors" role="radiogroup" aria-label={pick(locale, 'เลือกสีหลักของร้าน', 'Select brand primary color')}></div>
       </div>
       <div class="ac-divider" aria-hidden="true"></div>
-      <div class="ac-group">
+      <div class="flex flex-wrap items-center gap-2.5">
         <span class="ac-label">{pick(locale, 'ฟอนต์หัวข้อ', 'Heading font')}</span>
         <div class="ac-fonts" id="ac-fonts" role="radiogroup" aria-label={pick(locale, 'เลือกฟอนต์หัวข้อของร้าน', 'Select storefront heading font')}></div>
       </div>

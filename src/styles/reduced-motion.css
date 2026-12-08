@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .journey-track { height: auto; }
+  .journey-pin { position: static; height: auto; padding-block: clamp(72px, 8vw, 96px); }
+  .journey-steps { display: flex; flex-direction: column; }
+  .j-item { grid-area: auto; opacity: 1; visibility: visible; pointer-events: auto; }
+  .j-item:not(.is-active) .j-body { grid-template-rows: 0fr; }
+  .journey-rail { display: none; }
+  .has-motion [data-enter],
+  .has-motion [data-reveal] { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .status-dot::after,
+  .mascot-badge img,
+  #af-cart-count.is-bump,
+  .nt-arch img,
+  .pp-sticker,
+  .pp-ribbon-track,
+  .st-ticker-track,
+  .cr-card:hover .cr-tag,
+  .mkt-card,
+  .bo-row { animation: none !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

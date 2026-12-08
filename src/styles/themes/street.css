@@ -1,0 +1,213 @@
+/* ==================== THEME 8: STREET (Rubber Killer — Blueprint Hero + Lime Ticker + NUMBERED INDEX WIPE LIST) ==================== */
+
+.th-street {
+  background: var(--t-bg);
+  color: var(--t-text);
+  font-family: "Bai Jamjuree", var(--font-thai);
+}
+.st-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px clamp(16px, 3vw, 32px);
+  border-bottom: 1px solid var(--t-line);
+}
+.st-brand-wrap { display: flex; align-items: baseline; gap: 12px; }
+.st-brand {
+  font-family: var(--t-heading);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  color: var(--t-text);
+}
+.st-coords { font-size: 11px; color: var(--t-muted); letter-spacing: 0.1em; }
+.st-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--t-primary);
+  color: var(--t-primary);
+  font-family: var(--t-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+.st-cart:hover { background: var(--t-primary); color: var(--t-on-primary); }
+
+.st-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  padding: 18px clamp(16px, 3vw, 32px);
+  align-items: center;
+  background:
+    radial-gradient(ellipse 68% 60% at 86% 18%, color-mix(in srgb, var(--t-primary) 18%, transparent), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 36px 36px;
+}
+.st-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--t-primary);
+}
+.st-h3 {
+  margin-top: 8px;
+  max-width: 18ch;
+  font-family: var(--t-heading);
+  font-weight: var(--t-weight);
+  font-size: clamp(1.38rem, 2.4vw, 1.98rem);
+  line-height: 1.24;
+  color: var(--t-text);
+}
+.st-bio { margin-top: 10px; font-size: 13.5px; line-height: 1.6; color: var(--t-muted); }
+.st-cta {
+  margin-top: 18px;
+  min-height: 42px;
+  padding: 0 22px;
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+  font-family: var(--t-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+  transition: transform 160ms var(--ease-out);
+}
+.st-cta:hover { transform: translateY(-2px); }
+
+.st-hero-media {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #141519;
+  aspect-ratio: 16 / 10;
+  max-height: 195px;
+  overflow: hidden;
+}
+.st-hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.st-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  background: #0f1012;
+  border: 1px solid var(--t-primary);
+  color: var(--t-primary);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.st-ticker {
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+  padding: 8px 0;
+  overflow: hidden;
+}
+.st-ticker-track {
+  white-space: nowrap;
+  font-family: var(--t-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  animation: tickerSlide 20s linear infinite;
+}
+@keyframes tickerSlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
+}
+
+.st-index { padding: 12px clamp(16px, 3vw, 32px) 18px; }
+.st-index-head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--t-line);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--t-muted);
+}
+.st-rows { display: flex; flex-direction: column; }
+.st-row {
+  position: relative;
+  border-bottom: 1px solid var(--t-line);
+  overflow: hidden;
+}
+/* Signature Left-to-Right Acid-Lime Flood Wipe on Hover! */
+.st-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--t-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 360ms var(--ease-expo);
+}
+.st-row:hover::before { transform: scaleX(1); }
+
+.st-row-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 38px 62px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 10px;
+  transition: color 220ms var(--ease-out);
+}
+.st-no {
+  font-family: var(--t-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--t-primary);
+  transition: color 220ms var(--ease-out);
+}
+.st-thumb {
+  width: 62px;
+  height: 62px;
+  overflow: hidden;
+  background: #202229;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+.st-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 380ms var(--ease-expo); }
+.st-row:hover .st-thumb img { transform: scale(1.07); }
+.st-info { min-width: 0; }
+.st-title {
+  font-family: var(--t-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--t-text);
+  transition: color 220ms var(--ease-out);
+}
+.st-note { display: block; margin-top: 2px; font-size: 11.5px; letter-spacing: 0.08em; color: var(--t-muted); transition: color 220ms var(--ease-out); }
+.st-right { display: flex; align-items: center; gap: 16px; }
+.st-price { font-family: var(--t-heading); font-size: 1.05rem; font-weight: 700; color: var(--t-text); transition: color 220ms var(--ease-out); }
+.st-add {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--t-primary);
+  color: var(--t-primary);
+  font-family: var(--t-heading);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+.st-arrow { display: inline-block; transition: transform 300ms var(--ease-expo); }
+
+.st-row:hover .st-no,
+.st-row:hover .st-title,
+.st-row:hover .st-note,
+.st-row:hover .st-price { color: var(--t-on-primary); }
+.st-row:hover .st-add {
+  background: var(--t-on-primary);
+  border-color: var(--t-on-primary);
+  color: var(--t-primary);
+}
+.st-row:hover .st-arrow { transform: rotate(-45deg); }

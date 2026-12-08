@@ -1,0 +1,183 @@
+/* ==================== THEME 7: POP (LOOKBOOKLOOKBOOK — Comic Hard-Shadow Card + Sticker + Tilted Marquee) ==================== */
+
+.th-pop {
+  background: var(--t-bg);
+  color: var(--t-text);
+  font-family: "Kanit", var(--font-thai);
+}
+.pp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px clamp(16px, 3vw, 32px);
+  border-bottom: 2px solid #141414;
+}
+.pp-brand {
+  font-family: var(--t-heading);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  color: #141414;
+}
+.pp-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #2b59ff;
+  color: #ffffff;
+  border: 2px solid #141414;
+  box-shadow: 3px 3px 0 #141414;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+.pp-cart:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #141414; }
+.pp-cart:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #141414; }
+.pp-cart-num {
+  min-width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #d8ff4a;
+  color: #141414;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pp-hero-wrap { padding: 18px clamp(16px, 3vw, 32px) 6px; }
+.pp-hero-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 18px;
+  align-items: center;
+  padding: 14px 22px;
+  border-radius: 20px;
+  border: 2.5px solid #141414;
+  background:
+    radial-gradient(rgba(20, 20, 20, 0.08) 1.2px, transparent 1.4px) 0 0 / 16px 16px,
+    #ffffff;
+  box-shadow: 7px 7px 0 #141414;
+}
+.pp-sticker {
+  position: absolute;
+  top: -8px;
+  right: 16px;
+  z-index: 3;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #d8ff4a;
+  color: #141414;
+  border: 2px solid #141414;
+  box-shadow: 3px 3px 0 #141414;
+  font-size: 11px;
+  font-weight: 800;
+  transform: rotate(4.5deg);
+  animation: ppWobble 4s ease-in-out infinite;
+}
+@keyframes ppWobble { 50% { transform: rotate(8deg) translateY(-2px); } }
+
+.pp-h3 {
+  font-family: var(--t-heading);
+  font-weight: var(--t-weight);
+  font-size: clamp(1.38rem, 2.4vw, 2rem);
+  line-height: 1.26;
+  color: #141414;
+}
+.pp-mark {
+  background: linear-gradient(#d8ff4a 0 0) no-repeat 0 88% / 100% 0.36em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 3px;
+}
+.pp-bio { margin-top: 10px; font-size: 14px; font-weight: 400; line-height: 1.55; color: var(--t-muted); }
+.pp-cta {
+  margin-top: 16px;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+  border: 2px solid #141414;
+  box-shadow: 4px 4px 0 #141414;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+.pp-cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #141414; }
+.pp-cta:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #141414; }
+
+.pp-hero-photo {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #141414;
+  aspect-ratio: 16 / 9.5;
+  max-height: 168px;
+}
+.pp-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Signature Tilted Electric-Blue Marquee Ribbon */
+.pp-ribbon {
+  margin: 12px -16px 14px;
+  padding: 7px 0;
+  background: #2b59ff;
+  color: #ffffff;
+  border-block: 2px solid #141414;
+  transform: rotate(-1.2deg);
+  overflow: hidden;
+}
+.pp-ribbon-track {
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  animation: tickerSlide 22s linear infinite;
+}
+
+.pp-list { padding: 6px clamp(16px, 3vw, 32px) 18px; }
+.pp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.pp-card {
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid #141414;
+  box-shadow: 4px 4px 0 #141414;
+  overflow: hidden;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+.pp-card:hover { transform: translate(-3px, -4px) rotate(-0.8deg); box-shadow: 7px 8px 0 #141414; }
+.pp-card:nth-child(2):hover { transform: translate(-3px, -4px) rotate(0.8deg); }
+.pp-photo { aspect-ratio: 16 / 9; border-bottom: 2px solid #141414; overflow: hidden; }
+.pp-photo img { width: 100%; height: 100%; object-fit: cover; }
+.pp-body { padding: 10px 12px 12px; }
+.pp-title { font-size: 14px; font-weight: 600; color: #141414; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-foot { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pp-price {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #d8ff4a;
+  color: #141414;
+  border: 1.5px solid #141414;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.pp-add {
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+  border: 2px solid #141414;
+  box-shadow: 2px 2px 0 #141414;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.pp-add:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #141414; }

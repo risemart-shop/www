@@ -1,0 +1,54 @@
+/* Mobile Phone Preview Mode (.atelier-frame.is-mobile) — tight native mobile padding & bold scale */
+.atelier-frame.is-mobile .lx-origin,
+.atelier-frame.is-mobile .bt-sub,
+.atelier-frame.is-mobile .cr-prov,
+.atelier-frame.is-mobile .st-coords { display: none; }
+.atelier-frame.is-mobile .lx-top,
+.atelier-frame.is-mobile .cr-top { grid-template-columns: 1fr auto; }
+.atelier-frame.is-mobile .lx-brand,
+.atelier-frame.is-mobile .cr-brand { text-align: left; }
+.atelier-frame.is-mobile .lx-top,
+.atelier-frame.is-mobile .bt-top,
+.atelier-frame.is-mobile .mn-top,
+.atelier-frame.is-mobile .sf-top,
+.atelier-frame.is-mobile .nt-top,
+.atelier-frame.is-mobile .cr-top,
+.atelier-frame.is-mobile .pp-top,
+.atelier-frame.is-mobile .st-top { padding: 10px 14px; }
+.atelier-frame.is-mobile .lx-hero,
+.atelier-frame.is-mobile .lx-list,
+.atelier-frame.is-mobile .bt-hero,
+.atelier-frame.is-mobile .bt-editorial,
+.atelier-frame.is-mobile .mn-hero,
+.atelier-frame.is-mobile .mn-list,
+.atelier-frame.is-mobile .sf-hero,
+.atelier-frame.is-mobile .sf-list,
+.atelier-frame.is-mobile .nt-hero,
+.atelier-frame.is-mobile .nt-list,
+.atelier-frame.is-mobile .cr-hero,
+.atelier-frame.is-mobile .cr-list,
+.atelier-frame.is-mobile .pp-hero-wrap,
+.atelier-frame.is-mobile .pp-list,
+.atelier-frame.is-mobile .st-hero,
+.atelier-frame.is-mobile .st-index { padding-inline: 14px; }
+.atelier-frame.is-mobile .pp-hero-card { padding: 14px; }
+.atelier-frame.is-mobile .bt-hero,
+.atelier-frame.is-mobile .bt-asym,
+.atelier-frame.is-mobile .mn-hero,
+.atelier-frame.is-mobile .nt-hero,
+.atelier-frame.is-mobile .cr-hero,
+.atelier-frame.is-mobile .pp-hero-card,
+.atelier-frame.is-mobile .st-hero { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.atelier-frame.is-mobile .lx-grid,
+.atelier-frame.is-mobile .mn-grid,
+.atelier-frame.is-mobile .sf-grid,
+.atelier-frame.is-mobile .nt-grid,
+.atelier-frame.is-mobile .cr-grid,
+.atelier-frame.is-mobile .pp-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.atelier-frame.is-mobile .sf-stage { min-height: 290px; padding: 145px 12px 12px; }
+.atelier-frame.is-mobile .sf-stage-img { right: 50%; top: 8px; transform: translateX(50%); height: 145px; max-width: 82%; }
+.atelier-frame.is-mobile .sf-glass { padding: 14px; }
+.atelier-frame.is-mobile .bt-row-card { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; }
+.atelier-frame.is-mobile .st-row-inner { grid-template-columns: 26px 54px minmax(0, 1fr); gap: 10px; padding-inline: 4px; }
+.atelier-frame.is-mobile .st-thumb { width: 54px; height: 54px; }
+.atelier-frame.is-mobile .st-right { grid-column: 2 / -1; justify-content: space-between; margin-top: 4px; }

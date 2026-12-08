@@ -6,20 +6,20 @@ type Props = Readonly<{ locale: Locale }>;
 const { locale } = Astro.props;
 ---
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div class="footer-brand">
+<footer class="site-footer border-t border-divider bg-page pt-7 pb-9">
+  <div class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-3.5">
+    <div class="footer-brand flex items-center gap-3.5 text-footer-brand text-ink-muted">
       <a href="#top" aria-label="Risemart">
         <img class="logo-light" src="/assets/risemart-horizontal-color.svg" alt="Risemart" width="110" height="34" loading="lazy" />
         <img class="logo-dark" src="/assets/risemart-horizontal-white.svg" alt="Risemart" width="110" height="34" loading="lazy" />
       </a>
-      <div class="footer-meta">
+      <div class="footer-meta flex flex-wrap items-center gap-x-2 gap-y-1">
         <span>{pick(locale, '© 2026 Risemart · เตรียมเปิดรอบ Pilot ในประเทศไทย', '© 2026 Risemart · Pre-launch Pilot in Thailand')}</span>
         <span class="footer-sep" aria-hidden="true">·</span>
         <span>{pick(locale, 'ออกแบบรองรับ PDPA', 'PDPA-conscious architecture')}</span>
       </div>
     </div>
-    <p class="footer-note">
+    <p class="footer-note text-footer text-ink-muted">
       {pick(
         locale,
         'ตัวอย่างเพื่อสาธิตการแสดงผลเท่านั้น ชื่อแบรนด์และภาพสินค้าเป็นลิขสิทธิ์ของแต่ละแบรนด์ ไม่ได้มีความเกี่ยวข้องหรือได้รับการรับรองจากแบรนด์ดังกล่าว · Solar Icons (CC BY 4.0)',

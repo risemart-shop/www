@@ -27,7 +27,7 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
       />
     </div>
 
-    <ol class="roadmap" data-reveal>
+    <ol class="relative mt-8 grid grid-cols-3 gap-7 roadmap" data-reveal>
       <li class="rm-node is-current">
         <span class="rm-dot" aria-hidden="true"></span>
         <span class="rm-phase" set:html={txt('รอบ Pilot · เร็ว ๆ นี้', 'Pilot · Coming soon')} />
@@ -74,10 +74,10 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
           )}
         </p>
       </div>
-      <div class="faq-list">
+      <div class="flex flex-col border-t border-divider">
         {
           FAQ_ITEMS.map((item, idx) => (
-            <details class="faq-item" open={idx === 0}>
+            <details class="border-b border-divider faq-item" open={idx === 0}>
               <summary>
                 <span>{pick(locale, item.qTh, item.qEn)}</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
@@ -89,7 +89,7 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
       </div>
     </div>
 
-    <div class="finale-card" data-reveal>
+    <div class="grid items-center gap-11 border border-divider bg-page-subtle finale-card" data-reveal>
       <div class="finale-copy">
         <h2>{pick(locale, 'ทุกร้านเติบโตได้ที่ Risemart', 'Where shops rise.')}</h2>
         <p
@@ -98,10 +98,10 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
             'We are polishing every detail for our first Pilot batch in Thailand. Preview your link across all 8 themes now, and check back on this page for our Pilot opening announcement.',
           )}
         />
-        <div class="finale-actions">
+        <div class="mt-5.5 flex flex-wrap gap-3 finale-actions">
           <a class="btn btn--primary" href="#top" id="finale-try-btn">
             <span>{pick(locale, 'ลองตั้งชื่อเว็บร้านของคุณ', 'Preview your shop link')}</span>
-            <svg class="btn-arrow-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="ml-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 20V4M6 10L12 4L18 10" />
             </svg>
           </a>
@@ -109,7 +109,7 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
         </div>
       </div>
 
-      <div class="finale-mascot" aria-hidden="true">
+      <div class="flex flex-col items-center gap-2 border-l border-divider pl-10 finale-mascot" aria-hidden="true">
         <div class="mascot-badge">
           <img src="/assets/risemart-symbol-color.svg" alt="" width="96" height="96" loading="lazy" decoding="async" />
         </div>

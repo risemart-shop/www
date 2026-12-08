@@ -1,0 +1,81 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-subtle: #f5f7fa;
+  --bg-photo: #eef1f6;
+  --surface: #ffffff;
+  --ink: #0b1e4a;
+  --ink-2: #363f57;
+  --ink-muted: #505b76;
+  --line: #e5e9f2;
+  --line-strong: #c2c9db;
+  --brand: #1f6bff;
+  --brand-hover: #1557d9;
+  --brand-link: #1557d9;
+  --brand-on: #ffffff;
+  --brand-soft: #e6eeff;
+  --gold: #f6b73c;
+  --gold-ink: #7a4e00;
+  --gold-soft: #fff4dc;
+  --ok: #137444;
+  --ok-soft: #e3f6ec;
+  --danger: #b4232a;
+  --danger-soft: #fdecec;
+
+  --night-bg: #0b1426;
+  --night-card: #121f38;
+  --night-card-2: #182947;
+  --night-ink: #f3f6ff;
+  --night-muted: #b3c2e0;
+  --night-line: rgba(255, 255, 255, 0.13);
+
+  --photo-ring: oklch(0 0 0 / 0.1);
+  --shadow-stage: 0 2px 12px rgba(11, 30, 74, 0.06), 0 24px 60px rgba(11, 30, 74, 0.12);
+  --shadow-card: 0 2px 10px rgba(11, 30, 74, 0.06), 0 12px 30px rgba(11, 30, 74, 0.08);
+  --shadow-nav: 0 8px 28px rgba(11, 30, 74, 0.09);
+
+  --font-thai: var(--font-anuphan, "Anuphan"), var(--font-jakarta, "Plus Jakarta Sans"), system-ui, -apple-system, sans-serif;
+  --font-latin: var(--font-jakarta, "Plus Jakarta Sans"), var(--font-anuphan, "Anuphan"), system-ui, -apple-system, sans-serif;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+
+  --content: 1200px;
+  --gutter: clamp(20px, 4.4vw, 64px);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #09090b;
+  --bg-subtle: #111114;
+  --bg-photo: #1d1d22;
+  --surface: #18181c;
+  --ink: #f4f4f6;
+  --ink-2: #c9c9d1;
+  --ink-muted: #9a9aa6;
+  --line: #27272d;
+  --line-strong: #3e3e47;
+  --brand: #1f6bff;
+  --brand-hover: #397eff;
+  --brand-link: #7aaeff;
+  --brand-on: #ffffff;
+  --brand-soft: #1a2438;
+  --gold-ink: #ffd882;
+  --gold-soft: #2a2110;
+  --ok: #6ee2a5;
+  --ok-soft: #102b20;
+  --danger: #ff9498;
+  --danger-soft: #31171b;
+  --night-bg: #0d0e11;
+  --night-card: #15161b;
+  --night-card-2: #1d1f26;
+  --night-ink: #f4f4f6;
+  --night-muted: #a4a6b3;
+  --night-line: rgba(255, 255, 255, 0.11);
+  --photo-ring: oklch(1 0 0 / 0.12);
+  --shadow-stage: 0 4px 18px rgba(0, 0, 0, 0.5), 0 28px 66px rgba(0, 0, 0, 0.72);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.42), 0 14px 36px rgba(0, 0, 0, 0.52);
+  --shadow-nav: 0 10px 34px rgba(0, 0, 0, 0.62);
+}

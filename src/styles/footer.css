@@ -1,0 +1,5 @@
+.footer-brand .logo-dark { display: none; }
+[data-theme="dark"] .footer-brand .logo-light { display: none; }
+[data-theme="dark"] .footer-brand .logo-dark { display: block; }
+
+[data-theme="dark"] .footer-note { color: #a4a4b0; }

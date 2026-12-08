@@ -1,0 +1,165 @@
+/* ==================== THEME 3: MINIMAL (Copenn. — Museum Prints on Pale Mat + Hairline Stretch Link) ==================== */
+
+.th-minimal { background: var(--t-bg); color: var(--t-text); }
+.mn-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(18px, 3.2vw, 38px);
+  border-bottom: 1px solid var(--t-line);
+}
+.mn-brand { font-size: 1.08rem; font-weight: 600; letter-spacing: -0.02em; color: var(--t-text); }
+.mn-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t-text);
+}
+
+.mn-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.56fr) minmax(0, 1.44fr);
+  gap: clamp(20px, 3.2vw, 40px);
+  padding: 14px clamp(18px, 3.2vw, 38px) 12px;
+  align-items: end;
+}
+.mn-hero-mat {
+  background: var(--t-surface);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 205px;
+}
+.mn-hero-mat img {
+  width: 100%;
+  height: 165px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.08));
+}
+.mn-hero-copy { padding-bottom: 6px; }
+.mn-meta { font-size: 12.5px; color: var(--t-muted); }
+.mn-h3 {
+  margin-top: 8px;
+  font-family: var(--t-heading);
+  font-weight: var(--t-weight);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.35;
+  color: var(--t-text);
+}
+.mn-bio { margin-top: 10px; font-size: 13.5px; line-height: 1.65; color: var(--t-muted); }
+.mn-more {
+  position: relative;
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--t-primary);
+}
+.mn-more::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  height: 1px;
+  width: calc(100% - 20px);
+  background: currentColor;
+  transition: width 360ms var(--ease-expo);
+}
+.mn-more:hover::after { width: 100%; }
+.mn-more-arrow { transition: transform 360ms var(--ease-expo); }
+.mn-more:hover .mn-more-arrow { transform: translateX(4px); }
+
+.mn-list { padding: 8px clamp(18px, 3.2vw, 38px) 22px; }
+.mn-list-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--t-line);
+  font-size: 13px;
+  color: var(--t-muted);
+}
+.mn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.mn-card { display: flex; flex-direction: column; }
+.mn-tile {
+  position: relative;
+  aspect-ratio: 16 / 9.2;
+  background: var(--t-surface);
+  padding: 6%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 420ms var(--ease-out);
+}
+.mn-tile::before {
+  content: "";
+  position: absolute;
+  inset: 84% 16% 6%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.2), transparent);
+  opacity: 0.55;
+  filter: blur(3px);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+}
+.mn-tile img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 56%;
+  transition: transform 480ms var(--ease-expo);
+}
+.mn-tile-arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  font-size: 14px;
+  color: var(--t-primary);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+}
+.mn-card:hover .mn-tile { background: #ebebea; }
+.mn-card:hover .mn-tile img { transform: translateY(-5px); }
+.mn-card:hover .mn-tile::before { opacity: 0.9; transform: scale(1.06) translateY(4px); }
+.mn-card:hover .mn-tile-arrow { opacity: 0.85; transform: translateX(0); }
+
+.mn-card-top {
+  margin-top: 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mn-title { font-size: 13.5px; font-weight: 500; color: var(--t-text); }
+.mn-price { font-size: 13.5px; font-weight: 600; color: var(--t-text); flex: none; }
+.mn-card-foot {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mn-note { font-size: 12px; color: var(--t-muted); }
+.mn-add {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--t-primary);
+  color: var(--t-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+.mn-add:hover { background: var(--t-primary); color: var(--t-on-primary); }

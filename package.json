@@ -18,6 +18,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@pyyupsk/vite-fonts": "^0.4.2",
+    "@tailwindcss/vite": "^4",
+    "tailwindcss": "^4",
     "typescript": "^6.0.3"
   },
   "overrides": {

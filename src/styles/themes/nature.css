@@ -1,0 +1,199 @@
+/* ==================== THEME 5: NATURE (Akha Ama Coffee — Botanical Arches + Dashed Stitch + Pebble Price) ==================== */
+
+.th-nature { background: var(--t-bg); color: var(--t-text); }
+.nt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px clamp(16px, 3vw, 34px);
+  border-bottom: 1px dashed color-mix(in srgb, var(--t-primary) 34%, transparent);
+}
+.nt-brand-wrap { display: inline-flex; align-items: center; gap: 9px; }
+.nt-leaf {
+  width: 14px;
+  height: 14px;
+  border-radius: 0 85% 0 85%;
+  background: var(--t-primary);
+}
+.nt-brand { font-family: var(--t-heading); font-size: 1.15rem; font-weight: 400; color: var(--t-text); }
+.nt-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.nt-cart-num {
+  min-width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+}
+
+.nt-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(18px, 3.2vw, 40px);
+  padding: 16px clamp(16px, 3.4vw, 40px) 16px;
+  align-items: center;
+}
+.nt-arch-wrap {
+  position: relative;
+  max-width: 215px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 8px;
+}
+.nt-arch-stitch {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 18px 18px;
+  border: 1px dashed color-mix(in srgb, var(--t-primary) 46%, transparent);
+  pointer-events: none;
+}
+.nt-arch {
+  aspect-ratio: 1;
+  border-radius: 999px 999px 12px 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #e3e8d7 0%, #f5f7ef 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 4px 4px 0;
+}
+.nt-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transform: scale(1.38);
+  transform-origin: 50% 94%;
+  animation: ntBreathe 12s ease-in-out infinite;
+}
+@keyframes ntBreathe { 50% { transform: scale(1.42) translateY(-3px); } }
+
+.nt-eyebrow {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: var(--t-primary);
+}
+.nt-h3 {
+  margin-top: 8px;
+  font-family: var(--t-heading);
+  font-weight: var(--t-weight);
+  font-size: clamp(1.38rem, 2.3vw, 1.95rem);
+  line-height: 1.32;
+  color: var(--t-text);
+}
+.nt-bio { margin-top: 10px; font-size: 13.5px; line-height: 1.65; color: var(--t-muted); }
+.nt-cta {
+  margin-top: 16px;
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--t-primary);
+  color: var(--t-primary);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+.nt-cta:hover { background: var(--t-primary); color: var(--t-on-primary); }
+
+.nt-list {
+  padding: 16px clamp(16px, 3.4vw, 40px) 22px;
+  border-top: 1px dashed color-mix(in srgb, var(--t-primary) 34%, transparent);
+}
+.nt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.nt-card { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.nt-card-arch-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  padding: 6px;
+}
+.nt-trace {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 16px 16px;
+  border: 1px dashed color-mix(in srgb, var(--t-primary) 26%, transparent);
+  transition: border-color 320ms var(--ease-out);
+  pointer-events: none;
+}
+.nt-card:hover .nt-trace { border-color: color-mix(in srgb, var(--t-primary) 68%, transparent); }
+.nt-card-arch {
+  aspect-ratio: 4 / 3.1;
+  border-radius: 999px 999px 12px 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #e5e9d9 0%, #f6f8f0 100%);
+  padding: 6px 6px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nt-card-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transform: scale(1.12);
+  transition: transform 600ms var(--ease-expo);
+}
+.nt-card:hover .nt-card-arch img { transform: scale(1.18) translateY(-4px); }
+.nt-go {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transform: scale(0);
+  transition: transform 360ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.nt-card:hover .nt-go { transform: scale(1); }
+
+.nt-title { margin-top: 12px; font-family: var(--t-heading); font-size: 15px; font-weight: 400; color: var(--t-text); }
+.nt-note { margin-top: 2px; font-size: 12px; color: var(--t-muted); }
+.nt-foot {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.nt-pebble {
+  padding: 5px 13px;
+  border-radius: 58% 42% 55% 45% / 62% 55% 45% 38%;
+  background: var(--t-accent);
+  color: var(--t-text);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.nt-add {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+  font-size: 12px;
+  font-weight: 600;
+}

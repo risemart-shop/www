@@ -88,9 +88,9 @@ const heroCatalog = [
 ];
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="bg-page hero" aria-labelledby="hero-title">
   <div class="wrap">
-    <div class="hero-head">
+    <div class="mx-auto max-w-heading-wide text-center">
       <h1 id="hero-title" class="hero-title" data-enter style="--i:0">
         <span set:html={txt('มีเว็บร้านของตัวเอง', 'Your own shop website,')} />
         <span class="hero-title-accent" set:html={txt('ขายง่ายขึ้นตั้งแต่ลิงก์แรก', 'ready from the first link')} />
@@ -106,10 +106,10 @@ const heroCatalog = [
         )}
       />
 
-      <div class="hero-bar" data-enter style="--i:2">
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3 hero-bar" data-enter style="--i:2">
         <div class="slug-composer" id="slug-composer">
           <label class="sr-only" for="hero-slug-input">{pick(locale, 'พิมพ์ชื่อร้านของคุณ', 'Type your shop name')}</label>
-          <span class="slug-ic" aria-hidden="true">
+          <span class="inline-flex flex-none text-brand-link" aria-hidden="true">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
               <path d="M10.05 14C8.54 12.49 8.68 9.9 10.35 8.22L15.2 3.35C16.87 1.67 19.45 1.54 20.95 3.05C22.46 4.56 22.32 7.15 20.65 8.83L18.23 11.26" />
               <path d="M13.95 10C15.46 11.51 15.32 14.1 13.65 15.78L8.8 20.65C7.13 22.33 4.55 22.46 3.05 20.95C1.54 19.44 1.68 16.85 3.35 15.17L5.77 12.74" />
@@ -128,7 +128,7 @@ const heroCatalog = [
           <span class="slug-suffix num">.risemart.shop</span>
         </div>
 
-        <div class="hero-cta-group">
+        <div class="flex flex-wrap items-center justify-center gap-3.5 hero-cta-group">
           <a class="btn btn--primary" href="#themes">
             <span>{pick(locale, 'ดู 8 ธีมเว็บร้าน', 'Explore 8 themes')}</span>
             <svg class="btn-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -139,7 +139,7 @@ const heroCatalog = [
         </div>
       </div>
 
-      <p class="hero-status" data-enter style="--i:3">
+      <p class="mx-auto mt-4 text-center font-medium text-ink-muted hero-status" data-enter style="--i:3">
         <span class="status-dot" aria-hidden="true"></span>
         <span
           set:html={txt(
