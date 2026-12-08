@@ -17,7 +17,7 @@
     'เมล็ดโกโก้', 'เมล็ดโกโก้ไทย', 'โกโก้ไทย', 'ประเทศไทย', 'ในประเทศไทย',
     'บัญชีร้าน', 'ชื่อร้าน', 'รอไว้ได้เลย', 'จองสต็อก', 'สัดส่วนภาพ', 'โทนละมุน',
     'ทุกลุค', 'ประจำวัน', 'ประจวบฯ', 'แหล่งปลูก', 'หน้าแรก', 'แพ้ง่าย', 'ผิวแพ้ง่าย',
-    'เฉพาะตัว', 'โครงสร้าง', 'บล็อกหน้าแรก', 'หลังร้าน'
+    'เฉพาะตัว', 'โครงสร้าง', 'บล็อกหน้าแรก', 'หลังร้าน', 'คูเวอร์เจอร์'
   ];
 
   function setSafeText(el, text) {
@@ -25,6 +25,7 @@
       const normalized = text
         .replace(/เร็ว\s*ๆ\s*นี้/g, 'เร็ว\u00A0ๆ\u00A0นี้')
         .replace(/Single-Origin/g, 'Single\u2011Origin')
+        .replace(/LINE\s+OA/g, 'LINE\u00A0OA')
         .replace(/4\s+แหล่งปลูก/g, '4\u00A0แหล่งปลูก');
       const tokens = [...thaiSegmenter.segment(normalized)];
       const frag = document.createDocumentFragment();
@@ -44,6 +45,11 @@
           i += 3;
         } else if (seg === '4' && i + 2 < tokens.length && tokens[i + 2].segment === 'แหล่งปลูก') {
           seg = '4\u00A0แหล่งปลูก';
+          wordLike = true;
+          locked = true;
+          i += 2;
+        } else if (seg === 'LINE' && i + 2 < tokens.length && tokens[i + 2].segment === 'OA') {
+          seg = 'LINE\u00A0OA';
           wordLike = true;
           locked = true;
           i += 2;
@@ -452,7 +458,7 @@
     renderSlipSim(activeSim);
     renderMarket(activeCat);
     renderBackOffice(activeBo);
-    updateJourneyPauseLabel();
+    updateJourneyHud();
   }
 
   function saveSettings() {
@@ -489,9 +495,14 @@
 
   const heroSlugInput = document.getElementById('hero-slug-input');
   const heroLiveUrl = document.getElementById('hero-live-url');
+  const hbFootUrl = document.getElementById('hb-foot-url');
   const heroLiveName = document.getElementById('hero-live-name');
   const finaleSlugReadout = document.getElementById('finale-slug-readout');
   const finaleTryBtn = document.getElementById('finale-try-btn');
+  const hbScroll = document.getElementById('hb-scroll');
+  const hbScrollCue = document.getElementById('hb-scroll-cue');
+  const hbCartCount = document.getElementById('hb-cart-count');
+  let hbCartQty = 1;
 
   function sanitizeSlug(raw) {
     return raw.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
@@ -502,6 +513,7 @@
     const heroSlug = typed || 'kadkokoa';
     const finaleSlug = typed || 'yourshop';
     heroLiveUrl.textContent = `${heroSlug}.risemart.shop`;
+    if (hbFootUrl) hbFootUrl.textContent = `${heroSlug}.risemart.shop`;
     finaleSlugReadout.textContent = `${finaleSlug}.risemart.shop`;
     if (!typed) {
       heroLiveName.textContent = 'Kad Kokoa';
@@ -511,6 +523,50 @@
   }
 
   heroSlugInput.addEventListener('input', syncShopSlug);
+
+  const hbNavBtns = [...document.querySelectorAll('[data-hb-jump]')];
+  const hbSecs = hbNavBtns.map((btn) => document.getElementById(btn.dataset.hbJump)).filter(Boolean);
+
+  function syncHbNav() {
+    if (!hbScroll || !hbNavBtns.length) return;
+    if (hbScrollCue) hbScrollCue.classList.toggle('is-hidden', hbScroll.scrollTop > 36);
+    const topBarH = hbScroll.querySelector('.hb-shop-top')?.offsetHeight || 64;
+    const atBottom = hbScroll.scrollTop + hbScroll.clientHeight >= hbScroll.scrollHeight - 24;
+    let activeId = hbSecs[0]?.id;
+    if (atBottom && hbSecs.length) {
+      activeId = hbSecs[hbSecs.length - 1].id;
+    } else {
+      const probe = hbScroll.scrollTop + topBarH + 40;
+      for (const sec of hbSecs) {
+        if (sec.offsetTop <= probe) activeId = sec.id;
+      }
+    }
+    for (const btn of hbNavBtns) btn.classList.toggle('is-on', btn.dataset.hbJump === activeId);
+  }
+
+  if (hbScroll) {
+    hbScroll.addEventListener('scroll', syncHbNav, { passive: true });
+    for (const btn of hbNavBtns) {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.hbJump);
+        if (!target) return;
+        const topBarH = hbScroll.querySelector('.hb-shop-top')?.offsetHeight || 64;
+        hbScroll.scrollTo({
+          top: Math.max(0, target.offsetTop - topBarH - 14),
+          behavior: reducedMotion ? 'auto' : 'smooth',
+        });
+      });
+    }
+    hbScroll.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-hb-add]');
+      if (!btn || !hbCartCount) return;
+      hbCartQty += 1;
+      hbCartCount.textContent = String(hbCartQty);
+      hbCartCount.classList.remove('is-bump');
+      void hbCartCount.offsetWidth;
+      hbCartCount.classList.add('is-bump');
+    });
+  }
 
   finaleTryBtn.addEventListener('click', () => {
     setTimeout(() => { heroSlugInput.focus(); heroSlugInput.select(); }, reducedMotion ? 10 : 480);
@@ -538,66 +594,123 @@
     navPill.classList.toggle('is-dark', overDark);
 
     if (!reducedMotion && innerWidth > 820 && heroStage) {
-      const p = Math.min(1, Math.max(0, smoothY / 380));
-      const ease = 1 - Math.pow(1 - p, 2);
-      const scale = 0.962 + ease * 0.038;
-      const ty = (1 - ease) * 10;
-      heroStage.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+      const p = Math.min(1, Math.max(0, smoothY / 540));
+      const ease = 1 - Math.pow(1 - p, 2.4);
+      const scale = 0.86 + ease * 0.14;
+      const ty = (1 - ease) * 18;
+      const rx = (1 - ease) * 3.6;
+      heroStage.style.transform = `perspective(1600px) rotateX(${rx.toFixed(2)}deg) translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+    } else if (heroStage) {
+      heroStage.style.transform = '';
     }
+
+    syncJourneyScroll();
 
     if (Math.abs(targetY - smoothY) > 0.4) rafId = requestAnimationFrame(tickScroll);
     else rafId = null;
   }
 
-  addEventListener('scroll', () => { if (!rafId) rafId = requestAnimationFrame(tickScroll); }, { passive: true });
-  tickScroll();
+  /* ==================== ACT 2: STICKY SCROLL-PINNED COMMERCE JOURNEY + DOT-MATRIX CANVAS ==================== */
 
-  /* ==================== ACT 2: COMMERCE JOURNEY + DOT-MATRIX CANVAS ==================== */
-
+  const jTrack = document.getElementById('journey-track');
+  const jPin = document.getElementById('journey-pin');
   const jItems = [...document.querySelectorAll('.j-item')];
+  const jRails = [...document.querySelectorAll('.j-rail-seg')];
   const jPanels = [0, 1, 2, 3].map((i) => document.getElementById(`jpanel-${i}`));
-  const jPauseBtn = document.getElementById('journey-pause');
-  const jPauseText = document.getElementById('journey-pause-text');
+  const jStepBadge = document.getElementById('journey-step-badge');
+  const jScrollHint = document.getElementById('journey-scroll-hint');
   const jStage = document.getElementById('journey-stage');
   const matrixCanvas = document.getElementById('matrix-canvas');
 
   let jStep = 0;
-  let jPaused = reducedMotion;
-  let jStart = performance.now();
-  const J_DUR = 5800;
+  let jScrollProgress = 0;
 
-  function updateJourneyPauseLabel() {
+  function isJourneyPinned() {
+    if (!jTrack || !jPin || reducedMotion) return false;
+    return getComputedStyle(jPin).position === 'sticky' && jTrack.offsetHeight > innerHeight + 40;
+  }
+
+  function updateJourneyHud() {
     const en = isEn();
-    jPauseBtn.setAttribute('aria-pressed', String(jPaused));
-    jPauseText.textContent = jPaused
-      ? (en ? 'Resume auto-advance' : 'เล่นอัตโนมัติต่อ')
-      : (en ? 'Pause auto-advance' : 'พักการสลับอัตโนมัติ');
+    if (jStepBadge) jStepBadge.textContent = `0${jStep + 1} / 04`;
+    if (jScrollHint) {
+      if (!isJourneyPinned()) {
+        jScrollHint.textContent = en ? 'Select a step' : 'เลือกดูแต่ละขั้น';
+      } else if (jStep >= 3) {
+        jScrollHint.textContent = en ? 'Scroll to 8 shop themes' : 'เลื่อนต่อเพื่อดู 8 ธีมร้าน';
+      } else {
+        jScrollHint.textContent = en ? 'Scroll for next step' : 'เลื่อนลงเพื่อดูขั้นถัดไป';
+      }
+    }
   }
 
   function setJourneyStep(idx) {
     jStep = idx;
-    jStart = performance.now();
     jItems.forEach((item, i) => {
       const on = i === idx;
       item.classList.toggle('is-active', on);
+      item.classList.toggle('is-done', i < idx);
       item.querySelector('.j-trigger').setAttribute('aria-selected', String(on));
-      const fill = item.querySelector('.j-bar-fill');
-      if (fill) fill.style.transform = `scaleX(${on && jPaused ? 1 : 0})`;
+      if (!isJourneyPinned()) {
+        const fill = item.querySelector('.j-bar-fill');
+        if (fill) fill.style.transform = `scaleX(${on ? 1 : 0})`;
+      }
     });
     jPanels.forEach((panel, i) => { panel.hidden = i !== idx; });
+    updateJourneyHud();
+  }
+
+  function syncJourneyScroll() {
+    if (!isJourneyPinned()) return;
+    const rect = jTrack.getBoundingClientRect();
+    const travel = jTrack.offsetHeight - innerHeight;
+    if (travel <= 1) return;
+    const progress = Math.min(1, Math.max(0, -rect.top / travel));
+    jScrollProgress = progress;
+
+    const raw = progress * 4;
+    const step = Math.min(3, Math.floor(raw));
+    const localPct = step === 3 && progress >= 0.992 ? 1 : Math.min(1, Math.max(0, raw - step));
+
+    if (step !== jStep) setJourneyStep(step);
+
+    jItems.forEach((item, i) => {
+      const fill = item.querySelector('.j-bar-fill');
+      if (fill) {
+        const val = i < step ? 1 : (i === step ? localPct : 0);
+        fill.style.transform = `scaleX(${val.toFixed(4)})`;
+      }
+    });
+    jRails.forEach((seg, i) => {
+      const bar = seg.querySelector('i');
+      if (!bar) return;
+      const val = i < step ? 1 : (i === step ? localPct : 0);
+      bar.style.transform = `scaleX(${val.toFixed(4)})`;
+    });
   }
 
   jItems.forEach((item, i) => {
-    item.querySelector('.j-trigger').addEventListener('click', () => setJourneyStep(i));
+    item.querySelector('.j-trigger').addEventListener('click', () => {
+      if (!isJourneyPinned()) {
+        setJourneyStep(i);
+        return;
+      }
+      const travel = jTrack.offsetHeight - innerHeight;
+      const trackTop = jTrack.getBoundingClientRect().top + scrollY;
+      const targetY = trackTop + ((i + 0.14) / 4) * travel;
+      window.scrollTo({ top: Math.round(targetY), behavior: 'smooth' });
+    });
   });
 
-  jPauseBtn.addEventListener('click', () => {
-    jPaused = !jPaused;
-    jStart = performance.now();
-    updateJourneyPauseLabel();
-    const fill = jItems[jStep].querySelector('.j-bar-fill');
-    if (fill && jPaused) fill.style.transform = 'scaleX(1)';
-  });
+  addEventListener('scroll', () => {
+    syncJourneyScroll();
+    if (!rafId) rafId = requestAnimationFrame(tickScroll);
+  }, { passive: true });
+  addEventListener('resize', () => {
+    syncJourneyScroll();
+    updateJourneyHud();
+  }, { passive: true });
+  tickScroll();
 
   const j0Total = document.getElementById('j0-total');
   const optChips = [...document.querySelectorAll('[data-opt-price]')];
@@ -675,8 +788,7 @@
   if ('IntersectionObserver' in window && jStage) {
     new IntersectionObserver((entries) => {
       stageVisible = entries[0].isIntersecting;
-      if (stageVisible) jStart = performance.now();
-    }, { threshold: 0.15 }).observe(jStage);
+    }, { threshold: 0.1 }).observe(jStage);
   }
 
   const ctx = matrixCanvas ? matrixCanvas.getContext('2d') : null;
@@ -691,9 +803,10 @@
       ctx.clearRect(0, 0, w, h);
       const gap = 22;
       const t = reducedMotion ? 0 : now * 0.0009;
+      const scrollWave = jScrollProgress * 5.2;
       for (let y = 14; y < h; y += gap) {
         for (let x = 14; x < w; x += gap) {
-          const wave = Math.sin(x * 0.018 + t + jStep * 1.4) * Math.cos(y * 0.018 - t * 0.7 + jStep);
+          const wave = Math.sin(x * 0.018 + t + scrollWave) * Math.cos(y * 0.018 - t * 0.7 + scrollWave * 0.65);
           const alpha = 0.08 + Math.max(0, wave) * 0.24;
           const dotRgb = root.dataset.theme === 'dark' ? '228, 228, 236' : '142, 185, 255';
           ctx.fillStyle = `rgba(${dotRgb}, ${alpha.toFixed(3)})`;
@@ -702,31 +815,62 @@
           ctx.fill();
         }
       }
-
-      if (!jPaused) {
-        const elapsed = now - jStart;
-        const pct = Math.min(1, elapsed / J_DUR);
-        const fill = jItems[jStep].querySelector('.j-bar-fill');
-        if (fill) fill.style.transform = `scaleX(${pct.toFixed(4)})`;
-        if (elapsed >= J_DUR) setJourneyStep((jStep + 1) % 4);
-      }
     }
     requestAnimationFrame(drawMatrix);
   }
   if (!reducedMotion) requestAnimationFrame(drawMatrix);
-  else setJourneyStep(0);
+  setJourneyStep(0);
+  syncJourneyScroll();
 
   /* ==================== ACT 3: OFFICIAL 8-THEME ATELIER (8 DISTINCT ARCHITECTURES + LIVE BRAND CUSTOMIZER) ==================== */
 
   const swatchBtns = [...document.querySelectorAll('.swatch-btn')];
   const vpBtns = [...document.querySelectorAll('[data-vp]')];
   const atelierFrame = document.getElementById('atelier-frame');
+  const afSurface = document.getElementById('af-surface');
+  const afScroll = document.getElementById('af-scroll');
   const afCanvas = document.getElementById('af-canvas');
   const afUrl = document.getElementById('af-url');
   const afMoodTag = document.getElementById('af-mood-tag');
+  const afRatio = document.getElementById('af-ratio');
   const afToast = document.getElementById('af-toast');
   const acColors = document.getElementById('ac-colors');
   const acFonts = document.getElementById('ac-fonts');
+
+  let activeVp = innerWidth <= 820 ? 'mobile' : 'desktop';
+  let userPickedVp = false;
+
+  function syncDesktopScale() {
+    if (!afSurface || !afScroll) return;
+    // Only scale virtual desktop layout on narrow viewports (<= 820px); desktop screens always render 1:1
+    if (activeVp === 'mobile' || innerWidth > 820) {
+      afScroll.classList.remove('is-scaled');
+      afScroll.style.removeProperty('--desk-scale');
+      return;
+    }
+    const avail = afSurface.clientWidth;
+    if (avail > 0 && avail < 1020) {
+      const scale = avail / 1080;
+      afScroll.classList.add('is-scaled');
+      afScroll.style.setProperty('--desk-scale', scale.toFixed(4));
+    } else {
+      afScroll.classList.remove('is-scaled');
+      afScroll.style.removeProperty('--desk-scale');
+    }
+  }
+
+  if ('ResizeObserver' in window && afSurface) {
+    new ResizeObserver(syncDesktopScale).observe(afSurface);
+  }
+
+  function applyViewportMode(vp) {
+    activeVp = vp;
+    for (const o of vpBtns) o.setAttribute('aria-pressed', String(o.dataset.vp === vp));
+    atelierFrame.classList.toggle('is-mobile', vp === 'mobile');
+    if (afRatio) afRatio.textContent = vp === 'mobile' ? '9:19.5' : '16:10';
+    if (afScroll) afScroll.scrollTop = 0;
+    requestAnimationFrame(syncDesktopScale);
+  }
 
   const colorIdxByMood = { luxe: 0, boutique: 0, minimal: 0, soft: 0, nature: 0, craft: 0, pop: 0, street: 0 };
   const fontIdxByMood = { luxe: 0, boutique: 0, minimal: 0, soft: 0, nature: 0, craft: 0, pop: 0, street: 0 };
@@ -1261,10 +1405,16 @@
       afMoodTag.textContent = en ? t.tagEn : t.tagTh;
       afToast.classList.remove('is-open');
 
-      afCanvas.innerHTML = buildThemeMarkup(moodKey, t, en, cartByMood[moodKey] || 0);
+      afCanvas.innerHTML = `${buildThemeMarkup(moodKey, t, en, cartByMood[moodKey] || 0)}
+        <footer class="af-shop-footer">
+          <span>${en ? t.shopEn : t.shopTh} · ${en ? t.provEn : t.provTh}</span>
+          <span>${en ? 'Direct PromptPay · Powered by Risemart' : 'พร้อมเพย์ตรงเข้าบัญชีร้าน · Powered by Risemart'}</span>
+        </footer>`;
+      if (afScroll) afScroll.scrollTop = 0;
       for (const el of afCanvas.querySelectorAll('[data-safe-text]')) {
         setSafeText(el, el.textContent);
       }
+      requestAnimationFrame(syncDesktopScale);
     };
 
     if (animate && !reducedMotion) {
@@ -1278,10 +1428,18 @@
   for (const b of swatchBtns) b.addEventListener('click', () => renderAtelier(b.dataset.mood, true));
   for (const b of vpBtns) {
     b.addEventListener('click', () => {
-      for (const o of vpBtns) o.setAttribute('aria-pressed', String(o === b));
-      atelierFrame.classList.toggle('is-mobile', b.dataset.vp === 'mobile');
+      userPickedVp = true;
+      applyViewportMode(b.dataset.vp);
     });
   }
+  addEventListener('resize', () => {
+    if (!userPickedVp) {
+      const desired = innerWidth <= 820 ? 'mobile' : 'desktop';
+      if (desired !== activeVp) applyViewportMode(desired);
+    }
+    syncDesktopScale();
+  }, { passive: true });
+  applyViewportMode(activeVp);
 
   acColors.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-color-idx]');
@@ -1323,7 +1481,9 @@
     const scrollBtn = e.target.closest('[data-scroll-prods]');
     if (scrollBtn) {
       const target = afCanvas.querySelector('[data-prods]');
-      if (target) target.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'nearest' });
+      if (target && afScroll) {
+        afScroll.scrollTo({ top: Math.max(0, target.offsetTop - 8), behavior: reducedMotion ? 'instant' : 'smooth' });
+      }
     }
   });
 
