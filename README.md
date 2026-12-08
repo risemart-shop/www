@@ -2,11 +2,23 @@
 
 [![Pages](https://github.com/risemart-shop/www/actions/workflows/pages.yml/badge.svg)](https://github.com/risemart-shop/www/actions/workflows/pages.yml)
 
-Risemart's Thai and English pre-launch site. It explains the planned Pilot and lets visitors try examples of storefronts, orders, and PromptPay slip checks.
+Pre-launch site for Risemart, an online storefront platform for Thai shops. Built with Astro and Tailwind CSS.
 
-[Live site](https://risemart.shop) · [Brand kit](https://github.com/risemart-shop/brand)
+[Website](https://risemart.shop) · [Preview](#preview) · [Brand kit](https://github.com/risemart-shop/brand)
 
-## Run locally
+## Features
+
+- Preview a shop link, browse sample products, and add items to a demo cart.
+- Try eight storefront designs and preview them on desktop and mobile.
+- Walk through checkout, PromptPay slip checks, and order management.
+- Read the Pilot plan in Thai or English.
+
+## Preview
+
+![Risemart landing page and storefront demo in light mode](./docs/preview.png#gh-light-mode-only)
+![Risemart landing page and storefront demo in dark mode](./docs/preview-dark.png#gh-dark-mode-only)
+
+## Usage
 
 Use Bun 1.4.5 and Node.js 22.23.4 or later.
 
@@ -15,21 +27,18 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open <http://localhost:3000/th/> or <http://localhost:3000/en/>. The root route uses the saved language or the browser language.
+Open [Thai](http://localhost:3000/th/) or [English](http://localhost:3000/en/). The root route uses the saved language or the browser language.
 
-## Check and build
-
-```sh
-bun run check
-bun run build
-bun run preview
-```
-
-`src/pages/` contains the routes, `src/components/sections/` contains the landing page sections, and `src/styles/` contains the Tailwind entry point and section styles. Files in `public/` are copied to the build.
+| Command           | Action                             |
+| ----------------- | ---------------------------------- |
+| `bun run dev`     | Start the dev server on port 3000  |
+| `bun run check`   | Check Astro and TypeScript         |
+| `bun run build`   | Build the static site into `dist/` |
+| `bun run preview` | Serve the built site on port 3000  |
 
 ## Deploy
 
-The [Pages workflow](.github/workflows/pages.yml) checks and builds the site after changes to the site or build configuration land on `main`. It publishes `dist/` to GitHub Pages. The custom domain comes from `public/CNAME`.
+The [Pages workflow](.github/workflows/pages.yml) checks and builds site changes on `main` and publishes `dist/` to GitHub Pages. [`public/CNAME`](public/CNAME) sets the custom domain.
 
 ## License
 
