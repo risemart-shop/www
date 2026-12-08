@@ -1,0 +1,121 @@
+---
+import { FAQ_ITEMS } from '@/data/landing';
+import { type Locale, pick } from '@/utils/i18n';
+import { wrapThaiHtml } from '@/utils/thai-wrap';
+
+type Props = Readonly<{ locale: Locale }>;
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
+---
+
+<section class="section" id="pilot" aria-labelledby="pilot-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2
+        id="pilot-title"
+        class="section-h2"
+        set:html={txt('เริ่มต้นไปพร้อมร้านกลุ่มแรกในรอบ Pilot', 'Starting with real Thai shops in our first Pilot')}
+      />
+      <p
+        class="section-lead"
+        set:html={txt(
+          'ก่อนเปิดให้ใช้งานทั่วไป ร้านกลุ่มแรกจะได้เปิดเว็บร้านและรับออเดอร์จริง ตั้งแต่ลูกค้ากดสั่งจนถึงรับเงิน เพื่อให้ทีมนำทุกข้อเสนอแนะมาขัดเกลาก่อนเปิดตัวเต็มรูปแบบ',
+          'Before opening publicly, our first Pilot shops will run the full order, stock-hold, and PromptPay slip flow so we refine every detail from real sales.',
+        )}
+      />
+    </div>
+
+    <ol class="roadmap" data-reveal>
+      <li class="rm-node is-current">
+        <span class="rm-dot" aria-hidden="true"></span>
+        <span class="rm-phase" set:html={txt('รอบ Pilot · เร็ว ๆ นี้', 'Pilot · Coming soon')} />
+        <h3>{pick(locale, 'เว็บร้าน พร้อมเพย์ และตลาด Risemart', 'Storefront, PromptPay & Marketplace')}</h3>
+        <p
+          set:html={txt(
+            'ตั้งชื่อลิงก์ .risemart.shop พร้อม 8 ธีมสำเร็จรูป สั่งไม่ต้องสมัคร จองสต็อก 15 นาที ตรวจสลิปพร้อมเพย์ และหลังร้าน 5 สถานะ',
+            'Custom .risemart.shop link, 8 ready-made themes, guest checkout, 15-min stock lock, 2-layer PromptPay slip check, and 5-status back office.',
+          )}
+        />
+      </li>
+      <li class="rm-node">
+        <span class="rm-dot" aria-hidden="true"></span>
+        <span class="rm-phase">{pick(locale, 'เฟสเติบโต', 'Growth phase')}</span>
+        <h3>{pick(locale, 'โดเมน .com บอทแชต และ CRM', 'Custom .com, Chat links & CRM')}</h3>
+        <p
+          set:html={txt(
+            'ผูกโดเมน .com ส่งลิงก์สินค้าในแชต IG, Facebook และ LINE พร้อมกลุ่มลูกค้าซื้อซ้ำ คูปอง และสรุปยอดขาย',
+            'Connect your own .com domain, rules-based chat catalog links for IG, Facebook, and LINE, repeat-buyer segments, coupons, and sales reports.',
+          )}
+        />
+      </li>
+      <li class="rm-node">
+        <span class="rm-dot" aria-hidden="true"></span>
+        <span class="rm-phase">{pick(locale, 'เฟสขยายสเกล', 'Scale phase')}</span>
+        <h3>{pick(locale, 'POS หน้าร้านและสต็อกเดียวทุกช่องทาง', 'Unified POS & Storefront growth')}</h3>
+        <p
+          set:html={txt(
+            'ขายหน้าร้านและออกบูธตัดสต็อกเดียวกับเว็บร้าน พร้อมเครื่องมือโปรโมตบนตลาด Risemart และระบบจัดการแอดมินทีมขาย',
+            'Web and mobile POS synced with online inventory for booths and pop-ups, Marketplace promotion tools, and multi-staff permissions.',
+          )}
+        />
+      </li>
+    </ol>
+
+    <div class="pilot-faq" id="faq" data-reveal>
+      <div class="pilot-faq-head">
+        <h3>{pick(locale, 'คำถามที่ร้านค้าถามบ่อย', 'Frequently asked questions')}</h3>
+        <p>
+          {pick(
+            locale,
+            'สรุปเรื่องเส้นทางเงินพร้อมเพย์ การตรวจสลิป การปรับแต่งหน้าร้าน และสถานะรอบ Pilot แบบตรงไปตรงมา',
+            'Direct answers on PromptPay payouts, 2-layer slip checks, storefront customization, and Pilot status.',
+          )}
+        </p>
+      </div>
+      <div class="faq-list">
+        {
+          FAQ_ITEMS.map((item, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary>
+                <span>{pick(locale, item.qTh, item.qEn)}</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <p set:html={txt(item.aTh, item.aEn)} />
+            </details>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="finale-card" data-reveal>
+      <div class="finale-copy">
+        <h2>{pick(locale, 'ทุกร้านเติบโตได้ที่ Risemart', 'Where shops rise.')}</h2>
+        <p
+          set:html={txt(
+            'เรากำลังขัดเกลาทุกรายละเอียดสำหรับร้านกลุ่มแรกในไทย ลองพิมพ์ชื่อร้านและสลับดูทั้ง 8 ธีมรอไว้ได้เลย ติดตามประกาศเปิดรับรอบ Pilot ได้ที่หน้านี้เร็ว ๆ นี้',
+            'We are polishing every detail for our first Pilot batch in Thailand. Preview your link across all 8 themes now, and check back on this page for our Pilot opening announcement.',
+          )}
+        />
+        <div class="finale-actions">
+          <a class="btn btn--primary" href="#top" id="finale-try-btn">
+            <span>{pick(locale, 'ลองตั้งชื่อเว็บร้านของคุณ', 'Preview your shop link')}</span>
+            <svg class="btn-arrow-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20V4M6 10L12 4L18 10" />
+            </svg>
+          </a>
+          <a class="btn btn--ghost" href="#themes">{pick(locale, 'ดูตัวอย่าง 8 ธีมร้าน', 'Explore 8 themes')}</a>
+        </div>
+      </div>
+
+      <div class="finale-mascot" aria-hidden="true">
+        <div class="mascot-badge">
+          <img src="/assets/risemart-symbol-color.svg" alt="" width="96" height="96" loading="lazy" decoding="async" />
+        </div>
+        <span class="mascot-slug num" id="finale-slug-readout">yourshop.risemart.shop</span>
+        <span class="mascot-hint">{pick(locale, 'ตัวอย่างชื่อลิงก์ร้าน', 'Your link preview')}</span>
+      </div>
+    </div>
+  </div>
+</section>

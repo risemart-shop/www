@@ -1,0 +1,51 @@
+import type { Locale } from '@/utils/i18n';
+
+export const SEO_META: Record<Locale, { title: string; description: string; ogLocale: string; ogAltLocale: string }> = {
+  th: {
+    title: 'Risemart | มีเว็บร้านของตัวเอง ขายง่ายขึ้นตั้งแต่ลิงก์แรก',
+    description:
+      'เปิดเว็บร้านออนไลน์ของแบรนด์คุณเองที่ Risemart เลือกจาก 8 ธีมพร้อมใช้ ส่งลิงก์เดียวจากแชต จองสต็อก 15 นาที รับพร้อมเพย์ตรงเข้าบัญชีร้าน พร้อมตรวจสลิปในที่เดียว',
+    ogLocale: 'th_TH',
+    ogAltLocale: 'en_US',
+  },
+  en: {
+    title: 'Risemart | Your own shop website, ready from the first link',
+    description:
+      'Launch your own brand storefront in Thailand on Risemart. Choose from 8 customizable themes, share one link from IG, Facebook, or LINE, hold stock for 15 minutes, and receive PromptPay directly with 2-layer slip verification.',
+    ogLocale: 'en_US',
+    ogAltLocale: 'th_TH',
+  },
+};
+
+export const FAQ_ITEMS = [
+  {
+    qTh: 'ลูกค้าโอนพร้อมเพย์แล้วเงินเข้าบัญชีใคร?',
+    aTh: 'เงินโอนเข้าบัญชีพร้อมเพย์ของร้านค้าโดยตรงทันที Risemart ไม่ได้ถือเงินแทนหรือพักเงินไว้ในระบบกลาง และสร้าง QR พร้อมยอดเศษสตางค์เพื่อช่วยจับคู่สลิปให้ร้านตรวจสอบได้ง่าย',
+    qEn: 'Where does PromptPay money go when a buyer pays?',
+    aEn: 'Funds go directly into the merchant’s own PromptPay bank account. Risemart does not hold money in escrow and generates a satang-tagged QR code so slips match orders cleanly.',
+  },
+  {
+    qTh: 'ถ้าสลิปโอนเงินไม่ชัดหรือยอดโอนขาดสตางค์ ระบบจะปฏิเสธลูกค้าทันทีหรือไม่?',
+    aTh: 'ไม่ปฏิเสธอัตโนมัติ ระบบตรวจสลิปทำงาน 2 ชั้น ชั้นแรกตรวจ QR ธนาคาร ยอดโอน บัญชีรับเงิน และสลิปซ้ำ หากมีจุดไม่แน่ใจจะส่งเข้าสถานะรอตรวจสลิปในหลังร้านให้เจ้าของร้านกดยืนยันเองใน 1 คลิก',
+    qEn: 'Does Risemart auto-reject blurry slips or satang mismatches?',
+    aEn: 'No. Verification uses 2 layers: Layer 1 checks the Bank of Thailand Mini-QR, exact satang amount, receiver account, and duplicate slips. Uncertain slips route to Back Office for 1-click merchant review instead of auto-rejecting buyers.',
+  },
+  {
+    qTh: 'ลูกค้าต้องสมัครสมาชิกก่อนสั่งซื้อจากลิงก์ใน IG หรือ LINE ไหม?',
+    aTh: 'ไม่ต้องสมัครสมาชิก ลูกค้าเปิดลิงก์จากเบราว์เซอร์ใน IG, Facebook หรือ LINE เลือกสินค้าที่เห็นสต็อกจริง และสั่งซื้อแบบ 1 ตะกร้าต่อ 1 ร้านได้ทันที พร้อมจองสต็อกให้อัตโนมัติ 15 นาทีระหว่างโอน',
+    qEn: 'Do buyers have to create an account before ordering?',
+    aEn: 'No signup is required. Buyers open your store link inside IG, Facebook, or LINE, see live inventory, place a 1-cart-1-shop guest order, and receive an automatic 15-minute stock hold while paying.',
+  },
+  {
+    qTh: 'ร้านปรับแต่งหน้าตาเว็บร้านของตัวเองได้มากแค่ไหน?',
+    aTh: 'เลือกได้จาก 8 ธีมที่มีโครงสร้างหน้าแรกและการ์ดสินค้าต่างกัน พร้อมปรับสีหลักของแบรนด์ เลือกฟอนต์ภาษาไทย 14 แบบ ตั้งแบนเนอร์ และจัดเรียงบล็อกหน้าแรกอย่างเรื่องราวแบรนด์และรีวิวลูกค้าได้เองจากหลังร้าน',
+    qEn: 'How much can a merchant customize their storefront?',
+    aEn: 'Merchants choose from 8 structurally distinct themes, customize their brand primary color and 14 Thai fonts, upload banners, and arrange storefront blocks such as brand stories and customer reviews from Back Office.',
+  },
+  {
+    qTh: 'ตอนนี้ Risemart เปิดให้ใช้งานทั่วไปแล้วหรือยัง?',
+    aTh: 'ขณะนี้ Risemart กำลังเตรียมเปิดรอบ Pilot สำหรับร้านค้ากลุ่มแรกในประเทศไทยเพื่อทดสอบการใช้งานและรับข้อเสนอแนะจริงก่อนเปิดให้สมัครใช้งานทั่วไป รายละเอียดรอบเปิดรับและแพ็กเกจจะประกาศให้ทราบเมื่อพร้อม',
+    qEn: 'Is Risemart open for public registration yet?',
+    aEn: 'Risemart is currently preparing its first Pilot cohort in Thailand to refine the storefront, PromptPay slip flow, and back office with early merchants before general public launch.',
+  },
+];

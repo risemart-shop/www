@@ -1,0 +1,426 @@
+---
+import type { BrandImageMap } from '@/utils/brand-images';
+import { type Locale, pick } from '@/utils/i18n';
+import { wrapThaiHtml } from '@/utils/thai-wrap';
+
+type Props = Readonly<{
+  locale: Locale;
+  images: BrandImageMap;
+}>;
+
+const { locale, images } = Astro.props;
+const isEn = locale === 'en';
+const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
+
+const heroCatalog = [
+  {
+    cat: 'gift',
+    img: images['kadkokoa-1'],
+    originTh: 'เชียงใหม่',
+    originEn: 'Chiang Mai',
+    titleTh: 'Chocolate Bonbons กล่อง 9 ชิ้น',
+    titleEn: 'Chocolate Bonbons (9 pcs)',
+    noteTh: 'พราลีนช็อกโกแลตทำมือจากเมล็ดโกโก้ไทย',
+    noteEn: 'Hand-painted Thai single-origin pralines',
+    price: 590,
+    addName: 'Chocolate Bonbons',
+  },
+  {
+    cat: 'gift',
+    img: images['kadkokoa-8'],
+    originTh: 'รวม 4 แหล่ง',
+    originEn: '4 Origins',
+    titleTh: 'Thai Flavours Napolitains 16 ชิ้น',
+    titleEn: 'Thai Flavours Napolitains (16 pcs)',
+    noteTh: 'กล่องชิมรวมรสชาติท้องถิ่นไทย 16 ชิ้น',
+    noteEn: 'Tasting box of signature Thai infusions',
+    price: 380,
+    addName: 'Thai Flavours Napolitains',
+  },
+  {
+    cat: 'bar',
+    img: images['kadkokoa-0'],
+    originTh: 'จันทบุรี',
+    originEn: 'Chanthaburi',
+    titleTh: 'Chocolate-Coated Macadamia 130g',
+    titleEn: 'Chocolate-Coated Macadamia',
+    noteTh: 'แมคคาเดเมียอบกรอบเคลือบดาร์กโกโก้',
+    noteEn: 'Roasted Thai macadamia in dark cacao',
+    price: 380,
+    addName: 'Macadamia',
+  },
+  {
+    cat: 'bar',
+    img: images['kadkokoa-2'],
+    originTh: 'ประจวบฯ',
+    originEn: 'Prachuap',
+    titleTh: 'Single-Origin Dark Cacao Bar',
+    titleEn: 'Single-Origin Dark Cacao Bar',
+    noteTh: 'ดาร์กช็อกโกแลตบาร์ 70% กล้วยตากไทย',
+    noteEn: '70% craft dark bar with sun-dried banana',
+    price: 260,
+    addName: 'Cacao Bar',
+  },
+  {
+    cat: 'couverture',
+    img: images['kadkokoa-5'],
+    originTh: 'ไวต์ 36%',
+    originEn: '36% White',
+    titleTh: 'Kaimook 36% White Couverture',
+    titleEn: 'Kaimook 36% White Couverture',
+    noteTh: 'ไวต์ช็อกโกแลตคูเวอร์เจอร์สำหรับเบเกอรี 250g',
+    noteEn: 'Craft white couverture for café & pastry · 250g',
+    price: 515,
+    addName: 'Kaimook 36%',
+  },
+  {
+    cat: 'couverture',
+    img: images['kadkokoa-7'],
+    originTh: 'ดาร์ก 70%',
+    originEn: '70% Dark',
+    titleTh: 'Rattikarn 70% Dark Couverture',
+    titleEn: 'Rattikarn 70% Dark Couverture',
+    noteTh: 'ดาร์กช็อกโกแลตคูเวอร์เจอร์เข้มข้น 70% 250g',
+    noteEn: 'Deep single-origin dark couverture · 250g',
+    price: 430,
+    addName: 'Rattikarn 70%',
+  },
+];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-head">
+      <h1 id="hero-title" class="hero-title" data-enter style="--i:0">
+        <span set:html={txt('มีเว็บร้านของตัวเอง', 'Your own shop website,')} />
+        <span class="hero-title-accent" set:html={txt('ขายง่ายขึ้นตั้งแต่ลิงก์แรก', 'ready from the first link')} />
+      </h1>
+
+      <p
+        class="hero-lead"
+        data-enter
+        style="--i:1"
+        set:html={txt(
+          'ส่งลิงก์เดียวจาก IG, Facebook หรือ LINE ให้ลูกค้าเลือกสินค้า เห็นสต็อกจริง โอนพร้อมเพย์ตรงเข้าบัญชีร้าน และรวมทุกออเดอร์ไว้ในที่เดียว',
+          'Share one link from IG, Facebook, or LINE. Buyers browse live stock and pay you directly via PromptPay, while every order lands in one place.',
+        )}
+      />
+
+      <div class="hero-bar" data-enter style="--i:2">
+        <div class="slug-composer" id="slug-composer">
+          <label class="sr-only" for="hero-slug-input">{pick(locale, 'พิมพ์ชื่อร้านของคุณ', 'Type your shop name')}</label>
+          <span class="slug-ic" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M10.05 14C8.54 12.49 8.68 9.9 10.35 8.22L15.2 3.35C16.87 1.67 19.45 1.54 20.95 3.05C22.46 4.56 22.32 7.15 20.65 8.83L18.23 11.26" />
+              <path d="M13.95 10C15.46 11.51 15.32 14.1 13.65 15.78L8.8 20.65C7.13 22.33 4.55 22.46 3.05 20.95C1.54 19.44 1.68 16.85 3.35 15.17L5.77 12.74" />
+            </svg>
+          </span>
+          <input
+            id="hero-slug-input"
+            class="slug-input num"
+            type="text"
+            value=""
+            maxlength="24"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder={pick(locale, 'myshop', 'yourshop')}
+          />
+          <span class="slug-suffix num">.risemart.shop</span>
+        </div>
+
+        <div class="hero-cta-group">
+          <a class="btn btn--primary" href="#themes">
+            <span>{pick(locale, 'ดู 8 ธีมเว็บร้าน', 'Explore 8 themes')}</span>
+            <svg class="btn-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12H20M14 18L20 12L14 6" />
+            </svg>
+          </a>
+          <a class="hero-text-link" href="#pilot">{pick(locale, 'ดูแผนรอบ Pilot', 'Pilot roadmap')}</a>
+        </div>
+      </div>
+
+      <p class="hero-status" data-enter style="--i:3">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span
+          set:html={txt(
+            'เตรียมเปิดรอบ Pilot เร็ว ๆ นี้ · พิมพ์ชื่อร้านภาษาอังกฤษด้านบนเพื่อดูตัวอย่างลิงก์',
+            'Preparing our first Pilot in Thailand · Type your shop name above to preview',
+          )}
+        />
+      </p>
+    </div>
+  </div>
+
+  <div class="hero-stage-outer">
+    <div class="hero-stage-wrap" data-enter style="--i:4">
+      <div class="hero-stage" id="hero-stage">
+        <div class="hero-browser">
+          <div class="hb-chrome">
+            <span class="hb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="hb-url num" aria-live="polite">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="11" rx="3" />
+                <path d="M8 10V7a4 4 0 1 1 8 0v3" />
+              </svg>
+              <span id="hero-live-url">kadkokoa.risemart.shop</span>
+            </div>
+            <div class="hb-pills">
+              <span class="hb-pill hb-pill--ok">{pick(locale, 'พร้อมเพย์ตรงถึงร้าน', 'PromptPay direct')}</span>
+            </div>
+          </div>
+
+          <div class="hb-viewport" id="hb-viewport">
+            <div class="hb-scroll" id="hb-scroll">
+              <div class="hb-shop-top">
+                <div class="hb-shop-id">
+                  <strong id="hero-live-name" class="hb-wordmark">Kad Kokoa</strong>
+                  <span class="hb-wordmark-sub">{pick(locale, 'ช็อกโกแลตคราฟต์ · กรุงเทพฯ', 'Single-Origin Craft Chocolate · Bangkok')}</span>
+                </div>
+                <div class="hb-shop-nav" role="tablist" aria-label={pick(locale, 'หมวดหน้าร้านตัวอย่าง', 'Sample storefront sections')}>
+                  <button type="button" class="is-on" data-hb-jump="hb-sec-hero">{pick(locale, 'ไฮไลต์', 'Highlight')}</button>
+                  <button type="button" data-hb-jump="hb-sec-catalog">{pick(locale, 'คอลเลกชัน', 'Collection')}</button>
+                  <button type="button" data-hb-jump="hb-sec-story">{pick(locale, 'เรื่องราวโกโก้', 'Origin story')}</button>
+                  <button type="button" data-hb-jump="hb-sec-reviews">{pick(locale, 'รีวิวลูกค้า', 'Reviews')}</button>
+                </div>
+                <div class="hb-shop-meta">
+                  <button type="button" class="hb-cart" id="hb-cart-btn" data-hb-jump="hb-sec-catalog">
+                    <span>{pick(locale, 'ตะกร้า', 'Cart')}</span>
+                    <span class="hb-cart-count num" id="hb-cart-count">1</span>
+                    <span class="hb-cart-sum num" id="hb-cart-sum">฿590</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="hb-hero" id="hb-sec-hero">
+                <div class="hb-hero-copy">
+                  <h2
+                    class="hb-hero-title"
+                    set:html={txt(
+                      'ช็อกโกแลตคราฟต์จากเมล็ดโกโก้ไทย 4 แหล่งปลูก',
+                      'Single-origin Thai craft chocolate, bean to bar',
+                    )}
+                  />
+                  <p
+                    class="hb-hero-lead"
+                    set:html={txt(
+                      'บ่ม คั่ว และขึ้นรูปสดใหม่ที่สตูดิโอกรุงเทพฯ เลือกสินค้าที่พร้อมส่งและโอนพร้อมเพย์เข้าบัญชีร้านได้ทันที',
+                      'Fermented, roasted, and tempered fresh in Bangkok. Browse live stock and pay by PromptPay straight to the shop.',
+                    )}
+                  />
+                  <div class="hb-hero-actions">
+                    <button type="button" class="hb-btn-gold" data-hb-jump="hb-sec-catalog">
+                      {pick(locale, 'เลือกดูคอลเลกชัน', 'Shop collection')}
+                    </button>
+                    <button type="button" class="hb-btn-ghost" data-hb-jump="hb-sec-story">
+                      {pick(locale, 'เรื่องราวเมล็ดโกโก้', 'Our cacao story')}
+                    </button>
+                  </div>
+
+                  <div class="hb-proof-strip" aria-hidden="true">
+                    <span class="hb-proof-dot">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 13L9 17L19 7" />
+                      </svg>
+                    </span>
+                    <span
+                      class="hb-proof-text"
+                      set:html={txt(
+                        'ตรวจสลิปพร้อมเพย์ผ่าน · #RM-24058 · ฿590.18 เข้าบัญชีร้านตรง · แจ้งเตือน LINE OA แล้ว',
+                        'Slip verified · #RM-24058 · ฿590.18 received directly · LINE OA sent',
+                      )}
+                    />
+                  </div>
+                </div>
+
+                <div class="hb-hero-media">
+                  <img
+                    src={images['kadkokoa-9']}
+                    alt={pick(locale, 'ชุดของขวัญช็อกโกแลตคราฟต์ Kad Kokoa Cocoa Mini Box Set', 'Kad Kokoa Cocoa Mini Box Set craft chocolate')}
+                    width="900"
+                    height="600"
+                    fetchpriority="high"
+                    decoding="sync"
+                  />
+                  <div class="hb-spotlight">
+                    <div class="hb-spotlight-info">
+                      <strong>{pick(locale, 'ชุดของขวัญ Cocoa Mini Box Set', 'Cocoa Mini Box Set')}</strong>
+                      <span class="num">{pick(locale, '฿590 · พร้อมส่งวันนี้', '฿590 · Ready to ship')}</span>
+                    </div>
+                    <button type="button" class="hb-spot-add" data-hb-add="Cocoa Mini Box Set" data-hb-price="590">
+                      {pick(locale, '+ ใส่ตะกร้า', '+ Add')}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hb-canvas">
+                <div class="hb-catalog" id="hb-sec-catalog">
+                  <div class="hb-sec-head">
+                    <div class="hb-sec-title-group">
+                      <h3 class="hb-serif-h3">{pick(locale, 'คอลเลกชันพร้อมส่ง', 'Ready-to-ship collection')}</h3>
+                      <span class="hb-sec-count num" id="hb-item-count">{pick(locale, 'พร้อมส่ง 6 รายการ', '6 items in stock')}</span>
+                    </div>
+                    <div class="hb-cat-tabs" role="tablist" aria-label={pick(locale, 'หมวดสินค้าตัวอย่าง', 'Sample catalog categories')}>
+                      <button type="button" class="is-active" data-hb-cat="all" aria-selected="true">{pick(locale, 'ทั้งหมด', 'All')}</button>
+                      <button type="button" data-hb-cat="gift" aria-selected="false">{pick(locale, 'ของขวัญ', 'Gift sets')}</button>
+                      <button type="button" data-hb-cat="bar" aria-selected="false">{pick(locale, 'บาร์ & ถั่ว', 'Bars & Nuts')}</button>
+                      <button type="button" data-hb-cat="couverture" aria-selected="false">{pick(locale, 'คูเวอร์เจอร์', 'Couverture')}</button>
+                    </div>
+                  </div>
+
+                  <div class="hb-grid" id="hb-grid">
+                    {
+                      heroCatalog.map((item) => (
+                        <article class="hb-item" data-hb-item={item.cat}>
+                          <div class="hb-item-img photo-frame">
+                            <img
+                              src={item.img}
+                              alt={pick(locale, item.titleTh, item.titleEn)}
+                              width="420"
+                              height="440"
+                              loading="lazy"
+                              decoding="async"
+                              fetchpriority="low"
+                            />
+                            <span class="hb-origin">{pick(locale, item.originTh, item.originEn)}</span>
+                          </div>
+                          <div class="hb-item-copy">
+                            <strong class="hb-item-title">{pick(locale, item.titleTh, item.titleEn)}</strong>
+                            <span class="hb-item-note">{pick(locale, item.noteTh, item.noteEn)}</span>
+                          </div>
+                          <div class="hb-item-foot">
+                            <b class="num">฿{item.price}</b>
+                            <button type="button" class="hb-mini-add" data-hb-add={item.addName} data-hb-price={String(item.price)}>
+                              {pick(locale, '+ ใส่ตะกร้า', '+ Add')}
+                            </button>
+                          </div>
+                        </article>
+                      ))
+                    }
+                  </div>
+                </div>
+
+                <div class="hb-story" id="hb-sec-story">
+                  <div class="hb-story-img photo-frame">
+                    <img
+                      src={images['kadkokoa-6']}
+                      alt="Kad Kokoa 40% Milk Chocolate Couverture"
+                      width="520"
+                      height="360"
+                      loading="lazy"
+                      decoding="async"
+                      fetchpriority="low"
+                    />
+                  </div>
+                  <div class="hb-story-copy">
+                    <h3
+                      class="hb-serif-h3"
+                      set:html={txt(
+                        'จากเมล็ดโกโก้ไทย 4 แหล่งปลูก สู่หน้าร้านออนไลน์ของแบรนด์',
+                        'From 4 Thai cacao origins straight to your own shopfront',
+                      )}
+                    />
+                    <p
+                      set:html={txt(
+                        'ทุกร้านบน Risemart จัดเรียงคอลเลกชันสินค้า เรื่องราวแบรนด์ และรีวิวลูกค้าได้อย่างอิสระ พร้อมจองสต็อกอัตโนมัติ 15 นาทีและรับพร้อมเพย์ตรงเข้าบัญชีร้าน',
+                        'Every Risemart shop arranges product collections, brand stories, and buyer reviews freely, while holding stock for 15 minutes and receiving PromptPay straight into the merchant account.',
+                      )}
+                    />
+                    <dl class="hb-story-specs">
+                      <div>
+                        <dt class="num">{pick(locale, '15 นาที', '15 min')}</dt>
+                        <dd>{pick(locale, 'จองสต็อกระหว่างโอน', 'Automatic stock hold')}</dd>
+                      </div>
+                      <div>
+                        <dt>{pick(locale, 'ตรงเข้าบัญชี', 'Direct')}</dt>
+                        <dd>{pick(locale, 'พร้อมเพย์ถึงร้านทันที', 'PromptPay to your bank')}</dd>
+                      </div>
+                      <div>
+                        <dt>LINE OA</dt>
+                        <dd>{pick(locale, 'แจ้งเตือนออเดอร์ใหม่', 'Instant order alert')}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+
+                <div class="hb-reviews" id="hb-sec-reviews">
+                  <div class="hb-sec-head">
+                    <h3 class="hb-serif-h3">{pick(locale, 'ตัวอย่างบล็อกรีวิวจากลูกค้า', 'Customer reviews')}</h3>
+                    <span class="hb-sec-count">{pick(locale, 'เปิดปิดได้ในหลังร้าน', 'Toggleable from Back Office')}</span>
+                  </div>
+                  <div class="hb-review-grid">
+                    <blockquote class="hb-quote">
+                      <p>
+                        {pick(
+                          locale,
+                          '“กดลิงก์จากหน้าโปรไฟล์ IG แล้วเห็นสต็อกพร้อมส่งเลย โอนพร้อมเพย์อัปสลิปจบในไม่ถึงนาที ไม่ต้องรอตอบแชต”',
+                          '"Clicked the IG bio link, saw live stock immediately, and paid via PromptPay without waiting for DM replies."',
+                        )}
+                      </p>
+                      <footer>
+                        <strong>{pick(locale, 'คุณพิมชนก ก.', 'Pimchanok K.')}</strong>
+                        <span>{pick(locale, 'Chocolate Bonbons กล่อง 9 ชิ้น', 'Chocolate Bonbons (9 pcs)')}</span>
+                      </footer>
+                    </blockquote>
+
+                    <blockquote class="hb-quote">
+                      <p>
+                        {pick(
+                          locale,
+                          '“เลือกหลายรสเป็นของขวัญลงตะกร้าทีเดียวจบ ไม่ต้องแคปหน้าจอส่งทีละรูป พอร้านส่งของก็มีลิงก์ตามพัสดุให้อัตโนมัติ”',
+                          '"Added multiple gift flavours into one cart and got the tracking link straight on the order page."',
+                        )}
+                      </p>
+                      <footer>
+                        <strong>{pick(locale, 'คุณณัฐวุฒิ พ.', 'Nattawut P.')}</strong>
+                        <span>{pick(locale, 'ชุดของขวัญ Cocoa Mini Box Set', 'Cocoa Mini Box Set')}</span>
+                      </footer>
+                    </blockquote>
+
+                    <blockquote class="hb-quote">
+                      <p>
+                        {pick(
+                          locale,
+                          '“เปิดดูบนมือถือโหลดไวมาก ตอนจ่ายเงินมี QR พร้อมเพย์ยอดตรงสตางค์ให้สแกนเลย สบายใจไม่ต้องกังวลโอนผิดยอด”',
+                          '"Checking out on mobile felt fast and clean, and the exact satang PromptPay QR verified my transfer instantly."',
+                        )}
+                      </p>
+                      <footer>
+                        <strong>{pick(locale, 'คุณศิริพร ว.', 'Siriporn W.')}</strong>
+                        <span>Rattikarn 70% Dark Couverture</span>
+                      </footer>
+                    </blockquote>
+                  </div>
+                </div>
+
+                <div class="hb-shop-foot">
+                  <span class="num" id="hb-foot-url">kadkokoa.risemart.shop</span>
+                  <span>{pick(locale, 'โอนพร้อมเพย์ตรงถึงร้าน · Powered by Risemart', 'Direct PromptPay · Powered by Risemart')}</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="hb-scroll-cue" id="hb-scroll-cue" data-hb-jump="hb-sec-catalog">
+              <span>{pick(locale, 'ดูคอลเลกชันด้านล่าง', 'Browse collection')}</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5V19M6 13L12 19L18 13" />
+              </svg>
+            </button>
+
+            <div class="hb-cart-bar" id="hb-cart-bar" hidden>
+              <span class="hb-cart-bar-copy" id="hb-cart-bar-copy"></span>
+              <a href="#journey" class="hb-cart-bar-cta">{pick(locale, 'ดูขั้นตอนจ่ายพร้อมเพย์ ↓', 'See PromptPay checkout ↓')}</a>
+            </div>
+          </div>
+        </div>
+        <p class="hero-frame-note">
+          {pick(
+            locale,
+            'ตัวอย่างแสดงผลด้วยสินค้าจริงของ Kad Kokoa · ไม่มีส่วนเกี่ยวข้องกับแบรนด์',
+            'Visual demo with real Kad Kokoa products · No affiliation or endorsement',
+          )}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

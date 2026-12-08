@@ -1,0 +1,237 @@
+---
+import type { BrandImageMap } from '@/utils/brand-images';
+import { type Locale, pick } from '@/utils/i18n';
+import { wrapThaiHtml } from '@/utils/thai-wrap';
+
+type Props = Readonly<{
+  locale: Locale;
+  images: BrandImageMap;
+}>;
+
+const { locale, images } = Astro.props;
+const isEn = locale === 'en';
+const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
+---
+
+<section class="journey-section section--subtle" id="journey" aria-labelledby="journey-title">
+  <div class="journey-track" id="journey-track">
+    <div class="journey-pin" id="journey-pin">
+      <div class="wrap journey-pin-inner">
+        <div class="section-head section-head--row">
+          <div>
+            <h2
+              id="journey-title"
+              class="section-h2"
+              set:html={txt('ตั้งแต่ลูกค้ากดลิงก์ในแชต จนถึงแจ้งเตือนเข้า LINE OA', 'From one chat link to a verified order in minutes')}
+            />
+            <p
+              class="section-lead journey-lead"
+              set:html={txt(
+                'เลิกเสียเวลาตอบแชตถามไซซ์และไล่เช็กสลิปทีละใบ เลื่อนลงเพื่อดูการทำงานทีละขั้นตั้งแต่เปิดลิงก์จนพร้อมส่งพัสดุ',
+                'Stop replying to stock checks and checking blurry slips by hand. Scroll to walk through every automatic step before exploring themes.',
+              )}
+            />
+          </div>
+          <div class="journey-hud" aria-live="polite">
+            <span class="journey-step-badge num" id="journey-step-badge">01 / 04</span>
+            <span class="journey-scroll-hint" id="journey-scroll-hint">{pick(locale, 'เลื่อนลงเพื่อดูขั้นถัดไป', 'Scroll for next step')}</span>
+          </div>
+        </div>
+
+        <div class="journey-rail" aria-hidden="true">
+          <span class="j-rail-seg" data-rail="0"><i></i></span>
+          <span class="j-rail-seg" data-rail="1"><i></i></span>
+          <span class="j-rail-seg" data-rail="2"><i></i></span>
+          <span class="j-rail-seg" data-rail="3"><i></i></span>
+        </div>
+
+        <div class="journey-grid">
+          <div class="journey-steps" role="tablist" aria-label={pick(locale, 'ขั้นตอนการสั่งซื้อ', 'Order flow steps')}>
+            <div class="j-item is-active" data-step="0">
+              <div class="j-bar" aria-hidden="true"><span class="j-bar-fill"></span></div>
+              <button type="button" class="j-trigger" role="tab" id="jtab-0" aria-selected="true" aria-controls="jpanel-0">
+                <span class="j-num num" aria-hidden="true">01</span>
+                <span set:html={txt('เปิดจากแชต สั่งได้เลยไม่ต้องสมัครสมาชิก', 'Open from chat, buy without signup')} />
+              </button>
+              <div class="j-body">
+                <div class="j-body-in">
+                  <p
+                    set:html={txt(
+                      'เปิดลื่นในเบราว์เซอร์ของ IG, Facebook และ LINE ลูกค้าเลือกตัวเลือกสินค้าและสั่งซื้อแบบ 1 ตะกร้าต่อ 1 ร้านได้ทันที',
+                      'Loads cleanly inside IG, Facebook, and LINE in-app browsers. Buyers pick options and place a guest order in one shop cart.',
+                    )}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="j-item" data-step="1">
+              <div class="j-bar" aria-hidden="true"><span class="j-bar-fill"></span></div>
+              <button type="button" class="j-trigger" role="tab" id="jtab-1" aria-selected="false" aria-controls="jpanel-1">
+                <span class="j-num num" aria-hidden="true">02</span>
+                <span set:html={txt('จองสต็อกอัตโนมัติ 15 นาที กันขายเกิน', '15-minute atomic stock lock')} />
+              </button>
+              <div class="j-body">
+                <div class="j-body-in">
+                  <p
+                    set:html={txt(
+                      'ทันทีที่ลูกค้ากดสั่ง ระบบล็อกสต็อกไว้ให้ชั่วคราว และคืนสต็อกอัตโนมัติหากไม่โอนภายใน 15 นาที หมดปัญหาโอนชนชิ้นสุดท้าย',
+                      'The moment an order is placed, stock is held for 15 minutes and released automatically if unpaid, stopping double sales on the last item.',
+                    )}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="j-item" data-step="2">
+              <div class="j-bar" aria-hidden="true"><span class="j-bar-fill"></span></div>
+              <button type="button" class="j-trigger" role="tab" id="jtab-2" aria-selected="false" aria-controls="jpanel-2">
+                <span class="j-num num" aria-hidden="true">03</span>
+                <span set:html={txt('พร้อมเพย์ตรงเข้าบัญชีร้าน ตรวจสลิป 2 ชั้น', 'Direct PromptPay & 2-layer slip check')} />
+              </button>
+              <div class="j-body">
+                <div class="j-body-in">
+                  <p
+                    set:html={txt(
+                      'สร้าง QR พร้อมเพย์ของร้านพร้อมยอดเศษสตางค์กันชน ระบบตรวจสลิปซ้ำ ยอดโอน และบัญชีรับเงิน หากไม่แน่ใจส่งให้ร้านกดยืนยันเอง',
+                      'Each order generates a shop PromptPay QR with satang matching. We verify Mini-QR, amount, receiver, and duplicates. Uncertain slips go to your back office instead of auto-rejecting.',
+                    )}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="j-item" data-step="3">
+              <div class="j-bar" aria-hidden="true"><span class="j-bar-fill"></span></div>
+              <button type="button" class="j-trigger" role="tab" id="jtab-3" aria-selected="false" aria-controls="jpanel-3">
+                <span class="j-num num" aria-hidden="true">04</span>
+                <span set:html={txt('หลังร้าน 5 สถานะ เด้งแจ้งเตือนทาง LINE OA', '5 clear statuses & instant LINE OA alert')} />
+              </button>
+              <div class="j-body">
+                <div class="j-body-in">
+                  <p
+                    set:html={txt(
+                      'แยกสถานะชัด รอจ่าย รอตรวจสลิป ต้องจัดส่ง ส่งแล้ว และยกเลิก รับแจ้งเตือนผ่าน LINE OA แล้วส่งลิงก์ติดตามพัสดุให้ลูกค้าได้ทันที',
+                      'Track unpaid, slip review, to ship, shipped, and cancelled orders without spreadsheets. Enter the tracking number and send a private status link.',
+                    )}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="journey-stage" id="journey-stage">
+            <canvas class="matrix-canvas" id="matrix-canvas" aria-hidden="true"></canvas>
+
+            <div class="j-panel is-active" id="jpanel-0" role="tabpanel" aria-labelledby="jtab-0" aria-hidden="false">
+              <div class="stage-sheet">
+                <div class="sheet-top">
+                  <span class="sheet-chip sheet-chip--blue">{pick(locale, 'ไม่ต้องสมัครสมาชิก · 1 ตะกร้า = 1 ร้าน', 'Guest checkout · 1 cart = 1 shop')}</span>
+                  <span class="num sheet-url">kadkokoa.risemart.shop</span>
+                </div>
+                <div class="sheet-prod">
+                  <div class="sheet-thumb photo-frame">
+                    <img src={images['kadkokoa-1']} alt="Kad Kokoa Chocolate Bonbons" width="76" height="76" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="sheet-prod-info">
+                    <strong>Kad Kokoa Chocolate Bonbons</strong>
+                    <span>{pick(locale, 'เลือกขนาดกล่อง · สต็อกอัปเดตจริง', 'Pick box size · Live stock')}</span>
+                    <div class="opt-group" role="group" aria-label={pick(locale, 'เลือกขนาดสินค้า', 'Pick box size')}>
+                      <button type="button" class="opt-chip is-on" data-opt-price="380">16 pcs</button>
+                      <button type="button" class="opt-chip" data-opt-price="590">9 Bonbons</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="sheet-foot">
+                  <div>
+                    <span class="sheet-label">{pick(locale, 'ยอดโอนพร้อมเพย์', 'Order total')}</span>
+                    <strong class="num sheet-total" id="j0-total">฿380</strong>
+                  </div>
+                  <span class="sheet-pill-cta">{pick(locale, 'สร้าง QR พร้อมเพย์ร้าน', 'Direct to shop PromptPay')}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="j-panel" id="jpanel-1" role="tabpanel" aria-labelledby="jtab-1" aria-hidden="true" inert>
+              <div class="stage-sheet">
+                <div class="sheet-top">
+                  <span class="sheet-chip sheet-chip--gold">{pick(locale, 'จองสต็อกอัตโนมัติ', 'Stock held automatically')}</span>
+                  <span class="num sheet-timer" id="j1-timer">14:58</span>
+                </div>
+                <div class="sheet-prod">
+                  <div class="sheet-thumb photo-frame">
+                    <img src={images['copenn-0']} alt="Copenn Portable Scent Keychain" width="76" height="76" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="sheet-prod-info">
+                    <strong>{pick(locale, 'Copenn Portable Scent Keychain (ชิ้นสุดท้าย)', 'Copenn Portable Scent Keychain (Last 1)')}</strong>
+                    <span>{pick(locale, 'ล็อกไว้ให้ #RM-24059 ระหว่างรอโอน', 'Held for #RM-24059 while awaiting transfer')}</span>
+                  </div>
+                </div>
+                <div class="hold-meter">
+                  <div class="hold-bar" aria-hidden="true"><span class="hold-bar-fill" id="j1-bar"></span></div>
+                  <div class="hold-stats">
+                    <span>{pick(locale, 'พร้อมขายตอนนี้:', 'Available now:')}{' '}<b class="num">0</b></span>
+                    <span>{pick(locale, 'จองรอโอน:', 'Reserved:')}{' '}<b class="num">1</b></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="j-panel" id="jpanel-2" role="tabpanel" aria-labelledby="jtab-2" aria-hidden="true" inert>
+              <div class="stage-sheet stage-sheet--slip">
+                <div class="sheet-top">
+                  <div class="slip-head-id">
+                    <span class="slip-scan-mark" id="slip-scan-mark" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2M7 12h10" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong class="num sheet-pay-head">PromptPay · ฿590<span class="satang-hl">.18</span></strong>
+                      <span class="slip-head-sub">{pick(locale, 'เศษสตางค์กันชน · โอนตรงเข้าบัญชีร้าน', 'Unique satang tag · Direct to shop')}</span>
+                    </div>
+                  </div>
+                  <div class="sim-switch" role="group" aria-label={pick(locale, 'ทดลองผลตรวจสลิป', 'Simulate slip check')}>
+                    <button type="button" class="sim-btn" data-sim="valid" aria-pressed="true">{pick(locale, 'สลิปจริง', 'Valid slip')}</button>
+                    <button type="button" class="sim-btn" data-sim="review" aria-pressed="false">{pick(locale, 'ยอดผิด / ซ้ำ', 'Mismatch / dup')}</button>
+                  </div>
+                </div>
+                <div class="sim-list" id="sim-list"></div>
+                <div class="sim-verdict" id="sim-verdict" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="j-panel" id="jpanel-3" role="tabpanel" aria-labelledby="jtab-3" aria-hidden="true" inert>
+              <div class="stage-sheet">
+                <div class="sheet-top">
+                  <span class="sheet-chip sheet-chip--ok">{pick(locale, 'แจ้งเตือนทาง LINE OA แล้ว', 'LINE OA alert sent')}</span>
+                  <span class="num sheet-url">#RM-24058</span>
+                </div>
+                <ol class="mini-track" aria-hidden="true">
+                  <li class="is-done">{pick(locale, 'รอจ่าย', 'Unpaid')}</li>
+                  <li class="is-done">{pick(locale, 'ตรวจสลิป', 'Slip check')}</li>
+                  <li class="is-on">{pick(locale, 'ต้องจัดส่ง', 'To ship')}</li>
+                  <li>{pick(locale, 'ส่งแล้ว', 'Shipped')}</li>
+                </ol>
+                <div class="sheet-prod">
+                  <div class="sheet-thumb photo-frame">
+                    <img src={images['lookbook-1']} alt="LOOKBOOKLOOKBOOK Estelle Top" width="76" height="76" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="sheet-prod-info">
+                    <strong>LOOKBOOKLOOKBOOK Estelle Top</strong>
+                    <span>{pick(locale, 'ลิงก์ติดตามพัสดุซ่อนที่อยู่เต็มตาม PDPA', 'Private tracking link masks buyer address')}</span>
+                  </div>
+                  <strong class="num sheet-price">฿1,450</strong>
+                </div>
+                <div class="track-copy-row">
+                  <span class="num">TH019284710K</span>
+                  <button type="button" class="track-copy-btn" id="copy-track-btn">{pick(locale, 'คัดลอกลิงก์ติดตาม', 'Copy tracking link')}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

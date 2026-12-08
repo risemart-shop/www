@@ -1,0 +1,32 @@
+---
+import HeroSection from '@/components/sections/hero-section.astro';
+import JourneySection from '@/components/sections/journey-section.astro';
+import PilotSection from '@/components/sections/pilot-section.astro';
+import PlatformSection from '@/components/sections/platform-section.astro';
+import SiteFooter from '@/components/sections/site-footer.astro';
+import SiteHeader from '@/components/sections/site-header.astro';
+import ThemesSection from '@/components/sections/themes-section.astro';
+import BaseLayout from '@/layouts/base-layout.astro';
+import { getBrandImages } from '@/utils/brand-images';
+import type { Locale } from '@/utils/i18n';
+
+type Props = Readonly<{
+  locale: Locale;
+  isRoot?: boolean;
+}>;
+
+const { locale, isRoot = false } = Astro.props;
+const images = await getBrandImages();
+---
+
+<BaseLayout locale={locale} isRoot={isRoot}>
+  <SiteHeader locale={locale} />
+  <main id="main">
+    <HeroSection locale={locale} images={images} />
+    <JourneySection locale={locale} images={images} />
+    <ThemesSection locale={locale} />
+    <PlatformSection locale={locale} />
+    <PilotSection locale={locale} />
+  </main>
+  <SiteFooter locale={locale} />
+</BaseLayout>

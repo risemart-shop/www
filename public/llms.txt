@@ -1,0 +1,14 @@
+# Risemart
+
+> Brand-owned online storefront and Thai social-commerce platform for independent sellers in Thailand. Each merchant gets a customizable `.risemart.shop` website with 8 themes, guest checkout, 15-minute stock holds, direct PromptPay transfers with 2-layer slip verification, LINE OA order alerts, and a shared marketplace directory.
+
+Risemart is currently preparing its first Pilot cohort in Thailand. Pricing plans and public signup dates are not yet announced.
+
+## Pages
+
+- [Thai Landing Page](https://risemart.shop/th/): Primary Thai product overview, live storefront preview, 4-step PromptPay order flow, 8 interactive themes, marketplace & back office preview, and Pilot roadmap.
+- [English Landing Page](https://risemart.shop/en/): Full English version of the Risemart landing page and interactive product demos.
+
+## Full Documentation for AI Systems
+
+- [Full Reference (llms-full.txt)](https://risemart.shop/llms-full.txt): Detailed factual breakdown of Risemart features, payment model, themes, back office statuses, roadmap, and explicit scope boundaries.

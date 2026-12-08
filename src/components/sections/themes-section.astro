@@ -1,0 +1,146 @@
+---
+import { type Locale, pick } from '@/utils/i18n';
+import { wrapThaiHtml } from '@/utils/thai-wrap';
+
+type Props = Readonly<{ locale: Locale }>;
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
+
+const swatches = [
+  { mood: 'luxe', th: 'หรูหรา', en: 'Luxe', bg: 'linear-gradient(135deg,#0e0d0b 48.5%,#c8a96a 51.5%)' },
+  { mood: 'boutique', th: 'บูติก', en: 'Boutique', bg: 'linear-gradient(135deg,#f4efe7 48.5%,#8a3b2a 51.5%)' },
+  { mood: 'minimal', th: 'มินิมอล', en: 'Minimal', bg: 'linear-gradient(135deg,#ffffff 48.5%,#111111 51.5%)' },
+  { mood: 'soft', th: 'นุ่มนวล', en: 'Soft', bg: 'linear-gradient(135deg,#f7f1ee 48.5%,#8c4b4f 51.5%)' },
+  { mood: 'nature', th: 'ธรรมชาติ', en: 'Nature', bg: 'linear-gradient(135deg,#eef0e6 48.5%,#3e5a3a 51.5%)' },
+  { mood: 'craft', th: 'ทำมือ', en: 'Craft', bg: 'linear-gradient(135deg,#efe3cf 48.5%,#8b4a24 51.5%)' },
+  { mood: 'pop', th: 'ป๊อป', en: 'Pop', bg: 'linear-gradient(135deg,#fff4d6 48.5%,#ff5a36 51.5%)' },
+  { mood: 'street', th: 'สตรีท', en: 'Street', bg: 'linear-gradient(135deg,#0f1012 48.5%,#c6ff3d 51.5%)' },
+];
+---
+
+<section class="section" id="themes" aria-labelledby="themes-title">
+  <div class="wrap">
+    <div class="section-head section-head--row" data-reveal>
+      <div>
+        <h2 id="themes-title" class="section-h2">
+          <span class="h2-line" set:html={txt('8 ธีมเว็บร้าน โครงสร้างเฉพาะตัว', '8 distinct storefront architectures')} />
+          <span class="h2-line" set:html={txt('ปรับสี ฟอนต์ และหน้าแรกได้จากหลังร้าน', 'shaped around your brand')} />
+        </h2>
+        <p
+          class="section-lead"
+          set:html={txt(
+            'ไม่ได้แค่เปลี่ยนสีพื้นหลัง แต่ต่างทั้งโครงสร้างหน้าแรก ฟอนต์ไทย การ์ดสินค้า และลูกเล่น ลองสลับทั้ง 8 ธีม พร้อมปรับสีแบรนด์และฟอนต์จริงด้านล่าง',
+            'Not just color swaps. Each Risemart theme has its own layout, typography, card craft, and motion. Switch themes, brand colors, and Thai fonts live below.',
+          )}
+        />
+      </div>
+      <div class="vp-switch" role="group" aria-label={pick(locale, 'ขนาดหน้าจอตัวอย่าง', 'Preview viewport')}>
+        <button type="button" class="vp-btn" data-vp="desktop" aria-pressed="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4" width="19" height="12.5" rx="2" />
+            <path d="M8 20h8M12 16.5V20" />
+          </svg>
+          <span>{pick(locale, 'เดสก์ท็อป', 'Desktop')}</span>
+        </button>
+        <button type="button" class="vp-btn" data-vp="mobile" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2.5" width="12" height="19" rx="3" />
+            <path d="M10.5 18h3" />
+          </svg>
+          <span>{pick(locale, 'มือถือ', 'Mobile')}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="swatch-strip-wrap" data-reveal>
+      <div class="swatch-strip" id="swatch-strip" role="tablist" aria-label={pick(locale, 'เลือกธีมเว็บร้าน 8 แบบ', 'Select one of 8 shop themes')}>
+        {
+          swatches.map((sw, idx) => (
+            <button
+              type="button"
+              class={`swatch-btn${idx === 0 ? ' is-active' : ''}`}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-mood={sw.mood}
+            >
+              <span class="sw-dot" style={`background:${sw.bg}`}></span>
+              <span>{pick(locale, sw.th, sw.en)}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="atelier-customizer" id="atelier-customizer" data-reveal>
+      <div class="ac-group">
+        <span class="ac-label">{pick(locale, 'สีหลักแบรนด์', 'Brand color')}</span>
+        <div class="ac-colors" id="ac-colors" role="radiogroup" aria-label={pick(locale, 'เลือกสีหลักของร้าน', 'Select brand primary color')}></div>
+      </div>
+      <div class="ac-divider" aria-hidden="true"></div>
+      <div class="ac-group">
+        <span class="ac-label">{pick(locale, 'ฟอนต์หัวข้อ', 'Heading font')}</span>
+        <div class="ac-fonts" id="ac-fonts" role="radiogroup" aria-label={pick(locale, 'เลือกฟอนต์หัวข้อของร้าน', 'Select storefront heading font')}></div>
+      </div>
+      <span class="ac-meta">
+        {pick(locale, 'ในหลังร้านรองรับ 14 ฟอนต์ไทย แบนเนอร์ และจัดเรียงบล็อกหน้าแรกได้', 'Back Office also supports 14 Thai fonts, custom banners & reorderable blocks')}
+      </span>
+    </div>
+
+    <div class="atelier-stage" data-reveal>
+      <div class="atelier-frame" id="atelier-frame" data-mood="luxe">
+        <div class="af-shell">
+          <div class="af-phone-bar" aria-hidden="true">
+            <span class="af-time num">9:41</span>
+            <span class="af-island"></span>
+            <span class="af-sys-icons">
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor">
+                <rect x="0" y="6" width="2.2" height="4" rx="0.6" />
+                <rect x="3.4" y="4" width="2.2" height="6" rx="0.6" />
+                <rect x="6.8" y="2" width="2.2" height="8" rx="0.6" />
+                <rect x="10.2" y="0" width="2.2" height="10" rx="0.6" />
+              </svg>
+              <svg width="20" height="10" viewBox="0 0 20 10" fill="none">
+                <rect x="0.7" y="1" width="16" height="8" rx="2" stroke="currentColor" stroke-width="1.2" />
+                <rect x="2.2" y="2.6" width="11.5" height="4.8" rx="1" fill="currentColor" />
+                <rect x="17.6" y="3.3" width="1.6" height="3.4" rx="0.7" fill="currentColor" />
+              </svg>
+            </span>
+          </div>
+
+          <div class="af-chrome">
+            <span class="hb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="af-url num">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="11" rx="3" />
+                <path d="M8 10V7a4 4 0 1 1 8 0v3" />
+              </svg>
+              <span id="af-url">kadkokoa.risemart.shop</span>
+            </span>
+            <span class="af-chrome-right">
+              <span class="af-mood-tag" id="af-mood-tag">{pick(locale, 'ธีมหรูหรา · ลุคบุ๊ก', 'Luxe · Lookbook')}</span>
+              <span class="af-ratio num" id="af-ratio">16:10</span>
+            </span>
+          </div>
+
+          <div class="af-surface" id="af-surface">
+            <div class="af-scroll" id="af-scroll">
+              <div class="af-canvas" id="af-canvas"></div>
+            </div>
+            <div class="af-toast" id="af-toast" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="af-home-bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+      <p class="atelier-frame-note">
+        {pick(
+          locale,
+          'ตัวอย่างแสดงผลด้วยชื่อแบรนด์และภาพสินค้าจริงเพื่อความสมจริง · ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจากแบรนด์ดังกล่าว',
+          'Visual demo using real Thai brand names and product photos strictly for layout realism · No affiliation or endorsement',
+        )}
+      </p>
+    </div>
+  </div>
+</section>

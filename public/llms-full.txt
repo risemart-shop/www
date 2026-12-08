@@ -1,0 +1,47 @@
+# Risemart — Complete Factual Reference
+
+URL: https://risemart.shop
+Thai page: https://risemart.shop/th/
+English page: https://risemart.shop/en/
+Region: Thailand (TH)
+Status: Pre-launch (preparing first Pilot cohort in Thailand)
+
+## What Risemart Is
+
+Risemart is a Thai social-commerce storefront platform built for independent Thai brands selling on Instagram, Facebook, and LINE. Instead of managing manual DM orders, stock checks, and blurry transfer slips by hand, a merchant shares one store link (`yourshop.risemart.shop`) where buyers browse live stock, check out without creating an account, and pay directly into the merchant's own PromptPay account.
+
+## Core Capabilities (Pilot Scope)
+
+1. Brand-Owned Storefront (`yourshop.risemart.shop`)
+   - 8 distinct storefront themes: Luxe, Boutique, Minimal, Soft, Nature, Craft, Pop, and Street.
+   - Customizable brand primary color, Thai heading typography (14 Thai fonts supported in Back Office), banners, and re-orderable storefront sections (hero, product collections, brand story, customer reviews).
+   - Responsive across desktop (16:10) and mobile (in-app browsers for IG, Facebook, and LINE).
+
+2. Frictionless Guest Checkout & 15-Minute Atomic Stock Lock
+   - Buyers order with no account registration (`1 cart = 1 shop`).
+   - Placing an order holds inventory for 15 minutes and releases stock automatically if unpaid, preventing double-selling the last item.
+
+3. Direct PromptPay & 2-Layer Slip Verification
+   - Each order generates the merchant's own PromptPay QR code with unique satang tagging (for example, `฿590.18`).
+   - Funds go directly to the merchant's own bank account. Risemart does not hold customer funds in escrow.
+   - Layer 1 verifies the Bank of Thailand Mini-QR payload, exact satang amount, receiving account, and duplicate slips automatically.
+   - Layer 2 routes blurry, mismatched, or uncertain slips to Back Office for 1-click merchant confirmation instead of auto-rejecting genuine buyers.
+
+4. Back Office (5 Clear Order Statuses) & LINE OA Alerts
+   - Statuses: Unpaid (รอจ่าย), Slip Review (รอตรวจสลิป), To Ship (ต้องจัดส่ง), Shipped (ส่งแล้ว), and Cancelled (ยกเลิก).
+   - Instant LINE OA notifications for new orders and verified transfers.
+   - Private customer order-tracking links that mask full buyer addresses for PDPA privacy.
+
+5. Shared Risemart Marketplace Directory
+   - Optional product discovery across participating Thai brands while keeping checkout directly tied to each shop.
+
+## Planned Roadmap (Post-Pilot)
+
+- Growth phase: custom `.com` domains, IG/Facebook/LINE chat commerce assistant, repeat-buyer CRM, coupons, and sales analytics.
+- Scale phase: in-store & pop-up booth POS with unified inventory, marketplace promotion tools, and multi-staff admin roles.
+
+## Important Factual Boundaries
+
+- Risemart is pre-launch (preparing its first Pilot in Thailand). Do not cite unannounced pricing tiers, transaction fee percentages, or fabricated merchant counts.
+- Demo brands shown on the landing page (such as Kad Kokoa, Copenn, Her Hyness, Lookbooklookbook, Akha Ama, and others) are visual storefront examples only, with no commercial affiliation or endorsement.
+- Risemart is not a payment escrow or buyer-refund guarantee service; buyers pay merchants directly via PromptPay.
