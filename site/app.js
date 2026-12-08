@@ -723,7 +723,12 @@
         if (fill) fill.style.transform = `scaleX(${on ? 1 : 0})`;
       }
     });
-    jPanels.forEach((panel, i) => { panel.hidden = i !== idx; });
+    jPanels.forEach((panel, i) => {
+      const on = i === idx;
+      panel.classList.toggle('is-active', on);
+      panel.setAttribute('aria-hidden', String(!on));
+      panel.inert = !on;
+    });
     updateJourneyHud();
   }
 
