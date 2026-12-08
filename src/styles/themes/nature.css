@@ -160,7 +160,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--t-primary);
+  background: color-mix(in srgb, var(--t-primary) 94%, transparent);
   color: var(--t-on-primary);
   display: inline-flex;
   align-items: center;

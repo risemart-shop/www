@@ -59,3 +59,22 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Readable surfaces that float over scrollable content or photos. */
+.hb-shop-top,
+.hb-spotlight,
+.hb-scroll-cue,
+.hb-cart-bar,
+.af-toast {
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+}
+
+.hb-origin,
+.mkt-visit,
+.nt-go,
+.pp-sticker,
+.cr-label {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}

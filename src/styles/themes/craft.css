@@ -214,7 +214,7 @@
 .cr-string { display: none; }
 .cr-label {
   padding: 9px 10px 4px;
-  background: #fffdf7;
+  background: rgb(255 253 247 / 0.93);
   color: #4a2f1c;
   font-size: 12px;
   font-weight: 700;

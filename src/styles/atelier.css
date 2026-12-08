@@ -253,16 +253,16 @@
 }
 
 .af-chrome {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   padding: 6px 10px 12px;
   flex: none;
 }
 .atelier-frame.is-mobile .af-chrome {
   padding: 3px 10px 7px;
-  justify-content: center;
+  grid-template-columns: minmax(0, 1fr);
   background: var(--bg-subtle);
   border-bottom: 1px solid var(--line);
 }
@@ -296,9 +296,18 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  flex: none;
+  min-width: 0;
+  justify-content: flex-end;
 }
-.af-mood-tag { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); flex: none; }
+.af-mood-tag {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
 .af-ratio {
   padding: 2px 8px;
   border-radius: 999px;
@@ -385,7 +394,7 @@
   pointer-events: none;
   padding: 8px 16px;
   border-radius: min(var(--t-radius), 999px);
-  background: var(--t-text);
+  background: color-mix(in srgb, var(--t-text) 94%, transparent);
   color: var(--t-bg);
   border: 1px solid var(--t-line);
   font-size: 13px;
