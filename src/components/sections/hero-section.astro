@@ -101,8 +101,8 @@ const heroCatalog = [
         data-enter
         style="--i:1"
         set:html={txt(
-          'ส่งลิงก์เดียวจาก IG, Facebook หรือ LINE ให้ลูกค้าเลือกสินค้า เห็นสต็อกจริง โอนพร้อมเพย์ตรงเข้าบัญชีร้าน และรวมทุกออเดอร์ไว้ในที่เดียว',
-          'Share one link from IG, Facebook, or LINE. Buyers browse live stock and pay you directly via PromptPay, while every order lands in one place.',
+          'ส่งลิงก์เดียวจาก IG, Facebook หรือ LINE ให้ลูกค้าเลือกสินค้า เห็นสต็อกจริง ชำระผ่านพร้อมเพย์ และรวมทุกออเดอร์ไว้ในที่เดียว',
+          'Share one link from IG, Facebook, or LINE. Buyers browse live stock and pay via PromptPay, while every order lands in one place.',
         )}
       />
 
@@ -165,7 +165,7 @@ const heroCatalog = [
               <span id="hero-live-url">kadkokoa.risemart.shop</span>
             </div>
             <div class="hb-pills">
-              <span class="hb-pill hb-pill--ok">{pick(locale, 'พร้อมเพย์ตรงถึงร้าน', 'PromptPay direct')}</span>
+              <span class="hb-pill hb-pill--ok">{pick(locale, 'ชำระผ่านพร้อมเพย์', 'PromptPay')}</span>
             </div>
           </div>
 
@@ -203,8 +203,8 @@ const heroCatalog = [
                   <p
                     class="hb-hero-lead"
                     set:html={txt(
-                      'บ่ม คั่ว และขึ้นรูปสดใหม่ที่สตูดิโอกรุงเทพฯ เลือกสินค้าที่พร้อมส่งและโอนพร้อมเพย์เข้าบัญชีร้านได้ทันที',
-                      'Fermented, roasted, and tempered fresh in Bangkok. Browse live stock and pay by PromptPay straight to the shop.',
+                      'บ่ม คั่ว และขึ้นรูปสดใหม่ที่สตูดิโอกรุงเทพฯ เลือกสินค้าที่พร้อมส่งและชำระผ่านพร้อมเพย์ได้',
+                      'Fermented, roasted, and tempered fresh in Bangkok. Browse live stock and pay via PromptPay.',
                     )}
                   />
                   <div class="hb-hero-actions">
@@ -225,8 +225,8 @@ const heroCatalog = [
                     <span
                       class="hb-proof-text"
                       set:html={txt(
-                        'ตรวจสลิปพร้อมเพย์ผ่าน · #RM-24058 · ฿590.18 เข้าบัญชีร้านตรง · แจ้งเตือน LINE OA แล้ว',
-                        'Slip verified · #RM-24058 · ฿590.18 received directly · LINE OA sent',
+                        'ตรวจสลิปพร้อมเพย์ผ่าน · #RM-24058 · ยอดชำระ ฿590.18 · แจ้งเตือน LINE OA แล้ว',
+                        'Slip verified · #RM-24058 · ฿590.18 paid · LINE OA sent',
                       )}
                     />
                   </div>
@@ -322,8 +322,8 @@ const heroCatalog = [
                     />
                     <p
                       set:html={txt(
-                        'ทุกร้านบน Risemart จัดเรียงคอลเลกชันสินค้า เรื่องราวแบรนด์ และรีวิวลูกค้าได้อย่างอิสระ พร้อมจองสต็อกอัตโนมัติ 15 นาทีและรับพร้อมเพย์ตรงเข้าบัญชีร้าน',
-                        'Every Risemart shop arranges product collections, brand stories, and buyer reviews freely, while holding stock for 15 minutes and receiving PromptPay straight into the merchant account.',
+                        'ทุกร้านบน Risemart จัดเรียงคอลเลกชันสินค้า เรื่องราวแบรนด์ และรีวิวลูกค้าได้อย่างอิสระ พร้อมจองสต็อกอัตโนมัติ 15 นาทีและรับชำระผ่านพร้อมเพย์',
+                        'Every Risemart shop arranges product collections, brand stories, and buyer reviews freely, while holding stock for 15 minutes and accepting PromptPay payments.',
                       )}
                     />
                     <dl class="hb-story-specs">
@@ -395,7 +395,7 @@ const heroCatalog = [
 
                 <div class="hb-shop-foot">
                   <span class="num" id="hb-foot-url">kadkokoa.risemart.shop</span>
-                  <span>{pick(locale, 'โอนพร้อมเพย์ตรงถึงร้าน · Powered by Risemart', 'Direct PromptPay · Powered by Risemart')}</span>
+                  <span>{pick(locale, 'ชำระผ่านพร้อมเพย์ · Powered by Risemart', 'PromptPay · Powered by Risemart')}</span>
                 </div>
               </div>
             </div>

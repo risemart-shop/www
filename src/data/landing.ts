@@ -4,14 +4,14 @@ export const SEO_META: Record<Locale, { title: string; description: string; ogLo
   th: {
     title: 'Risemart | มีเว็บร้านของตัวเอง ขายง่ายขึ้นตั้งแต่ลิงก์แรก',
     description:
-      'เปิดเว็บร้านออนไลน์ของแบรนด์คุณเองที่ Risemart ดูตัวอย่างหน้าร้าน ส่งลิงก์เดียวจากแชต จองสต็อก 15 นาที รับพร้อมเพย์ตรงเข้าบัญชีร้าน พร้อมตรวจสลิปในที่เดียว',
+      'เปิดเว็บร้านออนไลน์ของแบรนด์คุณเองที่ Risemart ดูตัวอย่างหน้าร้าน ส่งลิงก์เดียวจากแชต จองสต็อก 15 นาที รับชำระผ่านพร้อมเพย์ พร้อมตรวจสลิปในที่เดียว',
     ogLocale: 'th_TH',
     ogAltLocale: 'en_US',
   },
   en: {
     title: 'Risemart | Your own shop website, ready from the first link',
     description:
-      'Launch your own brand storefront in Thailand on Risemart. Explore the storefront demos, share one link from IG, Facebook, or LINE, hold stock for 15 minutes, and receive PromptPay directly with 2-layer slip verification.',
+      'Launch your own brand storefront in Thailand on Risemart. Explore the storefront demos, share one link from IG, Facebook, or LINE, hold stock for 15 minutes, and receive PromptPayly with 2-layer slip verification.',
     ogLocale: 'en_US',
     ogAltLocale: 'th_TH',
   },
@@ -19,10 +19,10 @@ export const SEO_META: Record<Locale, { title: string; description: string; ogLo
 
 export const FAQ_ITEMS = [
   {
-    qTh: 'ลูกค้าโอนพร้อมเพย์แล้วเงินเข้าบัญชีใคร?',
-    aTh: 'เงินโอนเข้าบัญชีพร้อมเพย์ของร้านค้าโดยตรงทันที Risemart ไม่ได้ถือเงินแทนหรือพักเงินไว้ในระบบกลาง และสร้าง QR พร้อมยอดเศษสตางค์เพื่อช่วยจับคู่สลิปให้ร้านตรวจสอบได้ง่าย',
-    qEn: 'Where does PromptPay money go when a buyer pays?',
-    aEn: 'Funds go directly into the merchant’s own PromptPay bank account. Risemart does not hold money in escrow and generates a satang-tagged QR code so slips match orders cleanly.',
+    qTh: 'ลูกค้าชำระผ่านพร้อมเพย์อย่างไร?',
+    aTh: 'ลูกค้าสแกน QR พร้อมเพย์แล้วส่งสลิปจากหน้าออเดอร์ ระบบใช้ยอดที่มีเศษสตางค์เพื่อจับคู่สลิปกับออเดอร์ ร้านดูผลตรวจได้จากหลังร้าน',
+    qEn: 'How do buyers pay via PromptPay?',
+    aEn: 'Buyers scan the PromptPay QR code and submit the slip from the order page. Risemart uses the exact satang amount to match the slip to the order. Shops can see the result in their dashboard.',
   },
   {
     qTh: 'ถ้าสลิปโอนเงินไม่ชัดหรือยอดโอนขาดสตางค์ ระบบจะปฏิเสธลูกค้าทันทีหรือไม่?',

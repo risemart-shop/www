@@ -527,8 +527,8 @@ function initScrollAndJourney() {
       simVerdict.className = `sim-verdict ${valid ? 'is-ok' : 'is-warn'}`;
       const text = valid
         ? en
-          ? 'Verified automatically. Money lands directly in your bank and order moves to To ship.'
-          : 'ตรวจผ่านอัตโนมัติ เงินเข้าบัญชีร้านตรง พร้อมเปลี่ยนสถานะเป็นต้องจัดส่ง'
+          ? 'Slip verified automatically. The order moves to To ship.'
+          : 'ตรวจสลิปผ่านอัตโนมัติ ออเดอร์เปลี่ยนสถานะเป็นต้องจัดส่ง'
         : en
           ? 'Never auto-rejects uncertain slips. Routed to Back Office for 1-click confirmation.'
           : 'ไม่ปฏิเสธลูกค้าอัตโนมัติ ส่งเข้าหลังร้านให้ร้านกดยืนยันได้ใน 1 คลิก';
@@ -920,7 +920,7 @@ function buildThemeMarkup(moodKey: MoodKey, t: ThemeConfig, count: number): stri
       </div>`;
   }
 
-  const tickerTxt = `${shop} ✦ 03 ITEMS ✦ ${en ? 'CHIANG MAI URBAN GEAR' : 'สตรีทแวร์เชียงใหม่'} ✦ PROMPTPAY DIRECT ✦ `;
+  const tickerTxt = `${shop} ✦ 03 ITEMS ✦ ${en ? 'CHIANG MAI URBAN GEAR' : 'สตรีทแวร์เชียงใหม่'} ✦ PROMPTPAY ✦ `;
   return `
     <div class="th-street">
       <header class="st-top">
@@ -1094,7 +1094,7 @@ function initAtelier() {
       afCanvas!.innerHTML = `${buildThemeMarkup(moodKey, t, cartByMood[moodKey])}
         <footer class="af-shop-footer">
           <span>${en ? t.shopEn : t.shopTh} · ${en ? t.provEn : t.provTh}</span>
-          <span>${en ? 'Direct PromptPay · Powered by Risemart' : 'พร้อมเพย์ตรงเข้าบัญชีร้าน · Powered by Risemart'}</span>
+          <span>${en ? 'PromptPay · Powered by Risemart' : 'พร้อมเพย์ · Powered by Risemart'}</span>
         </footer>`;
 
       if (afScroll) afScroll.scrollTop = 0;

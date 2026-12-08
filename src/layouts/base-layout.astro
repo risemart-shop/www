@@ -14,8 +14,8 @@ type Props = Readonly<{
 const { locale, isRoot = false } = Astro.props;
 const meta = SEO_META[locale];
 const imageAlt = locale === 'th'
-  ? 'หน้า Risemart พร้อมตัวอย่างเว็บร้าน Kad Kokoa'
-  : 'Risemart landing page with the Kad Kokoa storefront demo';
+  ? 'หน้า Risemart พร้อมตัวอย่างเว็บร้าน Kad Kokoa Pantry ธีม Craft'
+  : 'Risemart landing page with the Kad Kokoa Pantry storefront in the Craft theme';
 const brandImages = await getBrandImages();
 const heroCover = brandImages['kadkokoa-9'];
 const canonical = canonicalUrl(locale);

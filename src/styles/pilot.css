@@ -82,10 +82,19 @@
   justify-content: center;
   flex: none;
   color: var(--ink-muted);
-  transition: transform 200ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
+.faq-plus::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 10px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 10px no-repeat;
+  transition: transform 200ms var(--ease-out);
+}
+.faq-item[open] .faq-plus::before { transform: rotate(45deg); }
 .faq-item[open] .faq-plus {
-  transform: rotate(45deg);
   border-color: var(--brand);
   color: var(--brand-link);
 }

@@ -35,8 +35,8 @@ export function buildSchemaGraph(locale: Locale): Record<string, unknown> {
         {
           '@type': 'HowToStep',
           position: 3,
-          name: 'Direct PromptPay QR & 2-layer slip check',
-          text: 'The order generates your shop PromptPay QR with unique satang matching. Layer 1 checks Bank of Thailand Mini-QR and duplicates; Layer 2 routes uncertain slips to Back Office for 1-click approval.',
+          name: 'PromptPay QR & 2-layer slip check',
+          text: 'The order generates a PromptPay QR with unique satang matching. Layer 1 checks Bank of Thailand Mini-QR and duplicates; Layer 2 routes uncertain slips to Back Office for 1-click approval.',
         },
         {
           '@type': 'HowToStep',
@@ -61,8 +61,8 @@ export function buildSchemaGraph(locale: Locale): Record<string, unknown> {
         {
           '@type': 'HowToStep',
           position: 3,
-          name: 'พร้อมเพย์ตรงเข้าบัญชีร้าน ตรวจสลิป 2 ชั้น',
-          text: 'สร้าง QR พร้อมเพย์ของร้านพร้อมยอดเศษสตางค์กันชน ระบบตรวจสลิปซ้ำ ยอดโอน และบัญชีรับเงิน หากไม่แน่ใจส่งให้ร้านกดยืนยันเอง',
+          name: 'พร้อมเพย์ ตรวจสลิป 2 ชั้น',
+          text: 'สร้าง QR พร้อมเพย์พร้อมยอดเศษสตางค์กันชน ระบบตรวจสลิปซ้ำ ยอดโอน และบัญชีรับเงิน หากไม่แน่ใจส่งให้ร้านกดยืนยันเอง',
         },
         {
           '@type': 'HowToStep',
@@ -122,7 +122,7 @@ export function buildSchemaGraph(locale: Locale): Record<string, unknown> {
               'Planned Pilot scope: 2–3 basic templates with shop logo and brand color',
               'Guest checkout with no account registration',
               '15-minute atomic stock hold',
-              'Direct PromptPay QR with satang matching and 2-layer slip check',
+              'PromptPay QR with satang matching and 2-layer slip check',
               '5-status back office with LINE OA alerts and PDPA-masked tracking links',
               'Shared Risemart Marketplace discovery directory',
             ]
@@ -131,7 +131,7 @@ export function buildSchemaGraph(locale: Locale): Record<string, unknown> {
               'แผนรอบ Pilot มีเทมเพลตพื้นฐาน 2–3 แบบ พร้อมใส่โลโก้และปรับสีแบรนด์',
               'ลูกค้าสั่งซื้อได้ทันทีโดยไม่ต้องสมัครสมาชิก',
               'จองสต็อกอัตโนมัติ 15 นาทีป้องกันการขายเกิน',
-              'QR พร้อมเพย์ตรงเข้าบัญชีร้านพร้อมยอดเศษสตางค์และตรวจสลิป 2 ชั้น',
+              'QR พร้อมเพย์พร้อมยอดเศษสตางค์และตรวจสลิป 2 ชั้น',
               'หลังร้าน 5 สถานะ แจ้งเตือนทาง LINE OA พร้อมลิงก์ติดตามพัสดุซ่อนที่อยู่ตาม PDPA',
               'หน้ารวมสินค้าบนตลาด Risemart ช่วยให้ลูกค้าใหม่ค้นพบร้าน',
             ],

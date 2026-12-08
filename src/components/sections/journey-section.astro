@@ -87,14 +87,14 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
               <div class="j-bar" aria-hidden="true"><span class="j-bar-fill"></span></div>
               <button type="button" class="j-trigger" role="tab" id="jtab-2" aria-selected="false" aria-controls="jpanel-2">
                 <span class="j-num num" aria-hidden="true">03</span>
-                <span set:html={txt('พร้อมเพย์ตรงเข้าบัญชีร้าน ตรวจสลิป 2 ชั้น', 'Direct PromptPay & 2-layer slip check')} />
+                <span set:html={txt('พร้อมเพย์ ตรวจสลิป 2 ชั้น', 'PromptPay & 2-layer slip check')} />
               </button>
               <div class="j-body">
                 <div class="j-body-in">
                   <p
                     set:html={txt(
-                      'สร้าง QR พร้อมเพย์ของร้านพร้อมยอดเศษสตางค์กันชน ระบบตรวจสลิปซ้ำ ยอดโอน และบัญชีรับเงิน หากไม่แน่ใจส่งให้ร้านกดยืนยันเอง',
-                      'Each order generates a shop PromptPay QR with satang matching. We verify Mini-QR, amount, receiver, and duplicates. Uncertain slips go to your back office instead of auto-rejecting.',
+                      'สร้าง QR พร้อมเพย์พร้อมยอดเศษสตางค์กันชน ระบบตรวจสลิปซ้ำ ยอดโอน และบัญชีรับเงิน หากไม่แน่ใจส่งให้ร้านกดยืนยันเอง',
+                      'Each order generates a PromptPay QR with satang matching. We verify Mini-QR, amount, receiver, and duplicates. Uncertain slips go to your back office instead of auto-rejecting.',
                     )}
                   />
                 </div>
@@ -147,7 +147,7 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
                     <span class="sheet-label">{pick(locale, 'ยอดโอนพร้อมเพย์', 'Order total')}</span>
                     <strong class="num sheet-total" id="j0-total">฿380</strong>
                   </div>
-                  <span class="sheet-pill-cta">{pick(locale, 'สร้าง QR พร้อมเพย์ร้าน', 'Direct to shop PromptPay')}</span>
+                  <span class="sheet-pill-cta">{pick(locale, 'สร้าง QR พร้อมเพย์', 'Generate PromptPay QR')}</span>
                 </div>
               </div>
             </div>
@@ -188,7 +188,7 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
                     </span>
                     <div>
                       <strong class="num sheet-pay-head">PromptPay · ฿590<span class="satang-hl">.18</span></strong>
-                      <span class="slip-head-sub">{pick(locale, 'เศษสตางค์กันชน · โอนตรงเข้าบัญชีร้าน', 'Unique satang tag · Direct to shop')}</span>
+                      <span class="slip-head-sub">{pick(locale, 'ยอดมีเศษสตางค์สำหรับจับคู่สลิป', 'Unique satang amount for slip matching')}</span>
                     </div>
                   </div>
                   <div class="sim-switch" role="group" aria-label={pick(locale, 'ทดลองผลตรวจสลิป', 'Simulate slip check')}>

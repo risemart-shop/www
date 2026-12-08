@@ -21,7 +21,7 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
         class="section-lead"
         set:html={txt(
           'สินค้าของคุณขึ้นแสดงบนตลาด Risemart ให้ลูกค้าค้นหาตามหมวดหมู่ แล้วกดสั่งซื้อตรงที่เว็บร้านของคุณ',
-          'Shoppers browse Thai categories on Risemart Marketplace, then order and pay your PromptPay directly on your storefront.',
+          'Shoppers browse Thai categories on Risemart Marketplace, then order and pay your PromptPayly on your storefront.',
         )}
       />
     </div>
@@ -72,8 +72,8 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
         <p
           class="trust-panel-lead"
           set:html={txt(
-            'ลูกค้าโอนพร้อมเพย์เข้าบัญชีร้านโดยตรง Risemart ไม่ถือเงินไว้แทนร้านและไม่รับประกันคืนเงิน แต่ช่วยยืนยันตัวตนร้านและตรวจสลิปให้ชัดเจน',
-            'Risemart never holds buyer funds or promises escrow refunds. We verify shops before listing and check slips clearly.',
+            'ลูกค้าชำระผ่านพร้อมเพย์และส่งสลิปจากหน้าออเดอร์ ร้านตรวจผลการชำระเงินได้จากหลังร้าน',
+            'Buyers pay via PromptPay and submit a slip from the order page. Shops can check the payment status in their dashboard.',
           )}
         />
         <ul class="mt-5 grid grid-cols-1 gap-3.5 trust-checks">
@@ -81,7 +81,7 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 13L9 17L19 7" />
             </svg>
-            <span>{pick(locale, 'เงินเข้าบัญชีพร้อมเพย์ของร้านทันที ไม่ต้องรอตัดรอบ', 'Direct PromptPay payouts straight to your shop account')}</span>
+            <span>{pick(locale, 'ลูกค้าสแกน QR พร้อมเพย์จากหน้าออเดอร์', 'Buyers scan a PromptPay QR code from the order page')}</span>
           </li>
           <li>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -105,8 +105,8 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
 
         <div class="mt-5 grid grid-cols-1 gap-2.5 border-t border-night-divider pt-4.5" aria-hidden="true">
           <div class="tp-row">
-            <span class="tp-label">{pick(locale, 'เส้นทางเงินโอน', 'Payout flow')}</span>
-            <strong class="tp-val">{pick(locale, 'ลูกค้า → พร้อมเพย์ร้านตรง (ไม่พักเงิน)', 'Buyer → Shop PromptPay (0-day hold)')}</strong>
+            <span class="tp-label">{pick(locale, 'ขั้นตอนชำระเงิน', 'Payment flow')}</span>
+            <strong class="tp-val">{pick(locale, 'สแกน QR พร้อมเพย์ → ส่งสลิป', 'Scan PromptPay QR → Submit slip')}</strong>
           </div>
           <div class="tp-row">
             <span class="tp-label">{pick(locale, 'การแจ้งเตือนร้าน', 'Merchant alerts')}</span>

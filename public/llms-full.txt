@@ -8,7 +8,7 @@ Status: Pre-launch (preparing first Pilot cohort in Thailand)
 
 ## What Risemart Is
 
-Risemart is a Thai social-commerce storefront platform built for independent Thai brands selling on Instagram, Facebook, and LINE. Instead of managing manual DM orders, stock checks, and blurry transfer slips by hand, a merchant shares one store link (`yourshop.risemart.shop`) where buyers browse live stock, check out without creating an account, and pay directly into the merchant's own PromptPay account.
+Risemart is a Thai social-commerce storefront platform built for independent Thai brands selling on Instagram, Facebook, and LINE. Instead of managing manual DM orders, stock checks, and blurry transfer slips by hand, a merchant shares one store link (`yourshop.risemart.shop`) where buyers browse live stock, check out without creating an account, and pay via PromptPay.
 
 ## Core Capabilities (Pilot Scope)
 
@@ -21,9 +21,8 @@ Risemart is a Thai social-commerce storefront platform built for independent Tha
    - Buyers order with no account registration (`1 cart = 1 shop`).
    - Placing an order holds inventory for 15 minutes and releases stock automatically if unpaid, preventing double-selling the last item.
 
-3. Direct PromptPay & 2-Layer Slip Verification
-   - Each order generates the merchant's own PromptPay QR code with unique satang tagging (for example, `฿590.18`).
-   - Funds go directly to the merchant's own bank account. Risemart does not hold customer funds in escrow.
+3. PromptPay & 2-Layer Slip Verification
+   - Each order generates a PromptPay QR code with unique satang tagging (for example, `฿590.18`).
    - Layer 1 verifies the Bank of Thailand Mini-QR payload, exact satang amount, receiving account, and duplicate slips automatically.
    - Layer 2 routes blurry, mismatched, or uncertain slips to Back Office for 1-click merchant confirmation instead of auto-rejecting genuine buyers.
 
@@ -44,4 +43,3 @@ Risemart is a Thai social-commerce storefront platform built for independent Tha
 
 - Risemart is pre-launch (preparing its first Pilot in Thailand). Do not cite unannounced pricing tiers, transaction fee percentages, or fabricated merchant counts.
 - Demo brands shown on the landing page (such as Kad Kokoa, Copenn, Her Hyness, Lookbooklookbook, Akha Ama, and others) are visual storefront examples only, with no commercial affiliation or endorsement.
-- Risemart is not a payment escrow or buyer-refund guarantee service; buyers pay merchants directly via PromptPay.

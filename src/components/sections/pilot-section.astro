@@ -80,7 +80,7 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
             <details class="border-b border-divider faq-item" open={idx === 0}>
               <summary>
                 <span>{pick(locale, item.qTh, item.qEn)}</span>
-                <span class="faq-plus" aria-hidden="true">+</span>
+                <span class="faq-plus" aria-hidden="true"></span>
               </summary>
               <p set:html={txt(item.aTh, item.aEn)} />
             </details>
