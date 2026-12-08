@@ -459,6 +459,8 @@
     renderMarket(activeCat);
     renderBackOffice(activeBo);
     updateJourneyHud();
+    if (typeof updateHbCartUI === 'function') updateHbCartUI(false);
+    if (typeof filterHbCatalog === 'function') filterHbCatalog(hbActiveCat);
   }
 
   function saveSettings() {
@@ -502,7 +504,58 @@
   const hbScroll = document.getElementById('hb-scroll');
   const hbScrollCue = document.getElementById('hb-scroll-cue');
   const hbCartCount = document.getElementById('hb-cart-count');
+  const hbCartSum = document.getElementById('hb-cart-sum');
+  const hbCartBar = document.getElementById('hb-cart-bar');
+  const hbCartBarCopy = document.getElementById('hb-cart-bar-copy');
+  const hbItemCount = document.getElementById('hb-item-count');
+  const hbCatBtns = [...document.querySelectorAll('[data-hb-cat]')];
+  const hbItems = [...document.querySelectorAll('[data-hb-item]')];
   let hbCartQty = 1;
+  let hbCartTotal = 590;
+  let hbHasAdded = false;
+  let hbActiveCat = 'all';
+
+  function updateHbCartUI(bump) {
+    if (hbCartCount) hbCartCount.textContent = String(hbCartQty);
+    if (hbCartSum) hbCartSum.textContent = formatBaht(hbCartTotal);
+    if (bump && hbCartCount) {
+      hbCartCount.classList.remove('is-bump');
+      void hbCartCount.offsetWidth;
+      hbCartCount.classList.add('is-bump');
+    }
+    if (hbCartBar && hbCartBarCopy) {
+      hbCartBar.hidden = !hbHasAdded;
+      if (hbHasAdded) {
+        const en = isEn();
+        hbCartBarCopy.textContent = en
+          ? `In cart · ${hbCartQty} items · ${formatBaht(hbCartTotal)}`
+          : `ในตะกร้า ${hbCartQty} ชิ้น · ${formatBaht(hbCartTotal)}`;
+        if (hbScrollCue) hbScrollCue.classList.add('is-hidden');
+      }
+    }
+  }
+
+  function filterHbCatalog(cat) {
+    hbActiveCat = cat;
+    let shown = 0;
+    for (const btn of hbCatBtns) {
+      const on = btn.dataset.hbCat === cat;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+    }
+    for (const el of hbItems) {
+      const match = cat === 'all' || el.dataset.hbItem === cat;
+      el.hidden = !match;
+      if (match) shown += 1;
+    }
+    if (hbItemCount) {
+      hbItemCount.textContent = isEn() ? `${shown} items in stock` : `พร้อมส่ง ${shown} รายการ`;
+    }
+  }
+
+  for (const btn of hbCatBtns) {
+    btn.addEventListener('click', () => filterHbCatalog(btn.dataset.hbCat));
+  }
 
   function sanitizeSlug(raw) {
     return raw.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
@@ -524,21 +577,26 @@
 
   heroSlugInput.addEventListener('input', syncShopSlug);
 
-  const hbNavBtns = [...document.querySelectorAll('[data-hb-jump]')];
+  const hbNavBtns = [...document.querySelectorAll('.hb-shop-nav [data-hb-jump]')];
+  const hbJumpBtns = [...document.querySelectorAll('[data-hb-jump]')];
   const hbSecs = hbNavBtns.map((btn) => document.getElementById(btn.dataset.hbJump)).filter(Boolean);
+
+  function hbSecOffset(el) {
+    return el.getBoundingClientRect().top - hbScroll.getBoundingClientRect().top + hbScroll.scrollTop;
+  }
 
   function syncHbNav() {
     if (!hbScroll || !hbNavBtns.length) return;
-    if (hbScrollCue) hbScrollCue.classList.toggle('is-hidden', hbScroll.scrollTop > 36);
-    const topBarH = hbScroll.querySelector('.hb-shop-top')?.offsetHeight || 64;
-    const atBottom = hbScroll.scrollTop + hbScroll.clientHeight >= hbScroll.scrollHeight - 24;
+    if (hbScrollCue) hbScrollCue.classList.toggle('is-hidden', hbHasAdded || hbScroll.scrollTop > 36);
+    const topBarH = hbScroll.querySelector('.hb-shop-top')?.offsetHeight || 60;
+    const atBottom = hbScroll.scrollTop + hbScroll.clientHeight >= hbScroll.scrollHeight - 28;
     let activeId = hbSecs[0]?.id;
     if (atBottom && hbSecs.length) {
       activeId = hbSecs[hbSecs.length - 1].id;
     } else {
-      const probe = hbScroll.scrollTop + topBarH + 40;
+      const probe = hbScroll.scrollTop + topBarH + 44;
       for (const sec of hbSecs) {
-        if (sec.offsetTop <= probe) activeId = sec.id;
+        if (hbSecOffset(sec) <= probe) activeId = sec.id;
       }
     }
     for (const btn of hbNavBtns) btn.classList.toggle('is-on', btn.dataset.hbJump === activeId);
@@ -546,25 +604,34 @@
 
   if (hbScroll) {
     hbScroll.addEventListener('scroll', syncHbNav, { passive: true });
-    for (const btn of hbNavBtns) {
+    for (const btn of hbJumpBtns) {
       btn.addEventListener('click', () => {
         const target = document.getElementById(btn.dataset.hbJump);
         if (!target) return;
-        const topBarH = hbScroll.querySelector('.hb-shop-top')?.offsetHeight || 64;
-        hbScroll.scrollTo({
-          top: Math.max(0, target.offsetTop - topBarH - 14),
-          behavior: reducedMotion ? 'auto' : 'smooth',
-        });
+        const topBarH = hbScroll.querySelector('.hb-shop-top')?.offsetHeight || 60;
+        const top = btn.dataset.hbJump === 'hb-sec-hero' ? 0 : Math.max(0, hbSecOffset(target) - topBarH - 12);
+        for (const navBtn of hbNavBtns) navBtn.classList.toggle('is-on', navBtn.dataset.hbJump === btn.dataset.hbJump);
+        hbScroll.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
       });
     }
     hbScroll.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-hb-add]');
       if (!btn || !hbCartCount) return;
+      const price = Number(btn.dataset.hbPrice) || 380;
       hbCartQty += 1;
-      hbCartCount.textContent = String(hbCartQty);
-      hbCartCount.classList.remove('is-bump');
-      void hbCartCount.offsetWidth;
-      hbCartCount.classList.add('is-bump');
+      hbCartTotal += price;
+      hbHasAdded = true;
+      updateHbCartUI(true);
+      if (btn.classList.contains('hb-mini-add')) {
+        const orig = isEn() ? '+ Add' : '+ ใส่ตะกร้า';
+        btn.classList.add('is-added');
+        btn.textContent = isEn() ? 'Added ✓' : 'เพิ่มแล้ว ✓';
+        clearTimeout(btn._addedTimer);
+        btn._addedTimer = setTimeout(() => {
+          btn.classList.remove('is-added');
+          btn.textContent = orig;
+        }, 900);
+      }
     });
   }
 

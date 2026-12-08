@@ -157,198 +157,237 @@
                 <div class="hb-scroll" id="hb-scroll">
                   <div class="hb-shop-top">
                     <div class="hb-shop-id">
-                      <img src="/assets/brands/kadkokoa-1.jpg" alt="" width="40" height="40">
-                      <div>
-                        <strong id="hero-live-name">Kad Kokoa</strong>
-                        <span data-en="Thai Single-Origin Craft Chocolate · Bangkok">ช็อกโกแลตคราฟต์ Single-Origin · กรุงเทพฯ</span>
-                      </div>
+                      <strong id="hero-live-name" class="hb-wordmark">Kad Kokoa</strong>
+                      <span class="hb-wordmark-sub" data-en="Single-Origin Craft Chocolate · Bangkok">ช็อกโกแลตคราฟต์ · กรุงเทพฯ</span>
                     </div>
                     <div class="hb-shop-nav" role="tablist" aria-label="หมวดหน้าร้านตัวอย่าง">
-                      <button type="button" class="is-on" data-hb-jump="hb-sec-hero" data-en="Featured">สินค้าแนะนำ</button>
-                      <button type="button" data-hb-jump="hb-sec-catalog" data-en="All 7 items">สินค้าทั้งหมด</button>
-                      <button type="button" data-hb-jump="hb-sec-story" data-en="Origin story">เรื่องราวแบรนด์</button>
+                      <button type="button" class="is-on" data-hb-jump="hb-sec-hero" data-en="Highlight">ไฮไลต์</button>
+                      <button type="button" data-hb-jump="hb-sec-catalog" data-en="Collection">คอลเลกชัน</button>
+                      <button type="button" data-hb-jump="hb-sec-story" data-en="Origin story">เรื่องราวโกโก้</button>
                       <button type="button" data-hb-jump="hb-sec-reviews" data-en="Reviews">รีวิวลูกค้า</button>
                     </div>
                     <div class="hb-shop-meta">
-                      <span class="hb-cart">
+                      <button type="button" class="hb-cart" id="hb-cart-btn" data-hb-jump="hb-sec-catalog">
                         <span data-en="Cart">ตะกร้า</span>
                         <span class="hb-cart-count num" id="hb-cart-count">1</span>
-                      </span>
+                        <span class="hb-cart-sum num" id="hb-cart-sum">฿590</span>
+                      </button>
                     </div>
                   </div>
 
-                  <div class="hb-body">
-                    <div class="hb-main" id="hb-sec-hero">
-                      <div class="hb-cover photo-frame">
-                        <img src="/assets/brands/kadkokoa-9.jpg" alt="ชุดของขวัญช็อกโกแลตคราฟต์ Kad Kokoa Cocoa Mini Box Set"
-                          data-en-alt="Kad Kokoa Cocoa Mini Box Set craft chocolate" width="840" height="520">
+                  <!-- Full-Bleed Editorial Cacao Storefront Hero -->
+                  <div class="hb-hero" id="hb-sec-hero">
+                    <div class="hb-hero-copy">
+                      <h2 class="hb-hero-title" data-en="Single-origin Thai craft chocolate, bean to bar">
+                        ช็อกโกแลตคราฟต์จากเมล็ดโกโก้ไทย 4 แหล่งปลูก
+                      </h2>
+                      <p class="hb-hero-lead" data-en="Fermented, roasted, and tempered fresh in Bangkok. Browse live stock and pay by PromptPay straight to the shop.">
+                        บ่ม คั่ว และขึ้นรูปสดใหม่ที่สตูดิโอกรุงเทพฯ เลือกสินค้าที่พร้อมส่งและโอนพร้อมเพย์เข้าบัญชีร้านได้ทันที
+                      </p>
+                      <div class="hb-hero-actions">
+                        <button type="button" class="hb-btn-gold" data-hb-jump="hb-sec-catalog" data-en="Shop collection">เลือกดูคอลเลกชัน</button>
+                        <button type="button" class="hb-btn-ghost" data-hb-jump="hb-sec-story" data-en="Our cacao story">เรื่องราวเมล็ดโกโก้</button>
                       </div>
 
-                      <div class="hb-side">
-                        <div class="hb-prod-list">
-                          <div class="hb-prod">
-                            <div class="hb-prod-img photo-frame">
-                              <img src="/assets/brands/kadkokoa-1.jpg" alt="Kad Kokoa Chocolate Bonbons 9 ชิ้น" width="160" height="160">
-                            </div>
-                            <div class="hb-prod-copy">
-                              <strong data-en="Chocolate Bonbons (9 pcs)">Chocolate Bonbons กล่อง 9 ชิ้น</strong>
-                              <span data-en="Kad Kokoa · Thai Single-Origin Cacao">Kad Kokoa · วัตถุดิบโกโก้ไทย</span>
-                              <b class="num">฿590</b>
-                            </div>
-                            <button type="button" class="hb-mini-add" data-hb-add="Chocolate Bonbons" data-en="+ Add">+ ใส่ตะกร้า</button>
-                          </div>
-
-                          <div class="hb-prod">
-                            <div class="hb-prod-img photo-frame">
-                              <img src="/assets/brands/kadkokoa-8.jpg" alt="Kad Kokoa Thai Flavours Chocolate Napolitains 16 ชิ้น" width="160" height="160">
-                            </div>
-                            <div class="hb-prod-copy">
-                              <strong data-en="Thai Flavours Napolitains (16 pcs)">Thai Flavours Napolitains 16 ชิ้น</strong>
-                              <span data-en="Kad Kokoa · Mixed Thai Origins">Kad Kokoa · รวมรสชาติท้องถิ่นไทย</span>
-                              <b class="num">฿380</b>
-                            </div>
-                            <button type="button" class="hb-mini-add" data-hb-add="Thai Flavours Napolitains" data-en="+ Add">+ ใส่ตะกร้า</button>
-                          </div>
-
-                          <div class="hb-prod">
-                            <div class="hb-prod-img photo-frame">
-                              <img src="/assets/brands/kadkokoa-0.jpg" alt="Kad Kokoa Chocolate-Coated Macadamia 130g" width="160" height="160">
-                            </div>
-                            <div class="hb-prod-copy">
-                              <strong data-en="Chocolate-Coated Macadamia">Chocolate-Coated Macadamia 130g</strong>
-                              <span data-en="Roasted macadamia · Dark cacao">แมคคาเดเมียอบเคลือบดาร์กโกโก้</span>
-                              <b class="num">฿380</b>
-                            </div>
-                            <button type="button" class="hb-mini-add" data-hb-add="Macadamia" data-en="+ Add">+ ใส่ตะกร้า</button>
-                          </div>
-                        </div>
-
-                        <div class="hb-live-feed" aria-hidden="true">
-                          <span class="hb-feed-icon">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                              <path d="M5 13L9 17L19 7" />
-                            </svg>
-                          </span>
-                          <div>
-                            <strong data-en="Slip verified · #RM-24058">ตรวจสลิปพร้อมเพย์ผ่าน · #RM-24058</strong>
-                            <span class="hb-feed-sub" data-en="฿590.18 received directly · LINE OA alert sent">฿590.18 เข้าบัญชีร้านตรง · แจ้งเตือน LINE OA แล้ว</span>
-                          </div>
-                        </div>
+                      <div class="hb-proof-strip" aria-hidden="true">
+                        <span class="hb-proof-dot">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 13L9 17L19 7" />
+                          </svg>
+                        </span>
+                        <span class="hb-proof-text" data-en="Slip verified · #RM-24058 · ฿590.18 received directly · LINE OA sent">
+                          ตรวจสลิปพร้อมเพย์ผ่าน · #RM-24058 · ฿590.18 เข้าบัญชีร้านตรง · แจ้งเตือน LINE OA แล้ว
+                        </span>
                       </div>
                     </div>
 
-                    <!-- Scrollable Storefront Catalog Inside Hero Browser -->
+                    <div class="hb-hero-media">
+                      <img src="/assets/brands/kadkokoa-9.jpg" alt="ชุดของขวัญช็อกโกแลตคราฟต์ Kad Kokoa Cocoa Mini Box Set"
+                        data-en-alt="Kad Kokoa Cocoa Mini Box Set craft chocolate" width="900" height="600">
+                      <div class="hb-spotlight">
+                        <div class="hb-spotlight-info">
+                          <strong data-en="Cocoa Mini Box Set">ชุดของขวัญ Cocoa Mini Box Set</strong>
+                          <span class="num" data-en="฿590 · Ready to ship">฿590 · พร้อมส่งวันนี้</span>
+                        </div>
+                        <button type="button" class="hb-spot-add" data-hb-add="Cocoa Mini Box Set" data-hb-price="590" data-en="+ Add">+ ใส่ตะกร้า</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Warm Porcelain Editorial Storefront Body (Peeks Into Above-The-Fold Viewport) -->
+                  <div class="hb-canvas">
                     <div class="hb-catalog" id="hb-sec-catalog">
                       <div class="hb-sec-head">
-                        <h3 data-en="All items in stock">สินค้าทั้งหมดในร้าน</h3>
-                        <span class="num" data-en="7 items ready to ship">พร้อมส่ง 7 รายการ</span>
-                      </div>
-                      <div class="hb-grid">
-                        <article class="hb-card">
-                          <div class="hb-card-img photo-frame">
-                            <img src="/assets/brands/kadkokoa-2.jpg" alt="Kad Kokoa Single-Origin Dark Chocolate Bar" width="320" height="320">
-                          </div>
-                          <strong class="hb-card-title" data-en="Single-Origin Cacao Bar">Single-Origin Dark Cacao Bar</strong>
-                          <span class="hb-card-note" data-en="Thai single-origin bean-to-bar">ช็อกโกแลตบาร์เมล็ดโกโก้ไทย</span>
-                          <div class="hb-card-foot">
-                            <b class="num">฿260</b>
-                            <button type="button" class="hb-mini-add" data-hb-add="Cacao Bar" data-en="+ Add">+ ใส่ตะกร้า</button>
-                          </div>
-                        </article>
-
-                        <article class="hb-card">
-                          <div class="hb-card-img photo-frame">
-                            <img src="/assets/brands/kadkokoa-5.jpg" alt="Kad Kokoa Kaimook 36% White Couverture 250g" width="320" height="320">
-                          </div>
-                          <strong class="hb-card-title" data-en="Kaimook 36% White Couverture">Kaimook 36% White Couverture</strong>
-                          <span class="hb-card-note" data-en="Craft white chocolate · 250g">ไวต์ช็อกโกแลตคูเวอร์เจอร์ 250g</span>
-                          <div class="hb-card-foot">
-                            <b class="num">฿515</b>
-                            <button type="button" class="hb-mini-add" data-hb-add="Kaimook 36%" data-en="+ Add">+ ใส่ตะกร้า</button>
-                          </div>
-                        </article>
-
-                        <article class="hb-card">
-                          <div class="hb-card-img photo-frame">
-                            <img src="/assets/brands/kadkokoa-6.jpg" alt="Kad Kokoa 40% Milk Chocolate Couverture 250g" width="320" height="320">
-                          </div>
-                          <strong class="hb-card-title" data-en="40% Milk Couverture">40% Milk Chocolate Couverture</strong>
-                          <span class="hb-card-note" data-en="Thai milk craft chocolate · 250g">มิลก์ช็อกโกแลตคูเวอร์เจอร์ 250g</span>
-                          <div class="hb-card-foot">
-                            <b class="num">฿470</b>
-                            <button type="button" class="hb-mini-add" data-hb-add="Milk 40%" data-en="+ Add">+ ใส่ตะกร้า</button>
-                          </div>
-                        </article>
-
-                        <article class="hb-card">
-                          <div class="hb-card-img photo-frame">
-                            <img src="/assets/brands/kadkokoa-7.jpg" alt="Kad Kokoa Rattikarn 70% Dark Couverture 250g" width="320" height="320">
-                          </div>
-                          <strong class="hb-card-title" data-en="Rattikarn 70% Dark Couverture">Rattikarn 70% Dark Couverture</strong>
-                          <span class="hb-card-note" data-en="70% dark craft cacao · 250g">ดาร์กช็อกโกแลตคูเวอร์เจอร์ 70%</span>
-                          <div class="hb-card-foot">
-                            <b class="num">฿430</b>
-                            <button type="button" class="hb-mini-add" data-hb-add="Rattikarn 70%" data-en="+ Add">+ ใส่ตะกร้า</button>
-                          </div>
-                        </article>
-                      </div>
-                    </div>
-
-                    <!-- Scrollable Brand Story Block (mirrors real Risemart 'story' storefront section) -->
-                    <div class="hb-story" id="hb-sec-story">
-                      <div class="hb-story-img photo-frame">
-                        <img src="/assets/brands/kadkokoa-1.jpg" alt="Kad Kokoa handcrafted Thai single-origin bonbons" width="420" height="300">
-                      </div>
-                      <div class="hb-story-copy">
-                        <span class="hb-story-tag" data-en="Brand Story Section">บล็อกเรื่องราวแบรนด์</span>
-                        <h3 data-en="Single-origin Thai cacao crafted from farm to bar">คัดสรรเมล็ดโกโก้ไทยจาก 4 แหล่งปลูก สู่ช็อกโกแลตคราฟต์สดใหม่</h3>
-                        <p data-en="Every storefront lets you arrange product groups, brand stories, and reviews while taking direct PromptPay transfers with 15-minute stock holds.">
-                          ทุกร้านบน Risemart จัดเรียงบล็อกสินค้า เรื่องราวแบรนด์ และรีวิวได้เอง พร้อมล็อกสต็อกอัตโนมัติ 15 นาทีและรับพร้อมเพย์เข้าบัญชีร้านตรง
-                        </p>
-                        <div class="hb-story-chips">
-                          <span data-en="15-min stock hold">ล็อกสต็อก 15 นาที</span>
-                          <span data-en="Direct PromptPay">พร้อมเพย์ตรงเข้าบัญชีร้าน</span>
-                          <span data-en="LINE OA alerts">แจ้งเตือน LINE OA</span>
+                        <div class="hb-sec-title-group">
+                          <h3 class="hb-serif-h3" data-en="Ready-to-ship collection">คอลเลกชันพร้อมส่ง</h3>
+                          <span class="hb-sec-count num" id="hb-item-count" data-en="6 items in stock">พร้อมส่ง 6 รายการ</span>
+                        </div>
+                        <div class="hb-cat-tabs" role="tablist" aria-label="หมวดสินค้าตัวอย่าง">
+                          <button type="button" class="is-active" data-hb-cat="all" aria-selected="true" data-en="All">ทั้งหมด</button>
+                          <button type="button" data-hb-cat="gift" aria-selected="false" data-en="Gift sets">ของขวัญ</button>
+                          <button type="button" data-hb-cat="bar" aria-selected="false" data-en="Bars &amp; Nuts">บาร์ &amp; ถั่ว</button>
+                          <button type="button" data-hb-cat="couverture" aria-selected="false" data-en="Couverture">คูเวอร์เจอร์</button>
                         </div>
                       </div>
+
+                      <div class="hb-grid" id="hb-grid">
+                        <article class="hb-item" data-hb-item="gift">
+                          <div class="hb-item-img photo-frame">
+                            <img src="/assets/brands/kadkokoa-1.jpg" alt="Kad Kokoa Chocolate Bonbons 9 ชิ้น" width="420" height="440">
+                            <span class="hb-origin" data-en="Chiang Mai">เชียงใหม่</span>
+                          </div>
+                          <div class="hb-item-copy">
+                            <strong class="hb-item-title" data-en="Chocolate Bonbons (9 pcs)">Chocolate Bonbons กล่อง 9 ชิ้น</strong>
+                            <span class="hb-item-note" data-en="Hand-painted Thai single-origin pralines">พราลีนช็อกโกแลตทำมือจากเมล็ดโกโก้ไทย</span>
+                          </div>
+                          <div class="hb-item-foot">
+                            <b class="num">฿590</b>
+                            <button type="button" class="hb-mini-add" data-hb-add="Chocolate Bonbons" data-hb-price="590" data-en="+ Add">+ ใส่ตะกร้า</button>
+                          </div>
+                        </article>
+
+                        <article class="hb-item" data-hb-item="gift">
+                          <div class="hb-item-img photo-frame">
+                            <img src="/assets/brands/kadkokoa-8.jpg" alt="Kad Kokoa Thai Flavours Chocolate Napolitains 16 ชิ้น" width="420" height="440">
+                            <span class="hb-origin" data-en="4 Origins">รวม 4 แหล่ง</span>
+                          </div>
+                          <div class="hb-item-copy">
+                            <strong class="hb-item-title" data-en="Thai Flavours Napolitains (16 pcs)">Thai Flavours Napolitains 16 ชิ้น</strong>
+                            <span class="hb-item-note" data-en="Tasting box of signature Thai infusions">กล่องชิมรวมรสชาติท้องถิ่นไทย 16 ชิ้น</span>
+                          </div>
+                          <div class="hb-item-foot">
+                            <b class="num">฿380</b>
+                            <button type="button" class="hb-mini-add" data-hb-add="Thai Flavours Napolitains" data-hb-price="380" data-en="+ Add">+ ใส่ตะกร้า</button>
+                          </div>
+                        </article>
+
+                        <article class="hb-item" data-hb-item="bar">
+                          <div class="hb-item-img photo-frame">
+                            <img src="/assets/brands/kadkokoa-0.jpg" alt="Kad Kokoa Chocolate-Coated Macadamia 130g" width="420" height="440">
+                            <span class="hb-origin" data-en="Chanthaburi">จันทบุรี</span>
+                          </div>
+                          <div class="hb-item-copy">
+                            <strong class="hb-item-title" data-en="Chocolate-Coated Macadamia">Chocolate-Coated Macadamia 130g</strong>
+                            <span class="hb-item-note" data-en="Roasted Thai macadamia in dark cacao">แมคคาเดเมียอบกรอบเคลือบดาร์กโกโก้</span>
+                          </div>
+                          <div class="hb-item-foot">
+                            <b class="num">฿380</b>
+                            <button type="button" class="hb-mini-add" data-hb-add="Macadamia" data-hb-price="380" data-en="+ Add">+ ใส่ตะกร้า</button>
+                          </div>
+                        </article>
+
+                        <article class="hb-item" data-hb-item="bar">
+                          <div class="hb-item-img photo-frame">
+                            <img src="/assets/brands/kadkokoa-2.jpg" alt="Kad Kokoa Single-Origin Dark Chocolate Bar" width="420" height="440">
+                            <span class="hb-origin" data-en="Prachuap">ประจวบฯ</span>
+                          </div>
+                          <div class="hb-item-copy">
+                            <strong class="hb-item-title" data-en="Single-Origin Dark Cacao Bar">Single-Origin Dark Cacao Bar</strong>
+                            <span class="hb-item-note" data-en="70% craft dark bar with sun-dried banana">ดาร์กช็อกโกแลตบาร์ 70% กล้วยตากไทย</span>
+                          </div>
+                          <div class="hb-item-foot">
+                            <b class="num">฿260</b>
+                            <button type="button" class="hb-mini-add" data-hb-add="Cacao Bar" data-hb-price="260" data-en="+ Add">+ ใส่ตะกร้า</button>
+                          </div>
+                        </article>
+
+                        <article class="hb-item" data-hb-item="couverture">
+                          <div class="hb-item-img photo-frame">
+                            <img src="/assets/brands/kadkokoa-5.jpg" alt="Kad Kokoa Kaimook 36% White Couverture 250g" width="420" height="440">
+                            <span class="hb-origin" data-en="36% White">ไวต์ 36%</span>
+                          </div>
+                          <div class="hb-item-copy">
+                            <strong class="hb-item-title" data-en="Kaimook 36% White Couverture">Kaimook 36% White Couverture</strong>
+                            <span class="hb-item-note" data-en="Craft white couverture for café &amp; pastry · 250g">ไวต์ช็อกโกแลตคูเวอร์เจอร์สำหรับเบเกอรี 250g</span>
+                          </div>
+                          <div class="hb-item-foot">
+                            <b class="num">฿515</b>
+                            <button type="button" class="hb-mini-add" data-hb-add="Kaimook 36%" data-hb-price="515" data-en="+ Add">+ ใส่ตะกร้า</button>
+                          </div>
+                        </article>
+
+                        <article class="hb-item" data-hb-item="couverture">
+                          <div class="hb-item-img photo-frame">
+                            <img src="/assets/brands/kadkokoa-7.jpg" alt="Kad Kokoa Rattikarn 70% Dark Couverture 250g" width="420" height="440">
+                            <span class="hb-origin" data-en="70% Dark">ดาร์ก 70%</span>
+                          </div>
+                          <div class="hb-item-copy">
+                            <strong class="hb-item-title" data-en="Rattikarn 70% Dark Couverture">Rattikarn 70% Dark Couverture</strong>
+                            <span class="hb-item-note" data-en="Deep single-origin dark couverture · 250g">ดาร์กช็อกโกแลตคูเวอร์เจอร์เข้มข้น 70% 250g</span>
+                          </div>
+                          <div class="hb-item-foot">
+                            <b class="num">฿430</b>
+                            <button type="button" class="hb-mini-add" data-hb-add="Rattikarn 70%" data-hb-price="430" data-en="+ Add">+ ใส่ตะกร้า</button>
+                          </div>
+                        </article>
+                      </div>
                     </div>
 
-                    <!-- Scrollable Customer Reviews Block (mirrors real Risemart 'reviews' storefront section) -->
+                    <!-- Full-Bleed Editorial Origin Story Spread (No Card Box, No Eyebrow) -->
+                    <div class="hb-story" id="hb-sec-story">
+                      <div class="hb-story-img photo-frame">
+                        <img src="/assets/brands/kadkokoa-6.jpg" alt="Kad Kokoa 40% Milk Chocolate Couverture" width="520" height="360">
+                      </div>
+                      <div class="hb-story-copy">
+                        <h3 class="hb-serif-h3" data-en="From 4 Thai cacao origins straight to your own shopfront">
+                          จากเมล็ดโกโก้ไทย 4 แหล่งปลูก สู่หน้าร้านออนไลน์ของแบรนด์
+                        </h3>
+                        <p data-en="Every Risemart shop arranges product collections, brand stories, and buyer reviews freely, while holding stock for 15 minutes and receiving PromptPay straight into the merchant account.">
+                          ทุกร้านบน Risemart จัดเรียงคอลเลกชันสินค้า เรื่องราวแบรนด์ และรีวิวลูกค้าได้อย่างอิสระ พร้อมจองสต็อกอัตโนมัติ 15 นาทีและรับพร้อมเพย์ตรงเข้าบัญชีร้าน
+                        </p>
+                        <dl class="hb-story-specs">
+                          <div>
+                            <dt class="num" data-en="15 min">15 นาที</dt>
+                            <dd data-en="Automatic stock hold">จองสต็อกระหว่างโอน</dd>
+                          </div>
+                          <div>
+                            <dt data-en="Direct">ตรงเข้าบัญชี</dt>
+                            <dd data-en="PromptPay to your bank">พร้อมเพย์ถึงร้านทันที</dd>
+                          </div>
+                          <div>
+                            <dt>LINE OA</dt>
+                            <dd data-en="Instant order alert">แจ้งเตือนออเดอร์ใหม่</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </div>
+
+                    <!-- Hairline-Divided Editorial Customer Reviews (Zero Nested Cards) -->
                     <div class="hb-reviews" id="hb-sec-reviews">
                       <div class="hb-sec-head">
-                        <h3 data-en="Customer Reviews Section">ตัวอย่างบล็อกรีวิวจากลูกค้า</h3>
-                        <span data-en="Optional storefront block">เปิดปิดได้ในหลังร้าน</span>
+                        <h3 class="hb-serif-h3" data-en="Customer reviews">ตัวอย่างบล็อกรีวิวจากลูกค้า</h3>
+                        <span class="hb-sec-count" data-en="Toggleable from Back Office">เปิดปิดได้ในหลังร้าน</span>
                       </div>
                       <div class="hb-review-grid">
-                        <article class="hb-review-card">
-                          <p class="hb-review-quote" data-en="Clicked the IG bio link, saw live stock immediately, and paid via PromptPay without waiting for DM replies.">
+                        <blockquote class="hb-quote">
+                          <p data-en="Clicked the IG bio link, saw live stock immediately, and paid via PromptPay without waiting for DM replies.">
                             “กดลิงก์จากหน้าโปรไฟล์ IG แล้วเห็นสต็อกพร้อมส่งเลย โอนพร้อมเพย์อัปสลิปจบในไม่ถึงนาที ไม่ต้องรอตอบแชต”
                           </p>
-                          <div class="hb-review-meta">
+                          <footer>
                             <strong data-en="Pimchanok K.">คุณพิมชนก ก.</strong>
-                            <span data-en="Ordered Bonbons 9 pcs">สั่งชุด Bonbons 9 ชิ้น</span>
-                          </div>
-                        </article>
+                            <span data-en="Chocolate Bonbons (9 pcs)">Chocolate Bonbons กล่อง 9 ชิ้น</span>
+                          </footer>
+                        </blockquote>
 
-                        <article class="hb-review-card">
-                          <p class="hb-review-quote" data-en="Added multiple gift flavours into one cart and got the tracking link straight on the order page.">
+                        <blockquote class="hb-quote">
+                          <p data-en="Added multiple gift flavours into one cart and got the tracking link straight on the order page.">
                             “เลือกหลายรสเป็นของขวัญลงตะกร้าทีเดียวจบ ไม่ต้องแคปหน้าจอส่งทีละรูป พอร้านส่งของก็มีลิงก์ตามพัสดุให้อัตโนมัติ”
                           </p>
-                          <div class="hb-review-meta">
+                          <footer>
                             <strong data-en="Nattawut P.">คุณณัฐวุฒิ พ.</strong>
-                            <span data-en="Ordered Mini Box Set">สั่งชุด Cocoa Mini Box Set</span>
-                          </div>
-                        </article>
+                            <span data-en="Cocoa Mini Box Set">ชุดของขวัญ Cocoa Mini Box Set</span>
+                          </footer>
+                        </blockquote>
 
-                        <article class="hb-review-card">
-                          <p class="hb-review-quote" data-en="Checking out on mobile felt fast and clean, and the exact satang PromptPay QR verified my transfer instantly.">
+                        <blockquote class="hb-quote">
+                          <p data-en="Checking out on mobile felt fast and clean, and the exact satang PromptPay QR verified my transfer instantly.">
                             “เปิดดูบนมือถือโหลดไวมาก ตอนจ่ายเงินมี QR พร้อมเพย์ยอดตรงสตางค์ให้สแกนเลย สบายใจไม่ต้องกังวลโอนผิดยอด”
                           </p>
-                          <div class="hb-review-meta">
+                          <footer>
                             <strong data-en="Siriporn W.">คุณศิริพร ว.</strong>
-                            <span data-en="Ordered 70% Dark Couverture">สั่ง Rattikarn 70% Couverture</span>
-                          </div>
-                        </article>
+                            <span data-en="Rattikarn 70% Dark Couverture">Rattikarn 70% Dark Couverture</span>
+                          </footer>
+                        </blockquote>
                       </div>
                     </div>
 
@@ -359,11 +398,16 @@
                   </div>
                 </div>
 
-                <div class="hb-scroll-cue" id="hb-scroll-cue" aria-hidden="true">
-                  <span data-en="Scroll inside to browse shop">เลื่อนในกรอบเพื่อดูสินค้าเพิ่ม</span>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <button type="button" class="hb-scroll-cue" id="hb-scroll-cue" data-hb-jump="hb-sec-catalog">
+                  <span data-en="Scroll inside to explore collection">เลื่อนดูคอลเลกชันและรีวิวในร้าน</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 5V19M6 13L12 19L18 13" />
                   </svg>
+                </button>
+
+                <div class="hb-cart-bar" id="hb-cart-bar" hidden>
+                  <span class="hb-cart-bar-copy" id="hb-cart-bar-copy"></span>
+                  <a href="#journey" class="hb-cart-bar-cta" data-en="See PromptPay checkout ↓">ดูขั้นตอนจ่ายพร้อมเพย์ ↓</a>
                 </div>
               </div>
             </div>
