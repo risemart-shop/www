@@ -21,7 +21,7 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
         class="section-lead"
         set:html={txt(
           'สินค้าของคุณขึ้นแสดงบนตลาด Risemart ให้ลูกค้าค้นหาตามหมวดหมู่ แล้วกดสั่งซื้อตรงที่เว็บร้านของคุณ',
-          'Shoppers browse Thai categories on Risemart Marketplace, then order and pay your PromptPayly on your storefront.',
+          'Shoppers browse Thai categories on Risemart Marketplace, then order and pay via PromptPay on your storefront.',
         )}
       />
     </div>
@@ -110,7 +110,7 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
           </div>
           <div class="tp-row">
             <span class="tp-label">{pick(locale, 'การแจ้งเตือนร้าน', 'Merchant alerts')}</span>
-            <strong class="tp-val">{pick(locale, 'แจ้งเตือนทาง LINE OA ทันทีเมื่อตรวจสลิปผ่านหรือรอเช็ก', 'LINE OA notifies on verified & review slips')}</strong>
+            <strong class="tp-val">{pick(locale, 'วางแผนแจ้งเตือนออเดอร์ใหม่ผ่าน LINE OA ในรอบ Pilot', 'LINE OA alerts for new orders are planned for the Pilot')}</strong>
           </div>
           <div class="tp-row">
             <span class="tp-label">{pick(locale, 'ลิงก์ติดตามพัสดุ', 'PDPA tracking link')}</span>

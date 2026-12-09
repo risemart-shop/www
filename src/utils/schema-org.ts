@@ -36,13 +36,13 @@ export function buildSchemaGraph(locale: Locale): Record<string, unknown> {
           '@type': 'HowToStep',
           position: 3,
           name: 'PromptPay QR & 2-layer slip check',
-          text: 'The order generates a PromptPay QR with unique satang matching. Layer 1 checks Bank of Thailand Mini-QR and duplicates; Layer 2 routes uncertain slips to Back Office for 1-click approval.',
+          text: 'Risemart reads the transfer reference from the Mini-QR and uses Slip2Go to check the amount, recipient account, and duplicate slips. If the result is unclear, the shop reviews the slip in its dashboard.',
         },
         {
           '@type': 'HowToStep',
           position: 4,
-          name: 'Manage 5 statuses & LINE OA alerts',
-          text: 'Receive instant LINE OA order notifications, ship from 5 clear statuses, and share a private PDPA-masked tracking link with the buyer.',
+          name: 'Manage orders across 5 statuses',
+          text: 'Manage orders and share a private tracking link with buyers. LINE OA alerts for new orders are planned for the Pilot.',
         },
       ]
     : [
@@ -62,13 +62,13 @@ export function buildSchemaGraph(locale: Locale): Record<string, unknown> {
           '@type': 'HowToStep',
           position: 3,
           name: 'พร้อมเพย์ ตรวจสลิป 2 ชั้น',
-          text: 'สร้าง QR พร้อมเพย์พร้อมยอดเศษสตางค์กันชน ระบบตรวจสลิปซ้ำ ยอดโอน และบัญชีรับเงิน หากไม่แน่ใจส่งให้ร้านกดยืนยันเอง',
+          text: 'ระบบอ่านเลขอ้างอิงจาก Mini-QR แล้วตรวจยอดโอน บัญชีผู้รับ และสลิปซ้ำผ่าน Slip2Go ถ้ายืนยันผลไม่ได้ ระบบจะส่งให้ร้านตรวจในหลังร้าน',
         },
         {
           '@type': 'HowToStep',
           position: 4,
-          name: 'หลังร้าน 5 สถานะ เด้งแจ้งเตือนทาง LINE OA',
-          text: 'จัดการออเดอร์ 5 สถานะ รับแจ้งเตือนผ่าน LINE OA และส่งลิงก์ติดตามพัสดุที่ซ่อนที่อยู่เต็มตาม PDPA ให้ลูกค้าได้ทันที',
+          name: 'จัดการออเดอร์ 5 สถานะในหลังร้าน',
+          text: 'จัดการออเดอร์และส่งลิงก์ติดตามพัสดุให้ลูกค้า รอบ Pilot วางแผนแจ้งเตือนออเดอร์ใหม่ผ่าน LINE OA',
         },
       ];
 
@@ -123,7 +123,7 @@ export function buildSchemaGraph(locale: Locale): Record<string, unknown> {
               'Guest checkout with no account registration',
               '15-minute atomic stock hold',
               'PromptPay QR with satang matching and 2-layer slip check',
-              '5-status back office with LINE OA alerts and PDPA-masked tracking links',
+              '5-status back office and private order tracking, with LINE OA alerts planned for the Pilot',
               'Shared Risemart Marketplace discovery directory',
             ]
           : [
@@ -132,7 +132,7 @@ export function buildSchemaGraph(locale: Locale): Record<string, unknown> {
               'ลูกค้าสั่งซื้อได้ทันทีโดยไม่ต้องสมัครสมาชิก',
               'จองสต็อกอัตโนมัติ 15 นาทีป้องกันการขายเกิน',
               'QR พร้อมเพย์พร้อมยอดเศษสตางค์และตรวจสลิป 2 ชั้น',
-              'หลังร้าน 5 สถานะ แจ้งเตือนทาง LINE OA พร้อมลิงก์ติดตามพัสดุซ่อนที่อยู่ตาม PDPA',
+              'หลังร้าน 5 สถานะ พร้อมลิงก์ติดตามพัสดุและแผนแจ้งเตือนทาง LINE OA ในรอบ Pilot',
               'หน้ารวมสินค้าบนตลาด Risemart ช่วยให้ลูกค้าใหม่ค้นพบร้าน',
             ],
       },

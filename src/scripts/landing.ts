@@ -496,13 +496,13 @@ function initScrollAndJourney() {
       simList.innerHTML = `
         <div class="sim-layer">
           <div class="sim-layer-head">
-            <span class="sim-layer-title">${en ? 'Layer 1 · Bank slip QR verification' : 'ชั้นที่ 1 · ตรวจอัตโนมัติจาก QR สลิปธนาคาร'}</span>
+            <span class="sim-layer-title">${en ? 'Layer 1 · Automated check via Slip2Go' : 'ชั้นที่ 1 · ตรวจอัตโนมัติผ่าน Slip2Go'}</span>
             <span class="sim-badge ${valid ? 'sim-badge--ok' : 'sim-badge--fail'}">${valid ? (en ? 'Passed' : 'ผ่านอัตโนมัติ') : en ? 'Mismatch' : 'ยอดไม่ตรง'}</span>
           </div>
           <div class="sim-pills">
-            <span class="sim-mini-chip is-ok">${en ? 'Bank QR decoded' : 'อ่าน QR ธปท. ได้'}</span>
+            <span class="sim-mini-chip is-ok">${en ? 'Mini-QR reference read' : 'อ่านเลขอ้างอิงจาก Mini-QR'}</span>
             <span class="sim-mini-chip ${valid ? 'is-ok' : 'is-fail'}">${valid ? (en ? 'Exact ฿590.18' : 'ตรง ฿590.18') : en ? 'Paid ฿590.00' : 'โอน ฿590.00'}</span>
-            <span class="sim-mini-chip ${valid ? 'is-ok' : ''}">${valid ? (en ? 'Shop account · Unique' : 'บัญชีร้านตรง · ไม่ซ้ำ') : en ? 'Duplicate check flagged' : 'กันสลิปซ้ำแจ้งเตือน'}</span>
+            <span class="sim-mini-chip ${valid ? 'is-ok' : ''}">${valid ? (en ? 'Shop account · Unique' : 'บัญชีร้านตรง · ไม่ซ้ำ') : en ? 'Amount needs review' : 'ยอดโอนต้องตรวจเพิ่ม'}</span>
           </div>
         </div>
         <div class="sim-layer">

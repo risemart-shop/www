@@ -23,12 +23,12 @@ Risemart is a Thai social-commerce storefront platform built for independent Tha
 
 3. PromptPay & 2-Layer Slip Verification
    - Each order generates a PromptPay QR code with unique satang tagging (for example, `฿590.18`).
-   - Layer 1 verifies the Bank of Thailand Mini-QR payload, exact satang amount, receiving account, and duplicate slips automatically.
+   - The system reads the transfer reference from the Bank of Thailand Mini-QR. Slip2Go checks the transfer amount, recipient account, and duplicate slips.
    - Layer 2 routes blurry, mismatched, or uncertain slips to Back Office for 1-click merchant confirmation instead of auto-rejecting genuine buyers.
 
 4. Back Office (5 Clear Order Statuses) & LINE OA Alerts
    - Statuses: Unpaid (รอจ่าย), Slip Review (รอตรวจสลิป), To Ship (ต้องจัดส่ง), Shipped (ส่งแล้ว), and Cancelled (ยกเลิก).
-   - Instant LINE OA notifications for new orders and verified transfers.
+   - LINE OA alerts for new orders are planned for the Pilot.
    - Private customer order-tracking links that mask full buyer addresses for PDPA privacy.
 
 5. Shared Risemart Marketplace Directory
@@ -36,7 +36,7 @@ Risemart is a Thai social-commerce storefront platform built for independent Tha
 
 ## Planned Roadmap (Post-Pilot)
 
-- Growth phase: custom `.com` domains, IG/Facebook/LINE chat commerce assistant, repeat-buyer CRM, coupons, and sales analytics.
+- Growth phase: custom `.com` domains as a paid add-on to any plan, IG/Facebook/LINE chat commerce assistant, repeat-buyer CRM, coupons, and sales analytics.
 - Scale phase: in-store & pop-up booth POS with unified inventory, marketplace promotion tools, and multi-staff admin roles.
 
 ## Important Factual Boundaries

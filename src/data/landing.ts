@@ -11,7 +11,7 @@ export const SEO_META: Record<Locale, { title: string; description: string; ogLo
   en: {
     title: 'Risemart | Your own shop website, ready from the first link',
     description:
-      'Launch your own brand storefront in Thailand on Risemart. Explore the storefront demos, share one link from IG, Facebook, or LINE, hold stock for 15 minutes, and receive PromptPayly with 2-layer slip verification.',
+      'Launch your own brand storefront in Thailand on Risemart. Explore the storefront demos, share one link from IG, Facebook, or LINE, hold stock for 15 minutes, and accept PromptPay payments with slip verification.',
     ogLocale: 'en_US',
     ogAltLocale: 'th_TH',
   },
@@ -26,9 +26,9 @@ export const FAQ_ITEMS = [
   },
   {
     qTh: 'ถ้าสลิปโอนเงินไม่ชัดหรือยอดโอนขาดสตางค์ ระบบจะปฏิเสธลูกค้าทันทีหรือไม่?',
-    aTh: 'ไม่ปฏิเสธอัตโนมัติ ระบบตรวจสลิปทำงาน 2 ชั้น ชั้นแรกตรวจ QR ธนาคาร ยอดโอน บัญชีรับเงิน และสลิปซ้ำ หากมีจุดไม่แน่ใจจะส่งเข้าสถานะรอตรวจสลิปในหลังร้านให้เจ้าของร้านกดยืนยันเองใน 1 คลิก',
+    aTh: 'ระบบอ่านเลขอ้างอิงจาก Mini-QR แล้วตรวจยอดโอน บัญชีผู้รับ และสลิปซ้ำผ่าน Slip2Go ถ้ายืนยันผลไม่ได้ ระบบจะส่งให้ร้านตรวจในหลังร้าน',
     qEn: 'Does Risemart auto-reject blurry slips or satang mismatches?',
-    aEn: 'No. Verification uses 2 layers: Layer 1 checks the Bank of Thailand Mini-QR, exact satang amount, receiver account, and duplicate slips. Uncertain slips route to Back Office for 1-click merchant review instead of auto-rejecting buyers.',
+    aEn: 'Risemart reads the transfer reference from the Mini-QR and uses Slip2Go to check the amount, recipient account, and duplicate slips. If the result is unclear, the shop reviews the slip in its dashboard.',
   },
   {
     qTh: 'ลูกค้าต้องสมัครสมาชิกก่อนสั่งซื้อจากลิงก์ใน IG หรือ LINE ไหม?',

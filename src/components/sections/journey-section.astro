@@ -22,7 +22,7 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
             <h2
               id="journey-title"
               class="section-h2"
-              set:html={txt('ตั้งแต่ลูกค้ากดลิงก์ในแชต จนถึงแจ้งเตือนเข้า LINE OA', 'From one chat link to a verified order in minutes')}
+              set:html={txt('ตั้งแต่ลูกค้ากดลิงก์ในแชต จนถึงร้านตรวจออเดอร์', 'From one chat link to a verified order in minutes')}
             />
             <p
               class="section-lead journey-lead"
@@ -93,8 +93,8 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
                 <div class="j-body-in">
                   <p
                     set:html={txt(
-                      'สร้าง QR พร้อมเพย์พร้อมยอดเศษสตางค์กันชน ระบบตรวจสลิปซ้ำ ยอดโอน และบัญชีรับเงิน หากไม่แน่ใจส่งให้ร้านกดยืนยันเอง',
-                      'Each order generates a PromptPay QR with satang matching. We verify Mini-QR, amount, receiver, and duplicates. Uncertain slips go to your back office instead of auto-rejecting.',
+                      'ระบบอ่านเลขอ้างอิงจาก Mini-QR แล้วตรวจยอดโอน บัญชีผู้รับ และสลิปซ้ำผ่าน Slip2Go ถ้ายืนยันผลไม่ได้ ระบบจะส่งให้ร้านตรวจในหลังร้าน',
+                      'Risemart reads the transfer reference from the Mini-QR and uses Slip2Go to check the amount, recipient account, and duplicate slips. If the result is unclear, the shop reviews the slip in its dashboard.',
                     )}
                   />
                 </div>
@@ -105,14 +105,14 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
               <div class="j-bar" aria-hidden="true"><span class="j-bar-fill"></span></div>
               <button type="button" class="j-trigger" role="tab" id="jtab-3" aria-selected="false" aria-controls="jpanel-3">
                 <span class="j-num num" aria-hidden="true">04</span>
-                <span set:html={txt('หลังร้าน 5 สถานะ เด้งแจ้งเตือนทาง LINE OA', '5 clear statuses & instant LINE OA alert')} />
+                <span set:html={txt('จัดการออเดอร์ 5 สถานะในหลังร้าน', 'Manage orders across 5 statuses')} />
               </button>
               <div class="j-body">
                 <div class="j-body-in">
                   <p
                     set:html={txt(
-                      'แยกสถานะชัด รอจ่าย รอตรวจสลิป ต้องจัดส่ง ส่งแล้ว และยกเลิก รับแจ้งเตือนผ่าน LINE OA แล้วส่งลิงก์ติดตามพัสดุให้ลูกค้าได้ทันที',
-                      'Track unpaid, slip review, to ship, shipped, and cancelled orders without spreadsheets. Enter the tracking number and send a private status link.',
+                      'จัดการออเดอร์และส่งลิงก์ติดตามพัสดุให้ลูกค้า รอบ Pilot วางแผนแจ้งเตือนออเดอร์ใหม่ผ่าน LINE OA',
+                      'Manage orders and share a private tracking link with buyers. LINE OA alerts for new orders are planned for the Pilot.',
                     )}
                   />
                 </div>
@@ -204,7 +204,7 @@ const txt = (th: string, en: string) => (isEn ? en : wrapThaiHtml(th));
             <div class="j-panel" id="jpanel-3" role="tabpanel" aria-labelledby="jtab-3" aria-hidden="true" inert>
               <div class="stage-sheet">
                 <div class="sheet-top">
-                  <span class="sheet-chip sheet-chip--ok">{pick(locale, 'แจ้งเตือนทาง LINE OA แล้ว', 'LINE OA alert sent')}</span>
+                  <span class="sheet-chip sheet-chip--ok">{pick(locale, 'ตัวอย่างการแจ้งเตือน LINE OA', 'Sample LINE OA alert')}</span>
                   <span class="num sheet-url">#RM-24058</span>
                 </div>
                 <ol class="mini-track" aria-hidden="true">
