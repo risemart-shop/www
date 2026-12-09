@@ -7,7 +7,7 @@
   gap: 8px;
   min-height: 48px;
   padding: 0 22px;
-  border-radius: 999px;
+  border-radius: var(--radius-card);
   font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
@@ -21,7 +21,6 @@
 }
 .btn--primary:hover {
   background: var(--brand-hover);
-  box-shadow: 0 10px 24px rgba(31, 107, 255, 0.24);
 }
 .btn--primary:hover .btn-arrow { transform: translateX(4px); }
 .btn-arrow { transition: transform 180ms var(--ease-out); }
@@ -29,7 +28,7 @@
 .btn--ghost {
   background: var(--surface);
   color: var(--ink);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-outline);
 }
 .btn--ghost:hover { border-color: var(--ink); background: var(--bg-subtle); }
 

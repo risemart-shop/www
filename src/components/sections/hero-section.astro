@@ -176,7 +176,7 @@ const heroCatalog = [
                   <strong id="hero-live-name" class="hb-wordmark">Kad Kokoa</strong>
                   <span class="hb-wordmark-sub">{pick(locale, 'ช็อกโกแลตคราฟต์ · กรุงเทพฯ', 'Single-Origin Craft Chocolate · Bangkok')}</span>
                 </div>
-                <div class="hb-shop-nav" role="tablist" aria-label={pick(locale, 'หมวดหน้าร้านตัวอย่าง', 'Sample storefront sections')}>
+                <div class="hb-shop-nav" role="group" aria-label={pick(locale, 'หมวดหน้าร้านตัวอย่าง', 'Sample storefront sections')}>
                   <button type="button" class="is-on" data-hb-jump="hb-sec-hero">{pick(locale, 'ไฮไลต์', 'Highlight')}</button>
                   <button type="button" data-hb-jump="hb-sec-catalog">{pick(locale, 'คอลเลกชัน', 'Collection')}</button>
                   <button type="button" data-hb-jump="hb-sec-story">{pick(locale, 'เรื่องราวโกโก้', 'Origin story')}</button>
@@ -260,11 +260,11 @@ const heroCatalog = [
                       <h3 class="hb-serif-h3">{pick(locale, 'คอลเลกชันพร้อมส่ง', 'Ready-to-ship collection')}</h3>
                       <span class="hb-sec-count num" id="hb-item-count">{pick(locale, 'พร้อมส่ง 6 รายการ', '6 items in stock')}</span>
                     </div>
-                    <div class="hb-cat-tabs" role="tablist" aria-label={pick(locale, 'หมวดสินค้าตัวอย่าง', 'Sample catalog categories')}>
-                      <button type="button" class="is-active" data-hb-cat="all" aria-selected="true">{pick(locale, 'ทั้งหมด', 'All')}</button>
-                      <button type="button" data-hb-cat="gift" aria-selected="false">{pick(locale, 'ของขวัญ', 'Gift sets')}</button>
-                      <button type="button" data-hb-cat="bar" aria-selected="false">{pick(locale, 'บาร์ & ถั่ว', 'Bars & Nuts')}</button>
-                      <button type="button" data-hb-cat="couverture" aria-selected="false">{pick(locale, 'คูเวอร์เจอร์', 'Couverture')}</button>
+                    <div class="hb-cat-tabs" role="group" aria-label={pick(locale, 'หมวดสินค้าตัวอย่าง', 'Sample catalog categories')}>
+                      <button type="button" class="is-active" data-hb-cat="all" aria-pressed="true">{pick(locale, 'ทั้งหมด', 'All')}</button>
+                      <button type="button" data-hb-cat="gift" aria-pressed="false">{pick(locale, 'ของขวัญ', 'Gift sets')}</button>
+                      <button type="button" data-hb-cat="bar" aria-pressed="false">{pick(locale, 'บาร์ & ถั่ว', 'Bars & Nuts')}</button>
+                      <button type="button" data-hb-cat="couverture" aria-pressed="false">{pick(locale, 'คูเวอร์เจอร์', 'Couverture')}</button>
                     </div>
                   </div>
 

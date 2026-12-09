@@ -108,7 +108,7 @@
 .finale-card {
   margin-top: clamp(36px, 4.5vw, 50px);
   padding: clamp(28px, 4vw, 44px) clamp(24px, 4.5vw, 56px);
-  border-radius: 26px;
+  border-radius: var(--radius-panel);
   grid-template-columns: minmax(0, 1fr) 260px;
 }
 
@@ -124,31 +124,15 @@
 .mascot-badge {
   width: 128px;
   height: 128px;
-  border-radius: 28px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-category);
+  background: var(--brand-mist);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
-[data-theme="dark"] .mascot-badge {
-  background: #1c1c21;
-  border-color: #32323b;
-  box-shadow: none;
-}
 .mascot-badge img {
   width: 90px;
   height: auto;
-  transform-origin: 50% 80%;
-  animation: mascotWave 4.6s var(--ease-out) infinite;
-}
-@keyframes mascotWave {
-  0%, 100% { transform: rotate(0deg); }
-  18% { transform: rotate(-4deg) translateY(-2px); }
-  36% { transform: rotate(3deg); }
-  54% { transform: rotate(-1.5deg); }
-  72% { transform: rotate(0deg); }
 }
 
 .mascot-slug {

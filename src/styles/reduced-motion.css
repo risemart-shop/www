@@ -9,7 +9,6 @@
   .has-motion [data-enter],
   .has-motion [data-reveal] { opacity: 1 !important; transform: none !important; animation: none !important; }
   .status-dot::after,
-  .mascot-badge img,
   #af-cart-count.is-bump,
   .nt-arch img,
   .pp-sticker,

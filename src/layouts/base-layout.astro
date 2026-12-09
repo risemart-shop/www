@@ -92,7 +92,7 @@ const schema = buildSchemaGraph(locale);
           if (saved.theme === 'dark' || (!saved.theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.dataset.theme = 'dark';
             var mt = document.querySelector('meta[name="theme-color"]');
-            if (mt) mt.setAttribute('content', '#09090b');
+            if (mt) mt.setAttribute('content', '#0b1e4a');
           }
         } catch (e) {}
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

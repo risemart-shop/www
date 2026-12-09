@@ -38,7 +38,7 @@ function switchLocale(target: Locale) {
 function setTheme(dark: boolean) {
   root.dataset.theme = dark ? 'dark' : 'light';
   const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.content = dark ? '#09090b' : '#ffffff';
+  if (metaTheme) metaTheme.content = getComputedStyle(root).getPropertyValue('--bg').trim();
 
   const themeToggle = document.getElementById('theme-toggle');
   if (themeToggle) {
@@ -223,7 +223,7 @@ function initHero() {
     for (const btn of hbCatBtns) {
       const on = btn.dataset.hbCat === cat;
       btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-selected', String(on));
+      btn.setAttribute('aria-pressed', String(on));
     }
 
     for (const el of hbItems) {

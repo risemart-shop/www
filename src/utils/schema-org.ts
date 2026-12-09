@@ -82,7 +82,7 @@ export function buildSchemaGraph(locale: Locale): Record<string, unknown> {
         url: SITE_URL,
         logo: {
           '@type': 'ImageObject',
-          url: `${SITE_URL}/assets/risemart-symbol-color.svg`,
+          url: `${SITE_URL}/assets/risemart-symbol-navy-outline.svg`,
         },
         areaServed: { '@type': 'Country', name: 'Thailand' },
         knowsLanguage: ['th', 'en'],

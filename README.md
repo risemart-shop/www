@@ -4,7 +4,7 @@
 
 Pre-launch site for Risemart, an online storefront platform for Thai shops. Built with Astro and Tailwind CSS.
 
-[Website](https://risemart.shop) · [Preview](#preview) · [Brand kit](https://github.com/risemart-shop/brand)
+[Website](https://risemart.shop) · [Preview](#preview) · [Brand Kit v2.1.0](https://github.com/risemart-shop/brand/releases/tag/v2.1.0) · [Design system](docs/design-system.md)
 
 ## Features
 

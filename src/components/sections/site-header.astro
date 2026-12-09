@@ -7,13 +7,12 @@ const { locale } = Astro.props;
 const isEn = locale === 'en';
 ---
 
-<a class="skip-link" href="#main">{pick(locale, 'ข้ามไปเนื้อหาหลัก', 'Skip to main content')}</a>
-
 <header class="site-header" id="site-header">
+  <a class="skip-link" href="#main">{pick(locale, 'ข้ามไปเนื้อหาหลัก', 'Skip to main content')}</a>
   <div class="nav-pill" id="nav-pill">
     <a class="nav-brand" href="#top" aria-label="Risemart">
-      <img class="logo-light" src="/assets/risemart-horizontal-color.svg" alt="Risemart" width="114" height="36" />
-      <img class="logo-dark" src="/assets/risemart-horizontal-white.svg" alt="Risemart" width="114" height="36" />
+      <img class="logo-light" src="/assets/risemart-horizontal-navy-outline.svg" alt="Risemart" width="120" height="39" />
+      <img class="logo-dark" src="/assets/risemart-horizontal-white.svg" alt="Risemart" width="120" height="39" />
     </a>
 
     <nav class="nav-links" aria-label={pick(locale, 'ส่วนหลักของหน้า', 'Main sections')}>

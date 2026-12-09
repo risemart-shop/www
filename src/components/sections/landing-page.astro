@@ -21,7 +21,7 @@ const images = await getBrandImages();
 
 <BaseLayout locale={locale} isRoot={isRoot}>
   <SiteHeader locale={locale} />
-  <main id="main">
+  <main id="main" tabindex="-1">
     <HeroSection locale={locale} images={images} />
     <JourneySection locale={locale} images={images} />
     <ThemesSection locale={locale} />
