@@ -20,7 +20,8 @@
 }
 
 .journey-pin-inner {
-  width: min(100% - (var(--gutter) * 2), var(--content));
+  width: 100%;
+  padding-inline: var(--gutter);
 }
 
 .journey-hud {
