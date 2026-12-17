@@ -11,7 +11,7 @@ Pre-launch site for Risemart, an online storefront platform for Thai shops. Buil
 - Preview a shop link, browse sample products, and add items to a demo cart.
 - Try eight storefront designs and preview them on desktop and mobile.
 - Walk through checkout, PromptPay slip checks, and order management.
-- Read the Pilot plan in Thai or English.
+- Read the Pilot plan and online store guides in Thai or English.
 
 ## Preview
 
@@ -35,6 +35,8 @@ Open [Thai](http://localhost:3000/th/) or [English](http://localhost:3000/en/). 
 | `bun run check`   | Check Astro and TypeScript         |
 | `bun run build`   | Build the static site into `dist/` |
 | `bun run preview` | Serve the built site on port 3000  |
+
+After `bun run build`, run `node --test tests/search-discovery.test.mjs` to verify the generated sitemap, language links, and discovery metadata.
 
 ## Deploy
 

@@ -8,8 +8,8 @@ export function pick<T>(locale: Locale, th: T, en: T): T {
   return locale === 'en' ? en : th;
 }
 
-export function localePath(locale: Locale, hash = ''): string {
-  return `/${locale}/${hash}`;
+export function localePath(locale: Locale): string {
+  return `/${locale}/`;
 }
 
 export function canonicalUrl(locale: Locale): string {

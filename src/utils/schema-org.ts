@@ -124,7 +124,7 @@ export function buildSchemaGraph(locale: Locale): Record<string, unknown> {
               '15-minute atomic stock hold',
               'PromptPay QR with satang matching and 2-layer slip check',
               '5-status back office and private order tracking, with LINE OA alerts planned for the Pilot',
-              'Shared Risemart Marketplace discovery directory',
+              'Product discovery on Risemart Marketplace is planned for the Pilot',
             ]
           : [
               'ลิงก์เว็บร้านของแบรนด์เอง .risemart.shop',
@@ -133,7 +133,7 @@ export function buildSchemaGraph(locale: Locale): Record<string, unknown> {
               'จองสต็อกอัตโนมัติ 15 นาทีป้องกันการขายเกิน',
               'QR พร้อมเพย์พร้อมยอดเศษสตางค์และตรวจสลิป 2 ชั้น',
               'หลังร้าน 5 สถานะ พร้อมลิงก์ติดตามพัสดุและแผนแจ้งเตือนทาง LINE OA ในรอบ Pilot',
-              'หน้ารวมสินค้าบนตลาด Risemart ช่วยให้ลูกค้าใหม่ค้นพบร้าน',
+              'แผน Pilot มีหน้าค้นหาสินค้าบนตลาด Risemart',
             ],
       },
       {

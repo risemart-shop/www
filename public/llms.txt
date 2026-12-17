@@ -9,6 +9,22 @@ Risemart is currently preparing its first Pilot cohort in Thailand. Pricing plan
 - [Thai Landing Page](https://risemart.shop/th/): Primary Thai product overview, live storefront preview, 4-step PromptPay order flow, 8 interactive themes, marketplace & back office preview, and Pilot roadmap.
 - [English Landing Page](https://risemart.shop/en/): Full English version of the Risemart landing page and interactive product demos.
 
+## Thai guides for sellers
+
+- [Create an online store](https://risemart.shop/th/guides/create-online-store/)
+- [Storefront examples and themes](https://risemart.shop/th/guides/storefront-examples/)
+- [PromptPay checkout and slip review](https://risemart.shop/th/guides/promptpay-checkout/)
+- [Compare online store costs](https://risemart.shop/th/guides/online-store-cost/)
+- [Share a shop link from social channels](https://risemart.shop/th/guides/shop-link-from-social/)
+
+## English guides for sellers
+
+- [Create an online store](https://risemart.shop/en/guides/create-online-store/)
+- [Storefront examples and themes](https://risemart.shop/en/guides/storefront-examples/)
+- [PromptPay checkout and slip review](https://risemart.shop/en/guides/promptpay-checkout/)
+- [Compare online store costs](https://risemart.shop/en/guides/online-store-cost/)
+- [Share a shop link from social channels](https://risemart.shop/en/guides/shop-link-from-social/)
+
 ## Full Documentation for AI Systems
 
 - [Full Reference (llms-full.txt)](https://risemart.shop/llms-full.txt): Detailed factual breakdown of Risemart features, payment model, themes, back office statuses, roadmap, and explicit scope boundaries.

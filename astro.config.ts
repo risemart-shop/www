@@ -132,13 +132,6 @@ export default defineConfig({
     }),
     sitemap({
       filter: (page) => page !== 'https://risemart.shop/',
-      i18n: {
-        defaultLocale: 'th',
-        locales: {
-          th: 'th-TH',
-          en: 'en-US',
-        },
-      },
     }),
   ],
 });

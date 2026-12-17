@@ -1,5 +1,5 @@
 ---
-import { type Locale, pick } from '@/utils/i18n';
+import { type Locale, localePath, pick } from '@/utils/i18n';
 
 type Props = Readonly<{ locale: Locale }>;
 
@@ -39,12 +39,13 @@ const isEn = locale === 'en';
         </svg>
       </button>
 
-      <button
+      <a
         id="lang-toggle"
         class="lang-switch num"
-        type="button"
-        role="switch"
-        aria-checked={isEn ? 'true' : 'false'}
+        href={localePath(isEn ? 'th' : 'en')}
+        hreflang={isEn ? 'th' : 'en'}
+        data-set-lang={isEn ? 'th' : 'en'}
+        data-active-lang={locale}
         aria-label={isEn ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English'}
       >
         <span class="lang-thumb" aria-hidden="true"></span>
@@ -66,14 +67,13 @@ const isEn = locale === 'en';
           </svg>
           <span class="lang-code">EN</span>
         </span>
-      </button>
+      </a>
 
       <div class="lang-dd" id="lang-dd">
         <button
           id="lang-dd-btn"
           class="lang-dd-btn"
           type="button"
-          aria-haspopup="menu"
           aria-expanded="false"
           aria-controls="lang-dd-menu"
           aria-label={pick(locale, 'เลือกภาษา', 'Choose language')}
@@ -95,8 +95,8 @@ const isEn = locale === 'en';
           </svg>
         </button>
 
-        <div class="lang-dd-menu" id="lang-dd-menu" role="menu" aria-hidden="true" inert>
-          <button type="button" class="lang-dd-item" style="--i:0" role="menuitemradio" data-set-lang="th" aria-checked={isEn ? 'false' : 'true'}>
+        <div class="lang-dd-menu" id="lang-dd-menu" aria-hidden="true" inert>
+          <a class="lang-dd-item" style="--i:0" href={localePath('th')} lang="th" hreflang="th" data-set-lang="th" aria-current={!isEn ? 'true' : undefined}>
             <svg class="lang-flag" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
               <rect width="20" height="20" fill="#A51931" />
               <rect y="3.33" width="20" height="13.34" fill="#F4F5F8" />
@@ -106,9 +106,9 @@ const isEn = locale === 'en';
             <svg class="lang-dd-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 13L9 17L19 7" />
             </svg>
-          </button>
+          </a>
 
-          <button type="button" class="lang-dd-item" style="--i:1" role="menuitemradio" data-set-lang="en" aria-checked={isEn ? 'true' : 'false'}>
+          <a class="lang-dd-item" style="--i:1" href={localePath('en')} lang="en" hreflang="en" data-set-lang="en" aria-current={isEn ? 'true' : undefined}>
             <svg class="lang-flag" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
               <rect width="20" height="20" fill="#012169" />
               <path d="M0 0L20 20M20 0L0 20" stroke="#FFF" stroke-width="3.4" />
@@ -120,7 +120,7 @@ const isEn = locale === 'en';
             <svg class="lang-dd-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 13L9 17L19 7" />
             </svg>
-          </button>
+          </a>
         </div>
       </div>
 
@@ -147,5 +147,6 @@ const isEn = locale === 'en';
     <a href="#themes" style="--i:1">{pick(locale, '8 ธีมร้าน', '8 Themes')}</a>
     <a href="#platform" style="--i:2">{pick(locale, 'ตลาดและหลังร้าน', 'Marketplace & Back Office')}</a>
     <a href="#pilot" style="--i:3">{pick(locale, 'รอบ Pilot', 'First Pilot')}</a>
+    <a href="#guides" style="--i:4">{pick(locale, 'คู่มือเว็บขายของ', 'Online store guides')}</a>
   </div>
 </header>

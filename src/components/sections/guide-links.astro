@@ -1,0 +1,31 @@
+---
+import { type GuideSlug, getGuides, guidePath } from '@/data/guides';
+import { type Locale, pick } from '@/utils/i18n';
+
+type Props = Readonly<{ locale: Locale; current?: GuideSlug }>;
+
+const { locale, current } = Astro.props;
+const guides = getGuides(locale).filter(({ slug }) => slug !== current);
+---
+
+<section class="section section--subtle" id="guides" aria-labelledby="guides-title">
+  <div class="wrap">
+    <h2 class="section-h2" id="guides-title">{current ? pick(locale, 'อ่านคู่มืออื่นต่อ', 'More online store guides') : pick(locale, 'คู่มือสร้างเว็บขายของออนไลน์', 'Guides to building an online store')}</h2>
+    <p class="section-lead">{pick(locale, 'ตั้งแต่เลือกหน้าร้านและวางงบ ไปจนถึงลองสั่งซื้อและรับพร้อมเพย์', 'Choose a storefront, plan your budget, and test checkout with PromptPay.')}</p>
+    <ul>
+      {guides.map(({ slug, title, description }) => (
+        <li>
+          <a href={guidePath(locale, slug)}>{title}</a>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 1rem; }
+  a { color: var(--brand-link); font-weight: 700; text-decoration: underline; text-underline-offset: 0.18em; }
+  li p { color: var(--ink-muted); margin-top: 0.5rem; }
+</style>

@@ -32,7 +32,7 @@ Risemart is a Thai social-commerce storefront platform built for independent Tha
    - Private customer order-tracking links that mask full buyer addresses for PDPA privacy.
 
 5. Shared Risemart Marketplace Directory
-   - Optional product discovery across participating Thai brands while keeping checkout directly tied to each shop.
+   - Planned for the Pilot: product discovery across participating Thai brands, with checkout on each shop website. The landing-page preview does not accept orders.
 
 ## Planned Roadmap (Post-Pilot)
 

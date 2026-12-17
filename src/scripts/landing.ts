@@ -1,5 +1,5 @@
 import { MARKET, ORDERS, THEMES, type MoodKey, type ThemeConfig } from '@/data/storefront';
-import { LOCALE_COOKIE, type Locale, localePath } from '@/utils/i18n';
+import { LOCALE_COOKIE, type Locale } from '@/utils/i18n';
 import { wrapThaiHtml } from '@/utils/thai-wrap';
 
 const root = document.documentElement;
@@ -26,15 +26,6 @@ function setLocaleCookie(locale: Locale) {
   document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; SameSite=Lax${secure}`;
 }
 
-function switchLocale(target: Locale) {
-  setLocaleCookie(target);
-  const nextUrl = localePath(target, location.hash);
-
-  if (location.pathname !== `/${target}/`) {
-    location.assign(nextUrl);
-  }
-}
-
 function setTheme(dark: boolean) {
   root.dataset.theme = dark ? 'dark' : 'light';
   const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
@@ -53,11 +44,10 @@ function setTheme(dark: boolean) {
 
 function initHeader() {
   const themeToggle = document.getElementById('theme-toggle');
-  const langToggle = document.getElementById('lang-toggle');
   const langDd = document.getElementById('lang-dd');
   const langDdBtn = document.getElementById('lang-dd-btn');
   const langDdMenu = document.getElementById('lang-dd-menu') as HTMLElement | null;
-  const langDdItems = [...document.querySelectorAll<HTMLButtonElement>('[data-set-lang]')];
+  const localeLinks = document.querySelectorAll<HTMLAnchorElement>('a[data-set-lang]');
   const menuToggle = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer') as HTMLElement | null;
 
@@ -67,9 +57,22 @@ function initHeader() {
     setTheme(root.dataset.theme !== 'dark');
   });
 
-  langToggle?.addEventListener('click', () => {
-    switchLocale(en ? 'th' : 'en');
-  });
+  for (const link of localeLinks) {
+    const target = link.dataset.setLang === 'en' ? 'en' : 'th';
+    link.search = location.search;
+    link.hash = location.hash;
+    window.addEventListener('hashchange', () => { link.hash = location.hash; });
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      setLocaleCookie(target);
+      if (link.pathname !== location.pathname) return;
+
+      event.preventDefault();
+      setLangDdOpen(false);
+      langDdBtn?.focus();
+    });
+  }
 
   function setLangDdOpen(open: boolean) {
     if (!langDdBtn || !langDdMenu) return;
@@ -96,14 +99,6 @@ function initHeader() {
       if (next) setDrawerOpen(false);
       setLangDdOpen(next);
     });
-
-    for (const item of langDdItems) {
-      item.addEventListener('click', () => {
-        const target = item.dataset.setLang === 'en' ? 'en' : 'th';
-        setLangDdOpen(false);
-        switchLocale(target);
-      });
-    }
   }
 
   menuToggle?.addEventListener('click', (e) => {

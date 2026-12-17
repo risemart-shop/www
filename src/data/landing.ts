@@ -2,16 +2,16 @@ import type { Locale } from '@/utils/i18n';
 
 export const SEO_META: Record<Locale, { title: string; description: string; ogLocale: string; ogAltLocale: string }> = {
   th: {
-    title: 'Risemart | มีเว็บร้านของตัวเอง ขายง่ายขึ้นตั้งแต่ลิงก์แรก',
+    title: 'สร้างเว็บขายของออนไลน์ พร้อมระบบสั่งซื้อ | Risemart',
     description:
-      'เปิดเว็บร้านออนไลน์ของแบรนด์คุณเองที่ Risemart ดูตัวอย่างหน้าร้าน ส่งลิงก์เดียวจากแชต จองสต็อก 15 นาที รับชำระผ่านพร้อมเพย์ พร้อมตรวจสลิปในที่เดียว',
+      'ดูตัวอย่างเว็บไซต์ร้านค้าออนไลน์พร้อมตะกร้า สต็อก และพร้อมเพย์ที่ Risemart อ่านคู่มือเปิดเว็บร้านและติดตามแผนรับร้านรอบ Pilot',
     ogLocale: 'th_TH',
     ogAltLocale: 'en_US',
   },
   en: {
-    title: 'Risemart | Your own shop website, ready from the first link',
+    title: 'Create an Online Store in Thailand | Risemart',
     description:
-      'Launch your own brand storefront in Thailand on Risemart. Explore the storefront demos, share one link from IG, Facebook, or LINE, hold stock for 15 minutes, and accept PromptPay payments with slip verification.',
+      'Explore how to build an online store in Thailand with a shopping cart, inventory, and PromptPay checkout. Try the Risemart storefront demos and see the Pilot plan.',
     ogLocale: 'en_US',
     ogAltLocale: 'th_TH',
   },

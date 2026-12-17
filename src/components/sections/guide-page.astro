@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+
+import foodExample from '@/assets/brands/kadkokoa-9.jpg';
+import fashionExample from '@/assets/brands/lookbook-1.jpg';
+
+import GuideLinks from '@/components/sections/guide-links.astro';
+import SiteFooter from '@/components/sections/site-footer.astro';
+import { type Guide, type GuideSlug, guidePath } from '@/data/guides';
+import { type Locale, pick } from '@/utils/i18n';
+import BaseLayout from '@/layouts/base-layout.astro';
+
+type Props = Readonly<{ locale: Locale; guide: Guide & { readonly slug: GuideSlug } }>;
+
+const { locale, guide } = Astro.props;
+const home = `/${locale}/`;
+const other = locale === 'th' ? 'en' : 'th';
+---
+
+<BaseLayout locale={locale} guide={{ title: `${guide.title} | Risemart`, description: guide.description, slug: guide.slug }}>
+  <main class="wrap guide-page" id="main">
+    <nav aria-label={pick(locale, 'ตำแหน่งในเว็บไซต์', 'Page navigation')}>
+      <a href={home}>Risemart</a> / <a href={`${home}#guides`}>{pick(locale, 'คู่มือร้านค้าออนไลน์', 'Online store guides')}</a>
+      <a href={guidePath(other, guide.slug)} lang={other} hreflang={other}>{pick(locale, 'English', 'ภาษาไทย')}</a>
+    </nav>
+    <article aria-labelledby="guide-title">
+      <header>
+        <h1 class="section-h2" id="guide-title">{guide.title}</h1>
+        <p class="section-lead">{guide.intro}</p>
+      </header>
+      {guide.slug === 'storefront-examples' && (
+        <figure>
+          <div class="guide-examples">
+            <Image src={fashionExample} width={480} format="webp" alt={pick(locale, 'ตัวอย่างภาพสินค้าสำหรับเว็บร้านแฟชั่น', 'Example product photo for a fashion store')} />
+            <Image src={foodExample} width={480} format="webp" alt={pick(locale, 'ตัวอย่างภาพสินค้าสำหรับเว็บร้านขนม', 'Example product photo for a snack store')} />
+          </div>
+          <figcaption>{pick(locale, 'ภาพประกอบสินค้าในเดโม ไม่ใช่ร้าน Pilot หรือสินค้าที่เปิดขายบนหน้านี้', 'Illustrative product photos, not Pilot merchants or items for sale on this page.')}</figcaption>
+        </figure>
+      )}
+      {guide.sections.map(({ heading, text }) => (
+        <section>
+          <h2>{heading}</h2>
+          <p>{text}</p>
+        </section>
+      ))}
+      <aside aria-label={pick(locale, 'สถานะ Risemart', 'Risemart availability')}>
+        <p><strong>{pick(locale, 'Risemart ยังไม่เปิดให้สมัครทั่วไป', 'Risemart is not open for public signups yet.')}</strong> {pick(locale, 'ตอนนี้ดูเดโมและแผนเปิดรับร้านกลุ่มแรกได้', 'You can explore the demos and see what is planned for the first Pilot cohort.')}</p>
+        <p><a href={guide.action.href}>{guide.action.label}</a> · <a href={`${home}#pilot`}>{pick(locale, 'ดูแผน Pilot', 'See the Pilot plan')}</a></p>
+      </aside>
+    </article>
+  </main>
+  <GuideLinks locale={locale} current={guide.slug} />
+  <SiteFooter locale={locale} />
+</BaseLayout>
+
+<style>
+  .guide-page { max-width: 46rem; padding-block: clamp(2rem, 7vw, 5rem); }
+  nav { display: flex; flex-wrap: wrap; gap: 0.5rem; color: var(--ink-muted); }
+  nav a:last-child { margin-inline-start: auto; }
+  header, section, aside, figure { margin-top: 2rem; }
+  figure { margin-inline: 0; }
+  .guide-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .guide-examples img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-card); }
+  figcaption { margin-top: 0.5rem; color: var(--ink-muted); }
+  section h2 { font-size: 1.25rem; }
+  section p, aside p + p { margin-top: 0.5rem; }
+  aside { border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--bg-subtle); padding: 1rem; }
+  a { color: var(--brand-link); text-decoration: underline; text-underline-offset: 0.18em; }
+</style>
