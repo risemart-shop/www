@@ -16,7 +16,7 @@ const html = (path) => read(`${path.slice(1)}index.html`);
 test('landing pages offer a real link to the other language', () => {
   for (const [locale, other] of [['th', 'en'], ['en', 'th']]) {
     const document = html(`/${locale}/`);
-    for (const control of ['lang-toggle', 'lang-dd-item']) {
+    for (const control of ['lang-toggle', 'lang-mobile-link']) {
       const link = new RegExp(`<a\\b(?=[^>]*${control})(?=[^>]*href="/${other}/")[^>]*>`);
       assert.ok(link.test(document), `${locale}: missing ${control} link to ${other}`);
     }
@@ -42,3 +42,13 @@ test('each guide is discoverable and points to its equivalent translation', () =
     }
   }
 });
+
+for (const locale of ['th', 'en']) {
+  test(`${locale}: example guides show storefront layouts and a worked budget`, () => {
+    const examples = html(`/${locale}/guides/storefront-examples/`);
+    assert.equal([...examples.matchAll(/class="storefront-example"/g)].length, 2);
+    const cost = html(`/${locale}/guides/online-store-cost/`);
+    assert.ok(cost.includes('7,800'));
+    assert.ok(cost.includes(locale === 'th' ? 'ตัวเลขสมมติ' : 'hypothetical'));
+  });
+}

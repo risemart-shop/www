@@ -31,10 +31,22 @@ const other = locale === 'th' ? 'en' : 'th';
       {guide.slug === 'storefront-examples' && (
         <figure>
           <div class="guide-examples">
-            <Image src={fashionExample} width={480} format="webp" alt={pick(locale, 'ตัวอย่างภาพสินค้าสำหรับเว็บร้านแฟชั่น', 'Example product photo for a fashion store')} />
-            <Image src={foodExample} width={480} format="webp" alt={pick(locale, 'ตัวอย่างภาพสินค้าสำหรับเว็บร้านขนม', 'Example product photo for a snack store')} />
+            <div class="storefront-example">
+              <strong>{pick(locale, 'ตัวอย่างร้านแฟชั่น', 'Fashion storefront example')}</strong>
+              <Image src={fashionExample} width={480} format="webp" alt={pick(locale, 'เสื้อครอป', 'Cropped shirt')} />
+              <p>{pick(locale, 'เสื้อครอป', 'Cropped shirt')} · ฿590</p>
+              <p>{pick(locale, 'ไซซ์: S, M · L หมด', 'Sizes: S, M · L sold out')}</p>
+              <span class="example-action">{pick(locale, 'เลือกไซซ์ก่อนใส่ตะกร้า', 'Choose a size to add to cart')}</span>
+            </div>
+            <div class="storefront-example">
+              <strong>{pick(locale, 'ตัวอย่างร้านขนมพร้อมส่ง', 'Ready-to-ship snack storefront example')}</strong>
+              <Image src={foodExample} width={480} format="webp" alt={pick(locale, 'กล่องช็อกโกแลต', 'Chocolate gift box')} />
+              <p>{pick(locale, 'กล่องช็อกโกแลต', 'Chocolate gift box')} · ฿490</p>
+              <p>{pick(locale, 'พร้อมส่ง 4 กล่อง', '4 boxes ready to ship')}</p>
+              <span class="example-action">{pick(locale, 'เพิ่มลงตะกร้า', 'Add to cart')}</span>
+            </div>
           </div>
-          <figcaption>{pick(locale, 'ภาพประกอบสินค้าในเดโม ไม่ใช่ร้าน Pilot หรือสินค้าที่เปิดขายบนหน้านี้', 'Illustrative product photos, not Pilot merchants or items for sale on this page.')}</figcaption>
+          <figcaption>{pick(locale, 'ตัวอย่างเลย์เอาต์หน้าสินค้า ราคาและสต็อกเป็นข้อมูลสมมติ ไม่เปิดรับคำสั่งซื้อ', 'Sample product page layouts with illustrative prices and stock. These items are not for sale here.')}</figcaption>
         </figure>
       )}
       {guide.sections.map(({ heading, text }) => (
@@ -59,7 +71,9 @@ const other = locale === 'th' ? 'en' : 'th';
   nav a:last-child { margin-inline-start: auto; }
   header, section, aside, figure { margin-top: 2rem; }
   figure { margin-inline: 0; }
-  .guide-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .guide-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.75rem; }
+  .storefront-example { display: grid; align-content: start; gap: 0.5rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); }
+  .example-action { background: var(--brand-soft); color: var(--ink); padding: 0.5rem; border-radius: var(--radius-inner); }
   .guide-examples img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-card); }
   figcaption { margin-top: 0.5rem; color: var(--ink-muted); }
   section h2 { font-size: 1.25rem; }

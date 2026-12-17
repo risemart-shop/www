@@ -40,7 +40,7 @@ After `bun run build`, run `node --test tests/search-discovery.test.mjs` to veri
 
 ## Deploy
 
-The [Pages workflow](.github/workflows/pages.yml) checks and builds site changes on `main` and publishes `dist/` to GitHub Pages. [`public/CNAME`](public/CNAME) sets the custom domain.
+The [Pages workflow](.github/workflows/pages.yml) checks, builds, and tests pull requests to `main`. Only a successful run on `main` can publish `dist/` to GitHub Pages. [`public/CNAME`](public/CNAME) sets the custom domain.
 
 ## License
 

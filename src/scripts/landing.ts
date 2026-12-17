@@ -44,9 +44,6 @@ function setTheme(dark: boolean) {
 
 function initHeader() {
   const themeToggle = document.getElementById('theme-toggle');
-  const langDd = document.getElementById('lang-dd');
-  const langDdBtn = document.getElementById('lang-dd-btn');
-  const langDdMenu = document.getElementById('lang-dd-menu') as HTMLElement | null;
   const localeLinks = document.querySelectorAll<HTMLAnchorElement>('a[data-set-lang]');
   const menuToggle = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer') as HTMLElement | null;
@@ -66,21 +63,7 @@ function initHeader() {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
       setLocaleCookie(target);
-      if (link.pathname !== location.pathname) return;
-
-      event.preventDefault();
-      setLangDdOpen(false);
-      langDdBtn?.focus();
     });
-  }
-
-  function setLangDdOpen(open: boolean) {
-    if (!langDdBtn || !langDdMenu) return;
-
-    langDdBtn.setAttribute('aria-expanded', String(open));
-    langDdMenu.classList.toggle('is-open', open);
-    langDdMenu.setAttribute('aria-hidden', String(!open));
-    langDdMenu.inert = !open;
   }
 
   function setDrawerOpen(open: boolean) {
@@ -92,19 +75,9 @@ function initHeader() {
     mobileDrawer.inert = !open;
   }
 
-  if (langDdBtn && langDdMenu) {
-    langDdBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const next = !langDdMenu.classList.contains('is-open');
-      if (next) setDrawerOpen(false);
-      setLangDdOpen(next);
-    });
-  }
-
   menuToggle?.addEventListener('click', (e) => {
     e.stopPropagation();
     const next = !mobileDrawer?.classList.contains('is-open');
-    if (next) setLangDdOpen(false);
     setDrawerOpen(next);
   });
 
@@ -116,10 +89,6 @@ function initHeader() {
     const node = e.target as Node | null;
     if (!node) return;
 
-    if (langDdMenu?.classList.contains('is-open') && langDd && !langDd.contains(node)) {
-      setLangDdOpen(false);
-    }
-
     if (mobileDrawer?.classList.contains('is-open') && !mobileDrawer.contains(node) && !menuToggle?.contains(node)) {
       setDrawerOpen(false);
     }
@@ -128,10 +97,7 @@ function initHeader() {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
 
-    if (langDdMenu?.classList.contains('is-open')) {
-      setLangDdOpen(false);
-      langDdBtn?.focus();
-    } else if (mobileDrawer?.classList.contains('is-open')) {
+    if (mobileDrawer?.classList.contains('is-open')) {
       setDrawerOpen(false);
       menuToggle?.focus();
     }
